@@ -14,7 +14,6 @@
       --muted: #94a3b8;
       --primary: #16a34a;
       --primary-hover: #15803d;
-      --accent: #2563eb;
       --warn: #d97706;
       --danger: #dc2626;
     }
@@ -39,7 +38,7 @@
     .footer-note { text-align: center; color: var(--muted); font-size: 12px; margin-top: 16px; }
 
     /* App Shell */
-    .app { display: none; max-width: 1220px; margin: 0 auto; padding: 16px; }
+    .app { display: none; max-width: 1240px; margin: 0 auto; padding: 16px; }
     .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--border); padding: 14px 18px; border-radius: 12px; margin-bottom: 14px; }
     .topbar-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
     .topbar h2 { font-size: 17px; }
@@ -69,6 +68,7 @@
     .actions { display: flex; gap: 6px; flex-wrap: wrap; }
     .badge-active { background: rgba(22, 163, 74, 0.16); color: #4ade80; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; }
     .badge-inactive { background: rgba(220, 38, 38, 0.16); color: #f87171; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+    .badge-maint { background: rgba(217, 119, 6, 0.18); color: #fbbf24; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; }
 
     /* Search & Table */
     .search-row { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
@@ -127,6 +127,7 @@
       <button id="tabDash" class="nav-btn active" type="button">Dashboard</button>
       <button id="tabRiders" class="nav-btn" type="button">Riders</button>
       <button id="tabAddRider" class="nav-btn" type="button">Add New Rider</button>
+      <button id="tabBikes" class="nav-btn" type="button">Bikes & Maintenance</button>
     </div>
 
     <div id="dashPage">
@@ -145,9 +146,6 @@
       <div class="panel">
         <h3>Quick Operational Counters (Saved in Browser)</h3>
         <div class="form-grid">
-          <div><label>Total Bikes</label><input id="iTotalBikes" type="number" min="0" /></div>
-          <div><label>Available Bikes</label><input id="iAvailBikes" type="number" min="0" /></div>
-          <div><label>Maintenance Bikes</label><input id="iMaintBikes" type="number" min="0" /></div>
           <div><label>Today's Orders</label><input id="iTodayOrders" type="number" min="0" /></div>
           <div><label>Daily Performance (%)</label><input id="iDailyPerf" type="number" min="0" max="100" /></div>
           <div><label>Pending Advance (SAR)</label><input id="iPendingAdv" type="number" min="0" /></div>
@@ -231,17 +229,69 @@
         </form>
       </div>
     </div>
+
+    <div id="bikesPage" style="display:none;">
+      <div class="panel">
+        <h3 id="bikeFormTitle">Add / Update Bike & Maintenance</h3>
+        <form id="bikeForm">
+          <input id="editingBikeOrig" type="hidden" />
+          <div class="form-grid">
+            <div><label>Bike Number *</label><input id="bNumber" type="text" placeholder="e.g. BK-101" required /></div>
+            <div><label>Model / Brand</label><input id="bModel" type="text" placeholder="e.g. Honda CG 125" /></div>
+            <div><label>Assigned Rider ID</label><input id="bRiderId" type="text" placeholder="Optional Rider ID" /></div>
+            <div>
+              <label>Status</label>
+              <select id="bStatus">
+                <option value="Available">Available</option>
+                <option value="Assigned">Assigned</option>
+                <option value="Maintenance">Maintenance</option>
+              </select>
+            </div>
+            <div><label>Last Service / Maintenance Note</label><input id="bMaintNote" type="text" placeholder="Oil change, tyre, brake..." /></div>
+            <div><label>Maintenance Cost (SAR)</label><input id="bMaintCost" type="number" min="0" /></div>
+          </div>
+          <div class="actions">
+            <button type="submit" class="btn-save">Save Bike</button>
+            <button id="resetBikeBtn" class="btn-sec" type="button">Reset</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h3>Fleet & Maintenance List</h3>
+        <div class="search-row">
+          <input id="searchBikeInput" type="text" placeholder="Search by Bike No., Model, Rider ID, or Note..." />
+          <button id="clearBikeSearchBtn" class="btn-sec" type="button">Clear</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Bike No.</th>
+                <th>Model</th>
+                <th>Rider ID</th>
+                <th>Status</th>
+                <th>Maintenance Note</th>
+                <th>Cost (SAR)</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="bikesTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script>
     const STATS_KEY = 'aat_rms_dashboard_v1';
     const RIDERS_KEY = 'aat_rms_riders_v1';
+    const BIKES_KEY = 'aat_rms_bikes_v1';
     let tempIqamaData = '';
     let tempLicenseData = '';
     let selectedRiderId = '';
 
     const defaultStats = {
-      totalBikes: 0, availBikes: 0, maintBikes: 0,
       todayOrders: 0, dailyPerf: 0, pendingAdv: 0
     };
 
@@ -259,39 +309,54 @@
       localStorage.setItem(RIDERS_KEY, JSON.stringify(list));
     }
 
+    function loadBikes() {
+      try { return JSON.parse(localStorage.getItem(BIKES_KEY) || '[]'); }
+      catch { return []; }
+    }
+
+    function saveBikes(list) {
+      localStorage.setItem(BIKES_KEY, JSON.stringify(list));
+    }
+
     function refreshAll() {
       const s = loadStats();
       const riders = loadRiders();
+      const bikes = loadBikes();
+
       const activeCount = riders.filter(r => r.status === 'Active').length;
       const inactiveCount = riders.filter(r => r.status !== 'Active').length;
+
+      const totalBikesCount = bikes.length;
+      const maintBikesCount = bikes.filter(b => b.status === 'Maintenance').length;
+      const availBikesCount = bikes.filter(b => b.status === 'Available').length;
 
       vTotalRiders.textContent = riders.length;
       vActiveRiders.textContent = activeCount;
       vInactiveRiders.textContent = inactiveCount;
-      vTotalBikes.textContent = s.totalBikes;
-      vAvailBikes.textContent = s.availBikes;
-      vMaintBikes.textContent = s.maintBikes;
+      vTotalBikes.textContent = totalBikesCount;
+      vAvailBikes.textContent = availBikesCount;
+      vMaintBikes.textContent = maintBikesCount;
       vTodayOrders.textContent = s.todayOrders;
       vDailyPerf.textContent = s.dailyPerf + '%';
       vPendingAdv.textContent = s.pendingAdv + ' SAR';
 
-      iTotalBikes.value = s.totalBikes;
-      iAvailBikes.value = s.availBikes;
-      iMaintBikes.value = s.maintBikes;
       iTodayOrders.value = s.todayOrders;
       iDailyPerf.value = s.dailyPerf;
       iPendingAdv.value = s.pendingAdv;
 
       renderRidersTable(searchRiderInput.value.trim().toLowerCase());
+      renderBikesTable(searchBikeInput.value.trim().toLowerCase());
     }
 
     function switchPage(page) {
       dashPage.style.display = page === 'dash' ? 'block' : 'none';
       ridersPage.style.display = page === 'riders' ? 'block' : 'none';
       addRiderPage.style.display = page === 'add' ? 'block' : 'none';
+      bikesPage.style.display = page === 'bikes' ? 'block' : 'none';
       tabDash.classList.toggle('active', page === 'dash');
       tabRiders.classList.toggle('active', page === 'riders');
       tabAddRider.classList.toggle('active', page === 'add');
+      tabBikes.classList.toggle('active', page === 'bikes');
     }
 
     function showApp(role) {
@@ -456,6 +521,109 @@
       alert('Rider saved!');
     });
 
+    function renderBikesTable(filterText) {
+      const bikes = loadBikes();
+      const filtered = bikes.filter(b =>
+        !filterText ||
+        String(b.number).toLowerCase().includes(filterText) ||
+        String(b.model || '').toLowerCase().includes(filterText) ||
+        String(b.riderId || '').toLowerCase().includes(filterText) ||
+        String(b.maintNote || '').toLowerCase().includes(filterText)
+      );
+
+      if (!filtered.length) {
+        bikesTableBody.innerHTML = '<tr><td colspan="7" style="color:#94a3b8;">No bikes recorded yet.</td></tr>';
+        return;
+      }
+
+      bikesTableBody.innerHTML = filtered.map(b => {
+        const badgeClass = b.status === 'Maintenance' ? 'badge-maint' : 'badge-active';
+        return `
+          <tr>
+            <td>${b.number}</td>
+            <td>${b.model || '-'}</td>
+            <td>${b.riderId || '-'}</td>
+            <td><span class="${badgeClass}">${b.status}</span></td>
+            <td>${b.maintNote || '-'}</td>
+            <td>${Number(b.maintCost) || 0} SAR</td>
+            <td>
+              <div class="actions">
+                <button class="btn-warn" type="button" onclick="startEditBike('${b.number}')">Edit</button>
+                <button class="btn-sec" type="button" onclick="cycleBikeStatus('${b.number}')">Change Status</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function resetBikeForm() {
+      bikeForm.reset();
+      editingBikeOrig.value = '';
+      bikeFormTitle.textContent = 'Add / Update Bike & Maintenance';
+    }
+
+    window.startEditBike = function (num) {
+      const b = loadBikes().find(x => x.number === num);
+      if (!b) return;
+      editingBikeOrig.value = b.number;
+      bikeFormTitle.textContent = `Edit Bike — ${b.number}`;
+      bNumber.value = b.number;
+      bModel.value = b.model || '';
+      bRiderId.value = b.riderId || '';
+      bStatus.value = b.status || 'Available';
+      bMaintNote.value = b.maintNote || '';
+      bMaintCost.value = b.maintCost || '';
+    };
+
+    window.cycleBikeStatus = function (num) {
+      const order = ['Available', 'Assigned', 'Maintenance'];
+      const bikes = loadBikes();
+      const idx = bikes.findIndex(x => x.number === num);
+      if (idx === -1) return;
+      const nextIdx = (order.indexOf(bikes[idx].status) + 1) % order.length;
+      bikes[idx].status = order[nextIdx];
+      saveBikes(bikes);
+      refreshAll();
+    };
+
+    bikeForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const bikes = loadBikes();
+      const origNum = editingBikeOrig.value.trim();
+      const newNum = bNumber.value.trim();
+
+      if (!origNum && bikes.some(x => x.number.toLowerCase() === newNum.toLowerCase())) {
+        alert('Bike number already exists!');
+        return;
+      }
+
+      const item = {
+        number: newNum,
+        model: bModel.value.trim(),
+        riderId: bRiderId.value.trim(),
+        status: bStatus.value,
+        maintNote: bMaintNote.value.trim(),
+        maintCost: Number(bMaintCost.value) || 0
+      };
+
+      if (origNum) {
+        const idx = bikes.findIndex(x => x.number === origNum);
+        if (idx !== -1) bikes[idx] = item;
+      } else {
+        bikes.push(item);
+      }
+
+      saveBikes(bikes);
+      resetBikeForm();
+      refreshAll();
+      alert('Bike saved!');
+    });
+
+    resetBikeBtn.addEventListener('click', resetBikeForm);
+    searchBikeInput.addEventListener('input', () => renderBikesTable(searchBikeInput.value.trim().toLowerCase()));
+    clearBikeSearchBtn.addEventListener('click', () => { searchBikeInput.value = ''; renderBikesTable(''); });
+
     cancelEditBtn.addEventListener('click', resetRiderForm);
     searchRiderInput.addEventListener('input', () => renderRidersTable(searchRiderInput.value.trim().toLowerCase()));
     clearSearchBtn.addEventListener('click', () => { searchRiderInput.value = ''; renderRidersTable(''); });
@@ -466,6 +634,7 @@
     tabDash.addEventListener('click', () => switchPage('dash'));
     tabRiders.addEventListener('click', () => switchPage('riders'));
     tabAddRider.addEventListener('click', () => { resetRiderForm(); switchPage('add'); });
+    tabBikes.addEventListener('click', () => { resetBikeForm(); switchPage('bikes'); });
 
     loginForm.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -476,9 +645,6 @@
 
     saveStatsBtn.addEventListener('click', function () {
       const updated = {
-        totalBikes: Number(iTotalBikes.value) || 0,
-        availBikes: Number(iAvailBikes.value) || 0,
-        maintBikes: Number(iMaintBikes.value) || 0,
         todayOrders: Number(iTodayOrders.value) || 0,
         dailyPerf: Number(iDailyPerf.value) || 0,
         pendingAdv: Number(iPendingAdv.value) || 0
