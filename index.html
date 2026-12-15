@@ -3,38 +3,84 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Anwar Al Taqy - Rider Management</title>
+  <title>Anwar Al Taqy Logistics — Rider Management System</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
-    body { background: #0f172a; color: #f8fafc; min-height: 100vh; }
-    .login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px; }
-    .login-card { width: 100%; max-width: 400px; background: #1e293b; border-radius: 12px; padding: 28px; box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
-    .brand { text-align: center; margin-bottom: 20px; }
-    .brand h1 { font-size: 24px; letter-spacing: 0.5px; }
-    .brand p { color: #94a3b8; font-size: 14px; margin-top: 4px; }
-    .welcome { text-align: center; margin-bottom: 20px; }
-    .welcome h2 { font-size: 20px; margin-bottom: 4px; }
-    .welcome p { color: #94a3b8; font-size: 13px; }
-    .field { margin-bottom: 14px; }
-    select, input { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: #f8fafc; font-size: 15px; }
-    .btn-login { width: 100%; padding: 12px; border: none; border-radius: 8px; background: #16a34a; color: #fff; font-size: 16px; font-weight: bold; cursor: pointer; }
-    .btn-login:hover { background: #15803d; }
-    .footer-note { text-align: center; color: #94a3b8; font-size: 12px; margin-top: 16px; }
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #283548;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #16a34a;
+      --primary-hover: #15803d;
+      --accent: #2563eb;
+      --warn: #d97706;
+      --danger: #dc2626;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Arial, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; }
 
-    .dash { display: none; padding: 16px; max-width: 1100px; margin: 0 auto; }
-    .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; background: #1e293b; padding: 14px 18px; border-radius: 10px; margin-bottom: 18px; }
-    .topbar h2 { font-size: 18px; }
-    .role-badge { background: #16a34a; color: #fff; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: bold; }
-    .btn-out { background: #334155; color: #fff; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-size: 13px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 20px; }
-    .stat { background: #1e293b; padding: 16px; border-radius: 10px; border-left: 4px solid #16a34a; }
-    .stat .label { color: #94a3b8; font-size: 13px; margin-bottom: 6px; }
-    .stat .val { font-size: 24px; font-weight: bold; }
-    .quick-edit { background: #1e293b; padding: 16px; border-radius: 10px; }
-    .quick-edit h3 { font-size: 16px; margin-bottom: 12px; }
-    .edit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 12px; }
-    .edit-grid label { display: block; font-size: 12px; color: #94a3b8; margin-bottom: 4px; }
-    .btn-save { background: #16a34a; color: #fff; border: none; padding: 10px 16px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+    /* Login */
+    .login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 18px; }
+    .login-card { width: 100%; max-width: 410px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 30px; box-shadow: 0 20px 45px rgba(0,0,0,0.45); }
+    .brand { text-align: center; padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+    .brand h1 { font-size: 22px; letter-spacing: 0.8px; color: #fff; }
+    .brand p { color: var(--muted); font-size: 13px; margin-top: 4px; }
+    .welcome { text-align: center; margin-bottom: 20px; }
+    .welcome h2 { font-size: 18px; margin-bottom: 4px; }
+    .welcome p { color: var(--muted); font-size: 13px; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+    select, input, textarea { width: 100%; padding: 11px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 14px; }
+    select:focus, input:focus, textarea:focus { outline: none; border-color: var(--primary); }
+    .btn-login { width: 100%; padding: 12px; border: none; border-radius: 8px; background: var(--primary); color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; }
+    .btn-login:hover { background: var(--primary-hover); }
+    .footer-note { text-align: center; color: var(--muted); font-size: 12px; margin-top: 16px; }
+
+    /* App Shell */
+    .app { display: none; max-width: 1220px; margin: 0 auto; padding: 16px; }
+    .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--border); padding: 14px 18px; border-radius: 12px; margin-bottom: 14px; }
+    .topbar-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .topbar h2 { font-size: 17px; }
+    .role-pill { background: rgba(22, 163, 74, 0.16); color: #4ade80; border: 1px solid rgba(22, 163, 74, 0.35); padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+    .btn-out { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 13px; }
+    .btn-out:hover { background: #334155; }
+
+    .nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .nav-btn { background: var(--surface); color: var(--muted); border: 1px solid var(--border); padding: 9px 15px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600; }
+    .nav-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Cards & Panels */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .stat { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--primary); padding: 16px; border-radius: 10px; }
+    .stat .label { color: var(--muted); font-size: 12px; margin-bottom: 6px; }
+    .stat .val { font-size: 24px; font-weight: 700; color: #fff; }
+    .panel { background: var(--surface); border: 1px solid var(--border); padding: 18px; border-radius: 12px; margin-bottom: 16px; }
+    .panel h3 { font-size: 16px; margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 12px; }
+    .form-grid label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+
+    /* Buttons & Badges */
+    .btn-save { background: var(--primary); color: #fff; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 13px; }
+    .btn-save:hover { background: var(--primary-hover); }
+    .btn-sec { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); padding: 7px 12px; border-radius: 7px; cursor: pointer; font-size: 12px; font-weight: 600; }
+    .btn-warn { background: var(--warn); color: #fff; border: none; padding: 7px 12px; border-radius: 7px; cursor: pointer; font-size: 12px; font-weight: 600; }
+    .actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .badge-active { background: rgba(22, 163, 74, 0.16); color: #4ade80; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+    .badge-inactive { background: rgba(220, 38, 38, 0.16); color: #f87171; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+
+    /* Search & Table */
+    .search-row { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+    .search-row input { flex: 1; min-width: 220px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 11px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.4px; }
+
+    /* Profile */
+    .profile-box { display: none; border: 1px solid var(--border); background: var(--bg); padding: 16px; border-radius: 10px; margin-top: 16px; }
+    .doc-preview { max-width: 170px; max-height: 125px; border-radius: 8px; border: 1px solid var(--border); margin-top: 6px; display: block; }
   </style>
 </head>
 <body>
@@ -42,87 +88,186 @@
     <form id="loginForm" class="login-card">
       <div class="brand">
         <h1>ANWAR AL TAQY</h1>
-        <p>Rider Management System</p>
+        <p>Logistics & Rider Management System</p>
       </div>
       <div class="welcome">
         <h2>Welcome Back</h2>
-        <p>Login to your management dashboard</p>
+        <p>Sign in to access your operations portal</p>
       </div>
       <div class="field">
+        <label>Account Role</label>
         <select id="roleSelect">
           <option value="Boss">Boss</option>
           <option value="Super Admin">Super Admin</option>
         </select>
       </div>
       <div class="field">
-        <input id="usernameInput" type="text" placeholder="Username" required />
+        <label>Username</label>
+        <input id="usernameInput" type="text" placeholder="Enter username" required />
       </div>
       <div class="field">
-        <input id="passwordInput" type="password" placeholder="Password" required />
+        <label>Password</label>
+        <input id="passwordInput" type="password" placeholder="Enter password" required />
       </div>
       <button type="submit" class="btn-login">Login</button>
-      <div class="footer-note">Anwar Al Taqy Logistics Management System</div>
+      <div class="footer-note">Anwar Al Taqy Logistics — Secure Portal</div>
     </form>
   </div>
 
-  <div id="dashView" class="dash">
+  <div id="appView" class="app">
     <div class="topbar">
-      <div>
-        <h2>ANWAR AL TAQY — Dashboard</h2>
-        <span id="roleBadge" class="role-badge">Boss</span>
+      <div class="topbar-left">
+        <h2>ANWAR AL TAQY LOGISTICS</h2>
+        <span id="roleBadge" class="role-pill">Boss</span>
       </div>
       <button id="logoutBtn" class="btn-out" type="button">Logout</button>
     </div>
 
-    <div class="grid">
-      <div class="stat"><div class="label">Total Riders</div><div id="vTotalRiders" class="val">0</div></div>
-      <div class="stat"><div class="label">Active Riders</div><div id="vActiveRiders" class="val">0</div></div>
-      <div class="stat"><div class="label">Inactive Riders</div><div id="vInactiveRiders" class="val">0</div></div>
-      <div class="stat"><div class="label">Total Bikes</div><div id="vTotalBikes" class="val">0</div></div>
-      <div class="stat"><div class="label">Available Bikes</div><div id="vAvailBikes" class="val">0</div></div>
-      <div class="stat"><div class="label">Maintenance Bikes</div><div id="vMaintBikes" class="val">0</div></div>
-      <div class="stat"><div class="label">Today's Orders</div><div id="vTodayOrders" class="val">0</div></div>
-      <div class="stat"><div class="label">Daily Performance</div><div id="vDailyPerf" class="val">0%</div></div>
-      <div class="stat"><div class="label">Pending Advance</div><div id="vPendingAdv" class="val">0 SAR</div></div>
+    <div class="nav">
+      <button id="tabDash" class="nav-btn active" type="button">Dashboard</button>
+      <button id="tabRiders" class="nav-btn" type="button">Riders</button>
+      <button id="tabAddRider" class="nav-btn" type="button">Add New Rider</button>
     </div>
 
-    <div class="quick-edit">
-      <h3>Quick Dashboard Numbers (Saved in Browser)</h3>
-      <div class="edit-grid">
-        <div><label>Total Riders</label><input id="iTotalRiders" type="number" min="0" /></div>
-        <div><label>Active Riders</label><input id="iActiveRiders" type="number" min="0" /></div>
-        <div><label>Inactive Riders</label><input id="iInactiveRiders" type="number" min="0" /></div>
-        <div><label>Total Bikes</label><input id="iTotalBikes" type="number" min="0" /></div>
-        <div><label>Available Bikes</label><input id="iAvailBikes" type="number" min="0" /></div>
-        <div><label>Maintenance Bikes</label><input id="iMaintBikes" type="number" min="0" /></div>
-        <div><label>Today's Orders</label><input id="iTodayOrders" type="number" min="0" /></div>
-        <div><label>Daily Performance (%)</label><input id="iDailyPerf" type="number" min="0" max="100" /></div>
-        <div><label>Pending Advance (SAR)</label><input id="iPendingAdv" type="number" min="0" /></div>
+    <div id="dashPage">
+      <div class="grid">
+        <div class="stat"><div class="label">Total Riders</div><div id="vTotalRiders" class="val">0</div></div>
+        <div class="stat"><div class="label">Active Riders</div><div id="vActiveRiders" class="val">0</div></div>
+        <div class="stat"><div class="label">Inactive Riders</div><div id="vInactiveRiders" class="val">0</div></div>
+        <div class="stat"><div class="label">Total Bikes</div><div id="vTotalBikes" class="val">0</div></div>
+        <div class="stat"><div class="label">Available Bikes</div><div id="vAvailBikes" class="val">0</div></div>
+        <div class="stat"><div class="label">Maintenance Bikes</div><div id="vMaintBikes" class="val">0</div></div>
+        <div class="stat"><div class="label">Today's Orders</div><div id="vTodayOrders" class="val">0</div></div>
+        <div class="stat"><div class="label">Daily Performance</div><div id="vDailyPerf" class="val">0%</div></div>
+        <div class="stat"><div class="label">Pending Advance</div><div id="vPendingAdv" class="val">0 SAR</div></div>
       </div>
-      <button id="saveStatsBtn" class="btn-save" type="button">Save Dashboard</button>
+
+      <div class="panel">
+        <h3>Quick Operational Counters (Saved in Browser)</h3>
+        <div class="form-grid">
+          <div><label>Total Bikes</label><input id="iTotalBikes" type="number" min="0" /></div>
+          <div><label>Available Bikes</label><input id="iAvailBikes" type="number" min="0" /></div>
+          <div><label>Maintenance Bikes</label><input id="iMaintBikes" type="number" min="0" /></div>
+          <div><label>Today's Orders</label><input id="iTodayOrders" type="number" min="0" /></div>
+          <div><label>Daily Performance (%)</label><input id="iDailyPerf" type="number" min="0" max="100" /></div>
+          <div><label>Pending Advance (SAR)</label><input id="iPendingAdv" type="number" min="0" /></div>
+        </div>
+        <button id="saveStatsBtn" class="btn-save" type="button">Save Dashboard</button>
+      </div>
+    </div>
+
+    <div id="ridersPage" style="display:none;">
+      <div class="panel">
+        <h3>Riders Directory</h3>
+        <div class="search-row">
+          <input id="searchRiderInput" type="text" placeholder="Search by Rider ID, Name, Store, or Bike..." />
+          <button id="clearSearchBtn" class="btn-sec" type="button">Clear</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Rider ID</th>
+                <th>Name</th>
+                <th>Mobile</th>
+                <th>Store</th>
+                <th>Bike No.</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="ridersTableBody"></tbody>
+          </table>
+        </div>
+
+        <div id="profileBox" class="profile-box">
+          <h3 id="profTitle">Rider Profile</h3>
+          <div id="profDetails" class="form-grid"></div>
+          <div id="profDocs" class="form-grid"></div>
+          <div class="actions" style="margin-top:12px;">
+            <button id="editSelectedBtn" class="btn-warn" type="button">Edit Rider</button>
+            <button id="toggleStatusSelectedBtn" class="btn-sec" type="button">Toggle Active/Inactive</button>
+            <button id="closeProfileBtn" class="btn-sec" type="button">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="addRiderPage" style="display:none;">
+      <div class="panel">
+        <h3 id="riderFormTitle">Add New Rider</h3>
+        <form id="riderForm">
+          <input id="editingOriginalId" type="hidden" />
+          <div class="form-grid">
+            <div><label>Rider ID *</label><input id="rId" type="text" required /></div>
+            <div><label>Rider Name *</label><input id="rName" type="text" required /></div>
+            <div><label>Mobile Number *</label><input id="rMobile" type="text" required /></div>
+            <div><label>Iqama Number</label><input id="rIqama" type="text" /></div>
+            <div><label>Iqama Expiry Date</label><input id="rIqamaExp" type="date" /></div>
+            <div><label>Driving License Number</label><input id="rLicense" type="text" /></div>
+            <div><label>License Expiry Date</label><input id="rLicenseExp" type="date" /></div>
+            <div><label>Store Name</label><input id="rStore" type="text" /></div>
+            <div><label>Bike Number</label><input id="rBike" type="text" /></div>
+            <div><label>Joining Date</label><input id="rJoining" type="date" /></div>
+            <div><label>Salary (SAR)</label><input id="rSalary" type="number" min="0" /></div>
+            <div>
+              <label>Rider Status</label>
+              <select id="rStatus">
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+              </select>
+            </div>
+            <div><label>Iqama Photo Upload</label><input id="rIqamaPhoto" type="file" accept="image/*" /></div>
+            <div><label>Driving License Photo Upload</label><input id="rLicensePhoto" type="file" accept="image/*" /></div>
+          </div>
+          <div class="field">
+            <label>Remarks</label>
+            <textarea id="rRemarks" rows="2"></textarea>
+          </div>
+          <div class="actions">
+            <button type="submit" class="btn-save">Save Rider</button>
+            <button id="cancelEditBtn" class="btn-sec" type="button">Reset Form</button>
+          </div>
+        </form>
+      </div>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = 'aat_rms_dashboard_v1';
+    const STATS_KEY = 'aat_rms_dashboard_v1';
+    const RIDERS_KEY = 'aat_rms_riders_v1';
+    let tempIqamaData = '';
+    let tempLicenseData = '';
+    let selectedRiderId = '';
+
     const defaultStats = {
-      totalRiders: 0, activeRiders: 0, inactiveRiders: 0,
       totalBikes: 0, availBikes: 0, maintBikes: 0,
       todayOrders: 0, dailyPerf: 0, pendingAdv: 0
     };
 
     function loadStats() {
-      try {
-        return { ...defaultStats, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') };
-      } catch {
-        return { ...defaultStats };
-      }
+      try { return { ...defaultStats, ...JSON.parse(localStorage.getItem(STATS_KEY) || '{}') }; }
+      catch { return { ...defaultStats }; }
     }
 
-    function renderStats(s) {
-      vTotalRiders.textContent = s.totalRiders;
-      vActiveRiders.textContent = s.activeRiders;
-      vInactiveRiders.textContent = s.inactiveRiders;
+    function loadRiders() {
+      try { return JSON.parse(localStorage.getItem(RIDERS_KEY) || '[]'); }
+      catch { return []; }
+    }
+
+    function saveRiders(list) {
+      localStorage.setItem(RIDERS_KEY, JSON.stringify(list));
+    }
+
+    function refreshAll() {
+      const s = loadStats();
+      const riders = loadRiders();
+      const activeCount = riders.filter(r => r.status === 'Active').length;
+      const inactiveCount = riders.filter(r => r.status !== 'Active').length;
+
+      vTotalRiders.textContent = riders.length;
+      vActiveRiders.textContent = activeCount;
+      vInactiveRiders.textContent = inactiveCount;
       vTotalBikes.textContent = s.totalBikes;
       vAvailBikes.textContent = s.availBikes;
       vMaintBikes.textContent = s.maintBikes;
@@ -130,36 +275,207 @@
       vDailyPerf.textContent = s.dailyPerf + '%';
       vPendingAdv.textContent = s.pendingAdv + ' SAR';
 
-      iTotalRiders.value = s.totalRiders;
-      iActiveRiders.value = s.activeRiders;
-      iInactiveRiders.value = s.inactiveRiders;
       iTotalBikes.value = s.totalBikes;
       iAvailBikes.value = s.availBikes;
       iMaintBikes.value = s.maintBikes;
       iTodayOrders.value = s.todayOrders;
       iDailyPerf.value = s.dailyPerf;
       iPendingAdv.value = s.pendingAdv;
+
+      renderRidersTable(searchRiderInput.value.trim().toLowerCase());
     }
 
-    function showDash(role) {
+    function switchPage(page) {
+      dashPage.style.display = page === 'dash' ? 'block' : 'none';
+      ridersPage.style.display = page === 'riders' ? 'block' : 'none';
+      addRiderPage.style.display = page === 'add' ? 'block' : 'none';
+      tabDash.classList.toggle('active', page === 'dash');
+      tabRiders.classList.toggle('active', page === 'riders');
+      tabAddRider.classList.toggle('active', page === 'add');
+    }
+
+    function showApp(role) {
       roleBadge.textContent = role;
       loginView.style.display = 'none';
-      dashView.style.display = 'block';
-      renderStats(loadStats());
+      appView.style.display = 'block';
+      refreshAll();
     }
+
+    function fileToBase64(fileInput, cb) {
+      const f = fileInput.files && fileInput.files[0];
+      if (!f) return cb(null);
+      const reader = new FileReader();
+      reader.onload = () => cb(reader.result);
+      reader.readAsDataURL(f);
+    }
+
+    function renderRidersTable(filterText) {
+      const riders = loadRiders();
+      const filtered = riders.filter(r =>
+        !filterText ||
+        String(r.id).toLowerCase().includes(filterText) ||
+        String(r.name).toLowerCase().includes(filterText) ||
+        String(r.store || '').toLowerCase().includes(filterText) ||
+        String(r.bike || '').toLowerCase().includes(filterText)
+      );
+
+      if (!filtered.length) {
+        ridersTableBody.innerHTML = '<tr><td colspan="7" style="color:#94a3b8;">No riders found.</td></tr>';
+        return;
+      }
+
+      ridersTableBody.innerHTML = filtered.map(r => `
+        <tr>
+          <td>${r.id}</td>
+          <td>${r.name}</td>
+          <td>${r.mobile}</td>
+          <td>${r.store || '-'}</td>
+          <td>${r.bike || '-'}</td>
+          <td><span class="${r.status === 'Active' ? 'badge-active' : 'badge-inactive'}">${r.status}</span></td>
+          <td>
+            <div class="actions">
+              <button class="btn-sec" type="button" onclick="openProfile('${r.id}')">Profile</button>
+              <button class="btn-warn" type="button" onclick="startEditRider('${r.id}')">Edit</button>
+              <button class="btn-sec" type="button" onclick="toggleRiderStatus('${r.id}')">${r.status === 'Active' ? 'Inactive' : 'Active'}</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    window.openProfile = function (id) {
+      const r = loadRiders().find(x => x.id === id);
+      if (!r) return;
+      selectedRiderId = id;
+      profTitle.textContent = `${r.name} (${r.id})`;
+      profDetails.innerHTML = `
+        <div><label>Mobile</label><div>${r.mobile || '-'}</div></div>
+        <div><label>Iqama No.</label><div>${r.iqama || '-'} (Exp: ${r.iqamaExp || '-'})</div></div>
+        <div><label>License No.</label><div>${r.license || '-'} (Exp: ${r.licenseExp || '-'})</div></div>
+        <div><label>Store / Bike</label><div>${r.store || '-'} / ${r.bike || '-'}</div></div>
+        <div><label>Joining / Salary</label><div>${r.joining || '-'} / ${r.salary || 0} SAR</div></div>
+        <div><label>Status / Remarks</label><div>${r.status} — ${r.remarks || '-'}</div></div>
+      `;
+      profDocs.innerHTML = `
+        <div>
+          <label>Iqama Photo</label>
+          ${r.iqamaPhoto ? `<img class="doc-preview" src="${r.iqamaPhoto}" alt="Iqama" />` : '<div style="color:#94a3b8;">No photo</div>'}
+        </div>
+        <div>
+          <label>Driving License Photo</label>
+          ${r.licensePhoto ? `<img class="doc-preview" src="${r.licensePhoto}" alt="License" />` : '<div style="color:#94a3b8;">No photo</div>'}
+        </div>
+      `;
+      profileBox.style.display = 'block';
+    };
+
+    window.startEditRider = function (id) {
+      const r = loadRiders().find(x => x.id === id);
+      if (!r) return;
+      editingOriginalId.value = r.id;
+      riderFormTitle.textContent = `Edit Rider — ${r.id}`;
+      rId.value = r.id;
+      rName.value = r.name;
+      rMobile.value = r.mobile;
+      rIqama.value = r.iqama || '';
+      rIqamaExp.value = r.iqamaExp || '';
+      rLicense.value = r.license || '';
+      rLicenseExp.value = r.licenseExp || '';
+      rStore.value = r.store || '';
+      rBike.value = r.bike || '';
+      rJoining.value = r.joining || '';
+      rSalary.value = r.salary || '';
+      rStatus.value = r.status || 'Active';
+      rRemarks.value = r.remarks || '';
+      tempIqamaData = r.iqamaPhoto || '';
+      tempLicenseData = r.licensePhoto || '';
+      switchPage('add');
+    };
+
+    window.toggleRiderStatus = function (id) {
+      const riders = loadRiders();
+      const idx = riders.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      riders[idx].status = riders[idx].status === 'Active' ? 'Inactive' : 'Active';
+      saveRiders(riders);
+      refreshAll();
+      if (selectedRiderId === id && profileBox.style.display === 'block') openProfile(id);
+    };
+
+    function resetRiderForm() {
+      riderForm.reset();
+      editingOriginalId.value = '';
+      riderFormTitle.textContent = 'Add New Rider';
+      tempIqamaData = '';
+      tempLicenseData = '';
+    }
+
+    rIqamaPhoto.addEventListener('change', () => fileToBase64(rIqamaPhoto, d => { if (d) tempIqamaData = d; }));
+    rLicensePhoto.addEventListener('change', () => fileToBase64(rLicensePhoto, d => { if (d) tempLicenseData = d; }));
+
+    riderForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const riders = loadRiders();
+      const origId = editingOriginalId.value.trim();
+      const newId = rId.value.trim();
+
+      if (!origId && riders.some(x => x.id.toLowerCase() === newId.toLowerCase())) {
+        alert('Rider ID already exists!');
+        return;
+      }
+
+      const record = {
+        id: newId,
+        name: rName.value.trim(),
+        mobile: rMobile.value.trim(),
+        iqama: rIqama.value.trim(),
+        iqamaExp: rIqamaExp.value,
+        license: rLicense.value.trim(),
+        licenseExp: rLicenseExp.value,
+        store: rStore.value.trim(),
+        bike: rBike.value.trim(),
+        joining: rJoining.value,
+        salary: Number(rSalary.value) || 0,
+        status: rStatus.value,
+        remarks: rRemarks.value.trim(),
+        iqamaPhoto: tempIqamaData,
+        licensePhoto: tempLicenseData
+      };
+
+      if (origId) {
+        const idx = riders.findIndex(x => x.id === origId);
+        if (idx !== -1) riders[idx] = record;
+      } else {
+        riders.push(record);
+      }
+
+      saveRiders(riders);
+      resetRiderForm();
+      refreshAll();
+      switchPage('riders');
+      alert('Rider saved!');
+    });
+
+    cancelEditBtn.addEventListener('click', resetRiderForm);
+    searchRiderInput.addEventListener('input', () => renderRidersTable(searchRiderInput.value.trim().toLowerCase()));
+    clearSearchBtn.addEventListener('click', () => { searchRiderInput.value = ''; renderRidersTable(''); });
+    editSelectedBtn.addEventListener('click', () => { if (selectedRiderId) startEditRider(selectedRiderId); });
+    toggleStatusSelectedBtn.addEventListener('click', () => { if (selectedRiderId) toggleRiderStatus(selectedRiderId); });
+    closeProfileBtn.addEventListener('click', () => { profileBox.style.display = 'none'; });
+
+    tabDash.addEventListener('click', () => switchPage('dash'));
+    tabRiders.addEventListener('click', () => switchPage('riders'));
+    tabAddRider.addEventListener('click', () => { resetRiderForm(); switchPage('add'); });
 
     loginForm.addEventListener('submit', function (e) {
       e.preventDefault();
       const role = roleSelect.value;
       localStorage.setItem('aat_rms_role', role);
-      showDash(role);
+      showApp(role);
     });
 
     saveStatsBtn.addEventListener('click', function () {
       const updated = {
-        totalRiders: Number(iTotalRiders.value) || 0,
-        activeRiders: Number(iActiveRiders.value) || 0,
-        inactiveRiders: Number(iInactiveRiders.value) || 0,
         totalBikes: Number(iTotalBikes.value) || 0,
         availBikes: Number(iAvailBikes.value) || 0,
         maintBikes: Number(iMaintBikes.value) || 0,
@@ -167,19 +483,19 @@
         dailyPerf: Number(iDailyPerf.value) || 0,
         pendingAdv: Number(iPendingAdv.value) || 0
       };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-      renderStats(updated);
+      localStorage.setItem(STATS_KEY, JSON.stringify(updated));
+      refreshAll();
       alert('Dashboard saved!');
     });
 
     logoutBtn.addEventListener('click', function () {
       localStorage.removeItem('aat_rms_role');
-      dashView.style.display = 'none';
+      appView.style.display = 'none';
       loginView.style.display = 'flex';
     });
 
     const savedRole = localStorage.getItem('aat_rms_role');
-    if (savedRole) showDash(savedRole);
+    if (savedRole) showApp(savedRole);
   </script>
 </body>
 </html>
