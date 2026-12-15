@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Anwar Al Taqy Logistics — Rider Management System</title>
+  <title>Anwan Al Taqy Logistics — Rider Management System</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -24,7 +24,7 @@
     .login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 18px; }
     .login-card { width: 100%; max-width: 410px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 30px; box-shadow: 0 20px 45px rgba(0,0,0,0.45); }
     .brand { text-align: center; padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
-    .brand h1 { font-size: 22px; letter-spacing: 0.8px; color: #fff; }
+    .brand h1 { font-size: 20px; letter-spacing: 0.6px; color: #fff; }
     .brand p { color: var(--muted); font-size: 13px; margin-top: 4px; }
     .welcome { text-align: center; margin-bottom: 20px; }
     .welcome h2 { font-size: 18px; margin-bottom: 4px; }
@@ -87,8 +87,8 @@
   <div id="loginView" class="login-wrap">
     <form id="loginForm" class="login-card">
       <div class="brand">
-        <h1>ANWAR AL TAQY</h1>
-        <p>Logistics & Rider Management System</p>
+        <h1>ANWAN AL TAQY LOGISTICS</h1>
+        <p>Rider & Fleet Management System</p>
       </div>
       <div class="welcome">
         <h2>Welcome Back</h2>
@@ -110,14 +110,14 @@
         <input id="passwordInput" type="password" placeholder="Enter password" required />
       </div>
       <button type="submit" class="btn-login">Login</button>
-      <div class="footer-note">Anwar Al Taqy Logistics — Secure Portal</div>
+      <div class="footer-note">Anwan Al Taqy Logistics — Secure Portal</div>
     </form>
   </div>
 
   <div id="appView" class="app">
     <div class="topbar">
       <div class="topbar-left">
-        <h2>ANWAR AL TAQY LOGISTICS</h2>
+        <h2>ANWAN AL TAQY LOGISTICS</h2>
         <span id="roleBadge" class="role-pill">Boss</span>
       </div>
       <button id="logoutBtn" class="btn-out" type="button">Logout</button>
@@ -509,3 +509,88 @@
 
       if (origId) {
         const idx = riders.findIndex(x => x.id === origId);
+        if (idx !== -1) riders[idx] = record;
+      } else {
+        riders.push(record);
+      }
+
+      saveRiders(riders);
+      resetRiderForm();
+      refreshAll();
+      switchPage('riders');
+      alert('Rider saved!');
+    });
+
+    function renderBikesTable(filterText) {
+      const bikes = loadBikes();
+      const filtered = bikes.filter(b =>
+        !filterText ||
+        String(b.number).toLowerCase().includes(filterText) ||
+        String(b.model || '').toLowerCase().includes(filterText) ||
+        String(b.riderId || '').toLowerCase().includes(filterText) ||
+        String(b.maintNote || '').toLowerCase().includes(filterText)
+      );
+
+      if (!filtered.length) {
+        bikesTableBody.innerHTML = '<tr><td colspan="7" style="color:#94a3b8;">No bikes recorded yet.</td></tr>';
+        return;
+      }
+
+      bikesTableBody.innerHTML = filtered.map(b => {
+        const badgeClass = b.status === 'Maintenance' ? 'badge-maint' : 'badge-active';
+        return `
+          <tr>
+            <td>${b.number}</td>
+            <td>${b.model || '-'}</td>
+            <td>${b.riderId || '-'}</td>
+            <td><span class="${badgeClass}">${b.status}</span></td>
+            <td>${b.maintNote || '-'}</td>
+            <td>${Number(b.maintCost) || 0} SAR</td>
+            <td>
+              <div class="actions">
+                <button class="btn-warn" type="button" onclick="startEditBike('${b.number}')">Edit</button>
+                <button class="btn-sec" type="button" onclick="cycleBikeStatus('${b.number}')">Change Status</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function resetBikeForm() {
+      bikeForm.reset();
+      editingBikeOrig.value = '';
+      bikeFormTitle.textContent = 'Add / Update Bike & Maintenance';
+    }
+
+    window.startEditBike = function (num) {
+      const b = loadBikes().find(x => x.number === num);
+      if (!b) return;
+      editingBikeOrig.value = b.number;
+      bikeFormTitle.textContent = `Edit Bike — ${b.number}`;
+      bNumber.value = b.number;
+      bModel.value = b.model || '';
+      bRiderId.value = b.riderId || '';
+      bStatus.value = b.status || 'Available';
+      bMaintNote.value = b.maintNote || '';
+      bMaintCost.value = b.maintCost || '';
+    };
+
+    window.cycleBikeStatus = function (num) {
+      const order = ['Available', 'Assigned', 'Maintenance'];
+      const bikes = loadBikes();
+      const idx = bikes.findIndex(x => x.number === num);
+      if (idx === -1) return;
+      const nextIdx = (order.indexOf(bikes[idx].status) + 1) % order.length;
+      bikes[idx].status = order[nextIdx];
+      saveBikes(bikes);
+      refreshAll();
+    };
+
+    bikeForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const bikes = loadBikes();
+      const origNum = editingBikeOrig.value.trim();
+      const newNum = bNumber.value.trim();
+
+      if (!
