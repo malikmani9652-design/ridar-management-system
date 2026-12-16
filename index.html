@@ -7,247 +7,672 @@
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; font-family: Arial, sans-serif; background: #0f172a; color: #f8fafc; }
-    header { background: #1e293b; padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-bottom: 1px solid #334155; }
-    .login-box { max-width: 390px; margin: 55px auto; background: #1e293b; padding: 22px; border-radius: 10px; border: 1px solid #334155; }
-    .layout { display: flex; align-items: flex-start; gap: 16px; max-width: 1360px; margin: 16px auto; padding: 0 16px; }
-    main.main-view { flex: 1; min-width: 0; }
-    aside.right-panel { width: 245px; flex-shrink: 0; background: #162032; border: 1px solid #334155; border-radius: 10px; padding: 12px 10px; display: flex; flex-direction: column; gap: 6px; position: sticky; top: 14px; }
-    .right-title { font-size: 12px; text-transform: uppercase; letter-spacing: 0.6px; color: #94a3b8; padding: 2px 8px 6px; font-weight: 700; border-bottom: 1px solid #334155; margin-bottom: 2px; }
-    aside.right-panel button { width: 100%; text-align: left; background: #1e293b; color: #e2e8f0; border: 1px solid #334155; padding: 9px 11px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 13px; display: flex; align-items: center; gap: 8px; }
-    aside.right-panel button:hover { background: #273549; color: #ffffff; }
-    aside.right-panel button.active { background: rgba(37, 99, 235, 0.28); color: #93c5fd; border-color: #60a5fa; }
+
+    header {
+      background: #1e293b;
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1px solid #334155;
+    }
+
+    #loginBox {
+      max-width: 390px;
+      margin: 50px auto;
+      background: #1e293b;
+      padding: 22px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      display: block;
+    }
+
+    #appBox {
+      display: none;
+      max-width: 1360px;
+      margin: 16px auto;
+      padding: 0 16px;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    #appBox.open {
+      display: flex;
+    }
+
+    .left-area {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .right-menu {
+      width: 245px;
+      flex-shrink: 0;
+      background: #162032;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 12px 10px;
+      position: sticky;
+      top: 14px;
+    }
+
+    .right-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      color: #94a3b8;
+      font-weight: 700;
+      padding: 0 6px 8px;
+      border-bottom: 1px solid #334155;
+      margin-bottom: 8px;
+    }
+
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      padding: 9px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-btn:hover { background: #273549; color: #fff; }
+    .nav-btn.active { background: #1d4ed8; color: #fff; border-color: #60a5fa; }
+
     .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
-    .c-dash { background: #38bdf8; }
-    .c-rider { background: #34d399; }
-    .c-ord { background: #f59e0b; }
-    .c-adv { background: #f472b6; }
-    .c-iqama { background: #60a5fa; }
-    .c-bike { background: #fbbf24; }
-    .c-uni { background: #a78bfa; }
-    .c-safe { background: #2dd4bf; }
-    .c-store { background: #fb7185; }
-    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; margin-bottom: 16px; }
-    .card, .panel { background: #1e293b; padding: 16px; border-radius: 10px; border: 1px solid #334155; margin-bottom: 16px; }
-    .card.t-dash { border-top: 3px solid #38bdf8; }
-    .card.t-rider { border-top: 3px solid #34d399; }
-    .card.t-ord { border-top: 3px solid #f59e0b; }
-    .card.t-adv { border-top: 3px solid #f472b6; }
-    .card.t-iqama { border-top: 3px solid #60a5fa; }
-    .card.t-bike { border-top: 3px solid #fbbf24; }
-    .card.t-uni { border-top: 3px solid #a78bfa; }
-    .card.t-safe { border-top: 3px solid #2dd4bf; }
-    .card.t-store { border-top: 3px solid #fb7185; }
+    .d1 { background: #38bdf8; }
+    .d2 { background: #34d399; }
+    .d3 { background: #f59e0b; }
+    .d4 { background: #f472b6; }
+    .d5 { background: #60a5fa; }
+    .d6 { background: #fbbf24; }
+    .d7 { background: #a78bfa; }
+    .d8 { background: #2dd4bf; }
+    .d9 { background: #fb7185; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .card, .box {
+      background: #1e293b;
+      padding: 16px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      margin-bottom: 16px;
+    }
+
     .card small { color: #94a3b8; display: block; margin-bottom: 5px; }
     .card strong { font-size: 18px; }
+
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; }
-    .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; margin: 12px 0 6px; }
-    .filter-bar > div { min-width: 160px; flex: 1; }
+    .filter-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; margin: 12px 0 6px; }
+    .filter-row > div { min-width: 160px; flex: 1; }
+
     label { display: block; font-size: 13px; color: #cbd5e1; margin-bottom: 4px; }
-    input, select { width: 100%; padding: 9px 10px; margin-bottom: 10px; border-radius: 6px; border: 1px solid #475569; background: #0f172a; color: #fff; }
-    .filter-bar input, .filter-bar select { margin-bottom: 0; }
-    button.btn { background: #2563eb; color: #fff; border: none; padding: 10px 14px; border-radius: 6px; cursor: pointer; font-weight: 600; }
-    button.sec { background: #475569; color: #fff; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-weight: 600; }
-    button.del { background: #dc2626; color: #fff; border: none; padding: 5px 9px; border-radius: 5px; cursor: pointer; font-size: 12px; }
-    .detail-box { background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 14px; margin-top: 14px; }
-    .status-msg { color: #34d399; font-size: 13px; margin-left: 10px; font-weight: 600; }
+    input, select {
+      width: 100%;
+      padding: 9px 10px;
+      margin-bottom: 10px;
+      border-radius: 6px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #fff;
+    }
+    .filter-row input, .filter-row select { margin-bottom: 0; }
+
+    .btn {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .sec {
+      background: #475569;
+      color: #fff;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .del {
+      background: #dc2626;
+      color: #fff;
+      border: none;
+      padding: 5px 9px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .detail-box {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 14px;
+      margin-top: 14px;
+    }
+
+    .ok-msg { color: #34d399; font-size: 13px; margin-left: 10px; font-weight: 600; }
+    .err-msg { color: #f87171; font-size: 13px; min-height: 18px; }
     table { width: 100%; border-collapse: collapse; margin-top: 10px; }
     th, td { border-bottom: 1px solid #334155; padding: 8px; text-align: left; font-size: 13px; }
-    .hidden { display: none; }
-    .err { color: #f87171; font-size: 13px; min-height: 18px; }
+    .sec-view { display: none; }
+    .sec-view.show { display: block; }
+    #topSession { display: none; }
+    #topSession.show { display: inline-flex; align-items: center; gap: 10px; }
+
     @media (max-width: 860px) {
-      .layout { flex-direction: column; }
-      aside.right-panel { width: 100%; position: static; }
+      #appBox.open { flex-direction: column; }
+      .right-menu { width: 100%; position: static; }
     }
   </style>
 </head>
 <body>
   <header>
     <div><strong>ANWAN AL TAQY LOGISTICS</strong> — Operations Portal</div>
-    <div id="topBar" class="hidden">
-      <span id="userLabel"></span>
-      <button id="logoutBtn" class="sec" type="button">Logout</button>
+    <div id="topSession">
+      <span id="whoAmI"></span>
+      <button id="btnLogout" class="sec" type="button">Logout</button>
     </div>
   </header>
 
-  <div id="loginScreen" class="login-box">
-    <h3>Portal Login</h3>
-    <form id="loginForm">
-      <label for="roleSel">Role</label>
-      <select id="roleSel">
+  <div id="loginBox">
+    <h3 style="margin-top:0;">Portal Login</h3>
+    <form id="formLogin">
+      <label for="selRole">Role</label>
+      <select id="selRole">
         <option value="Super Admin">Super Admin</option>
         <option value="Boss">Boss</option>
       </select>
-      <label for="userInp">Username</label>
-      <input id="userInp" type="text" placeholder="anwanaltaqy" required />
-      <label for="passInp">Password</label>
-      <input id="passInp" type="password" placeholder="Password" required />
+
+      <label for="inpUser">Username</label>
+      <input id="inpUser" type="text" placeholder="anwanaltaqy" required />
+
+      <label for="inpPass">Password</label>
+      <input id="inpPass" type="password" placeholder="Password" required />
+
       <button type="submit" class="btn" style="width:100%;">Login</button>
     </form>
-    <p id="errMsg" class="err"></p>
+    <p id="loginErr" class="err-msg"></p>
   </div>
 
-  <div id="appScreen" class="layout hidden">
-    <main class="main-view">
+  <div id="appBox">
+    <div class="left-area">
       <div class="cards">
-        <div class="card t-rider"><small>Total Riders</small><strong id="kRiders">0</strong></div>
-        <div class="card t-ord"><small>Today's Total Orders</small><strong id="kTodayTotalOrders">0</strong></div>
-        <div class="card t-ord"><small>Today's Batch Orders</small><strong id="kTodayBatch">0</strong></div>
-        <div class="card t-ord"><small>Today's Associate Orders</small><strong id="kTodayAssoc">0</strong></div>
-        <div class="card t-adv"><small>Total Advance Given</small><strong id="kAdvanceTotal">0 SAR</strong></div>
-        <div class="card t-bike"><small>Total Bikes</small><strong id="kBikes">0</strong></div>
-        <div class="card t-bike"><small>Bike Maintenances</small><strong id="kMaintCount">0</strong></div>
-        <div class="card t-iqama"><small>ID & Iqama Saved</small><strong id="kIqama">0</strong></div>
-        <div class="card t-uni"><small>Uniforms</small><strong id="kUniforms">0</strong></div>
-        <div class="card t-safe"><small>Safeties</small><strong id="kSafeties">0</strong></div>
-        <div class="card t-store"><small>Store Total (SAR)</small><strong id="kStore">0 SAR</strong></div>
+        <div class="card" style="border-top:3px solid #34d399;"><small>Total Riders</small><strong id="sRiders">0</strong></div>
+        <div class="card" style="border-top:3px solid #f59e0b;"><small>Today's Total Orders</small><strong id="sTodayOrd">0</strong></div>
+        <div class="card" style="border-top:3px solid #f59e0b;"><small>Today's Batch Orders</small><strong id="sTodayBatch">0</strong></div>
+        <div class="card" style="border-top:3px solid #f59e0b;"><small>Today's Associate Orders</small><strong id="sTodayAssoc">0</strong></div>
+        <div class="card" style="border-top:3px solid #f472b6;"><small>Total Advance Given</small><strong id="sAdv">0 SAR</strong></div>
+        <div class="card" style="border-top:3px solid #fbbf24;"><small>Total Bikes</small><strong id="sBikes">0</strong></div>
+        <div class="card" style="border-top:3px solid #fbbf24;"><small>Bike Maintenances</small><strong id="sMaint">0</strong></div>
+        <div class="card" style="border-top:3px solid #60a5fa;"><small>ID & Iqama Saved</small><strong id="sIqama">0</strong></div>
+        <div class="card" style="border-top:3px solid #a78bfa;"><small>Uniforms</small><strong id="sUni">0</strong></div>
+        <div class="card" style="border-top:3px solid #2dd4bf;"><small>Safeties</small><strong id="sSafe">0</strong></div>
+        <div class="card" style="border-top:3px solid #fb7185;"><small>Store Total (SAR)</small><strong id="sStore">0 SAR</strong></div>
       </div>
 
-      <section id="pageDashboard" class="page-panel">
-        <div class="panel" style="border-left:4px solid #38bdf8;">
-          <h3>Dashboard Overview</h3>
-          <p style="color:#cbd5e1;margin:0;font-size:14px;">Right side panel se kisi bhi section par click karein.</p>
+      <section id="viewDashboard" class="sec-view show">
+        <div class="box" style="border-left:4px solid #38bdf8;">
+          <h3 style="margin-top:0;">Dashboard</h3>
+          <p style="color:#cbd5e1;margin:0;font-size:14px;">Right side menu se kisi bhi section par click karein.</p>
         </div>
       </section>
 
-      <section id="pageRiders" class="page-panel hidden">
-        <div class="panel" style="border-left:4px solid #34d399;">
-          <h3>Riders — Rider ID & Work</h3>
-          <form id="riderForm">
+      <section id="viewRiders" class="sec-view">
+        <div class="box" style="border-left:4px solid #34d399;">
+          <h3 style="margin-top:0;">Riders & Details</h3>
+          <form id="formRider">
             <div class="grid-3">
               <div><label for="rId">Rider ID</label><input id="rId" type="text" placeholder="e.g. R-101" required /></div>
               <div><label for="rName">Rider Name</label><input id="rName" type="text" placeholder="Rider Name" required /></div>
               <div><label for="rPhone">Phone Number</label><input id="rPhone" type="text" placeholder="Phone Number" required /></div>
               <div><label for="rStore">Store / Zone</label><input id="rStore" type="text" placeholder="Store Name" /></div>
-              <div><label for="rBikeNum">Assigned Bike #</label><input id="rBikeNum" type="text" placeholder="e.g. BK-204" /></div>
+              <div><label for="rBike">Assigned Bike #</label><input id="rBike" type="text" placeholder="e.g. BK-204" /></div>
               <div><label for="rStatus">Status</label><select id="rStatus"><option value="Active">Active</option><option value="Inactive">Inactive</option></select></div>
             </div>
             <button type="submit" class="btn">Save Rider</button>
-            <span id="msgRider" class="status-msg"></span>
+            <span id="mRider" class="ok-msg"></span>
           </form>
           <table>
             <thead><tr><th>Rider ID</th><th>Name</th><th>Phone</th><th>Store</th><th>Bike #</th><th>Maint. Count</th><th>Total Advance</th><th>Status</th><th>Action</th></tr></thead>
-            <tbody id="tbRiders"></tbody>
+            <tbody id="tRiders"></tbody>
           </table>
           <div class="detail-box">
             <h4 style="margin:0 0 10px;">Rider Complete Detail</h4>
             <div style="max-width:340px;">
-              <label for="detailRiderSel">Select Rider</label>
-              <select id="detailRiderSel"><option value="">-- Select Rider --</option></select>
+              <label for="pickRider">Select Rider</label>
+              <select id="pickRider"><option value="">-- Select Rider --</option></select>
             </div>
-            <div id="riderDetailContent" style="font-size:14px;color:#cbd5e1;margin-top:8px;">Koi rider select karein.</div>
+            <div id="riderInfoBox" style="font-size:14px;color:#cbd5e1;margin-top:8px;">Koi rider select karein.</div>
           </div>
         </div>
       </section>
 
-      <section id="pageOrders" class="page-panel hidden">
-        <div class="panel" style="border-left:4px solid #f59e0b;">
-          <h3>Orders System — Daily, Batch & Associate Orders</h3>
-          <form id="orderForm">
+      <section id="viewOrders" class="sec-view">
+        <div class="box" style="border-left:4px solid #f59e0b;">
+          <h3 style="margin-top:0;">Orders (Daily, Batch & Associate)</h3>
+          <form id="formOrder">
             <div class="grid-3">
               <div><label for="oDate">Date</label><input id="oDate" type="date" required /></div>
-              <div><label for="oRiderId">Rider ID</label><input id="oRiderId" type="text" placeholder="e.g. R-101" required /></div>
-              <div><label for="oRiderName">Rider Name</label><input id="oRiderName" type="text" placeholder="Rider Name" required /></div>
+              <div><label for="oRid">Rider ID</label><input id="oRid" type="text" placeholder="e.g. R-101" required /></div>
+              <div><label for="oRname">Rider Name</label><input id="oRname" type="text" placeholder="Rider Name" required /></div>
               <div><label for="oDaily">Daily Orders</label><input id="oDaily" type="number" min="0" value="0" required /></div>
               <div><label for="oBatch">Batch Orders</label><input id="oBatch" type="number" min="0" value="0" required /></div>
               <div><label for="oAssoc">Associate Orders</label><input id="oAssoc" type="number" min="0" value="0" required /></div>
             </div>
             <button type="submit" class="btn">Add Order Record</button>
-            <span id="msgOrder" class="status-msg"></span>
+            <span id="mOrder" class="ok-msg"></span>
           </form>
-          <div class="filter-bar">
-            <div><label for="fOrderRider">Rider ID / Name</label><input id="fOrderRider" type="text" placeholder="Search Rider ID or Name" /></div>
-            <div><label for="fOrderDate">Date</label><input id="fOrderDate" type="date" /></div>
-            <div><button id="clearOrderFilterBtn" class="sec" type="button">Show All Orders</button></div>
+          <div class="filter-row">
+            <div><label for="fltRider">Filter Rider ID / Name</label><input id="fltRider" type="text" placeholder="Rider ID or Name" /></div>
+            <div><label for="fltDate">Filter Date</label><input id="fltDate" type="date" /></div>
+            <div><button id="btnClearFlt" class="sec" type="button">Show All</button></div>
           </div>
           <table>
             <thead><tr><th>Date</th><th>Rider ID</th><th>Rider Name</th><th>Daily</th><th>Batch</th><th>Associate</th><th>Total</th><th>Action</th></tr></thead>
-            <tbody id="tbOrders"></tbody>
+            <tbody id="tOrders"></tbody>
           </table>
         </div>
       </section>
 
-      <section id="pageAdvance" class="page-panel hidden">
-        <div class="panel" style="border-left:4px solid #f472b6;">
-          <h3>Advance Management</h3>
-          <form id="advanceForm">
+      <section id="viewAdvance" class="sec-view">
+        <div class="box" style="border-left:4px solid #f472b6;">
+          <h3 style="margin-top:0;">Advance & Dates</h3>
+          <form id="formAdv">
             <div class="grid-3">
               <div><label for="aDate">Advance Date</label><input id="aDate" type="date" required /></div>
-              <div><label for="aRiderId">Rider ID</label><input id="aRiderId" type="text" placeholder="e.g. R-101" required /></div>
-              <div><label for="aRiderName">Rider Name</label><input id="aRiderName" type="text" placeholder="Rider Name" required /></div>
-              <div><label for="aAmount">Advance Amount (SAR)</label><input id="aAmount" type="number" min="1" placeholder="0" required /></div>
+              <div><label for="aRid">Rider ID</label><input id="aRid" type="text" placeholder="e.g. R-101" required /></div>
+              <div><label for="aRname">Rider Name</label><input id="aRname" type="text" placeholder="Rider Name" required /></div>
+              <div><label for="aAmt">Amount (SAR)</label><input id="aAmt" type="number" min="1" placeholder="0" required /></div>
               <div><label for="aNote">Remarks</label><input id="aNote" type="text" placeholder="Optional note" /></div>
             </div>
             <button type="submit" class="btn">Save Advance</button>
-            <span id="msgAdvance" class="status-msg"></span>
+            <span id="mAdv" class="ok-msg"></span>
           </form>
           <table>
             <thead><tr><th>Date</th><th>Rider ID</th><th>Rider Name</th><th>Amount (SAR)</th><th>Remarks</th><th>Action</th></tr></thead>
-            <tbody id="tbAdvance"></tbody>
+            <tbody id="tAdv"></tbody>
           </table>
         </div>
       </section>
 
-      <section id="pageIdIqama" class="page-panel hidden">
-        <div class="panel" style="border-left:4px solid #60a5fa;">
-          <h3>ID & Iqama Structure</h3>
-          <form id="iqamaForm">
+      <section id="viewIqama" class="sec-view">
+        <div class="box" style="border-left:4px solid #60a5fa;">
+          <h3 style="margin-top:0;">ID & Iqama</h3>
+          <form id="formIq">
             <div class="grid-3">
-              <div><label for="iqRiderId">Rider ID</label><input id="iqRiderId" type="text" placeholder="e.g. R-101" required /></div>
+              <div><label for="iqRid">Rider ID</label><input id="iqRid" type="text" placeholder="e.g. R-101" required /></div>
               <div><label for="iqName">Full Name</label><input id="iqName" type="text" placeholder="Full Name" required /></div>
-              <div><label for="iqIdNo">ID Number</label><input id="iqIdNo" type="text" placeholder="ID Number" /></div>
+              <div><label for="iqId">ID Number</label><input id="iqId" type="text" placeholder="ID Number" /></div>
               <div><label for="iqNum">Iqama Number</label><input id="iqNum" type="text" placeholder="Iqama Number" required /></div>
-              <div><label for="iqExp">Iqama Expiry Date</label><input id="iqExp" type="date" /></div>
-              <div><label for="iqLic">License Number</label><input id="iqLic" type="text" placeholder="Driving License #" /></div>
+              <div><label for="iqExp">Expiry Date</label><input id="iqExp" type="date" /></div>
+              <div><label for="iqLic">License Number</label><input id="iqLic" type="text" placeholder="License #" /></div>
             </div>
             <button type="submit" class="btn">Save ID & Iqama</button>
-            <span id="msgIqama" class="status-msg"></span>
+            <span id="mIq" class="ok-msg"></span>
           </form>
           <table>
             <thead><tr><th>Rider ID</th><th>Name</th><th>ID Number</th><th>Iqama Number</th><th>Expiry</th><th>License</th><th>Action</th></tr></thead>
-            <tbody id="tbIqama"></tbody>
+            <tbody id="tIq"></tbody>
           </table>
         </div>
       </section>
 
-      <section id="pageBikes" class="page-panel hidden">
-        <div class="panel" style="border-left:4px solid #fbbf24;">
-          <h3>Bikes & Maintenance</h3>
-          <form id="bikeForm">
+      <section id="viewBikes" class="sec-view">
+        <div class="box" style="border-left:4px solid #fbbf24;">
+          <h3 style="margin-top:0;">Bikes & Maintenance</h3>
+          <form id="formBike">
             <div class="grid-3">
               <div><label for="bNum">Bike Number</label><input id="bNum" type="text" placeholder="e.g. BK-204" required /></div>
-              <div><label for="bModel">Bike Model</label><input id="bModel" type="text" placeholder="Model / Plate" /></div>
-              <div><label for="bRiderId">Assigned Rider ID</label><input id="bRiderId" type="text" placeholder="e.g. R-101" /></div>
+              <div><label for="bMod">Model</label><input id="bMod" type="text" placeholder="Model / Plate" /></div>
+              <div><label for="bRid">Assigned Rider ID</label><input id="bRid" type="text" placeholder="e.g. R-101" /></div>
               <div><label for="bStore">Store</label><input id="bStore" type="text" placeholder="Store Name" /></div>
-              <div><label for="bStatus">Status</label><select id="bStatus"><option value="Working">Working</option><option value="Available">Available</option><option value="Under Repair">Under Repair</option><option value="Other">Other</option></select></div>
+              <div><label for="bSt">Status</label><select id="bSt"><option value="Working">Working</option><option value="Available">Available</option><option value="Under Repair">Under Repair</option><option value="Other">Other</option></select></div>
             </div>
             <button type="submit" class="btn">Save Bike</button>
-            <span id="msgBike" class="status-msg"></span>
+            <span id="mBike" class="ok-msg"></span>
           </form>
           <table>
             <thead><tr><th>Bike #</th><th>Model</th><th>Rider ID</th><th>Store</th><th>Status</th><th>Maint. Count</th><th>Action</th></tr></thead>
-            <tbody id="tbBikes"></tbody>
+            <tbody id="tBikes"></tbody>
           </table>
           <hr style="border:none;border-top:1px solid #334155;margin:18px 0;" />
-          <h4 style="margin:0 0 8px;">Add Bike Maintenance Record</h4>
-          <form id="maintForm">
+          <h4 style="margin:0 0 8px;">Add Bike Maintenance</h4>
+          <form id="formMaint">
             <div class="grid-3">
-              <div><label for="mBikeNum">Bike Number</label><input id="mBikeNum" type="text" placeholder="e.g. BK-204" required /></div>
-              <div><label for="mRiderId">Rider ID (Optional)</label><input id="mRiderId" type="text" placeholder="e.g. R-101" /></div>
-              <div><label for="mDate">Maintenance Date</label><input id="mDate" type="date" required /></div>
-              <div><label for="mType">Maintenance Type</label><select id="mType"><option value="Oil Change">Oil Change</option><option value="Tyre Replacement">Tyre Replacement</option><option value="Engine Repair">Engine Repair</option><option value="Brake Repair">Brake Repair</option><option value="Battery">Battery</option><option value="General Maintenance">General Maintenance</option><option value="Other">Other</option></select></div>
+              <div><label for="mBike">Bike Number</label><input id="mBike" type="text" placeholder="e.g. BK-204" required /></div>
+              <div><label for="mRid">Rider ID</label><input id="mRid" type="text" placeholder="e.g. R-101" /></div>
+              <div><label for="mDate">Date</label><input id="mDate" type="date" required /></div>
+              <div><label for="mType">Type</label><select id="mType"><option value="Oil Change">Oil Change</option><option value="Tyre Replacement">Tyre Replacement</option><option value="Engine Repair">Engine Repair</option><option value="Brake Repair">Brake Repair</option><option value="Battery">Battery</option><option value="General Maintenance">General Maintenance</option><option value="Other">Other</option></select></div>
               <div><label for="mCost">Cost (SAR)</label><input id="mCost" type="number" min="0" value="0" /></div>
-              <div><label for="mNote">Workshop / Remarks</label><input id="mNote" type="text" placeholder="Workshop or note" /></div>
+              <div><label for="mNote">Remarks</label><input id="mNote" type="text" placeholder="Workshop / note" /></div>
             </div>
             <button type="submit" class="btn">Add Maintenance</button>
-            <span id="msgMaint" class="status-msg"></span>
+            <span id="mMaint" class="ok-msg"></span>
           </form>
           <table>
             <thead><tr><th>Date</th><th>Bike #</th><th>Rider ID</th><th>Type</th><th>Cost (SAR)</th><th>Remarks</th><th>Action</th></tr></thead>
-            <tbody id="tbMaint"></tbody>
+            <tbody id="tMaint"></tbody>
           </table>
         </div>
       </section>
 
-      <section id="pageUniforms" class="page-panel hidden">
-        <div class="panel" style="border-left:4px solid #a78bfa;">
-          <h3>Uniform
+      <section id="viewUniforms" class="sec-view">
+        <div class="box" style="border-left:4px solid #a78bfa;">
+          <h3 style="margin-top:0;">Uniforms</h3>
+          <form id="formUni">
+            <div class="grid-3">
+              <div><label for="uRid">Rider ID / Name</label><input id="uRid" type="text" placeholder="Rider ID or Name" required /></div>
+              <div><label for="uItem">Item / Size</label><input id="uItem" type="text" placeholder="Shirt / Jacket (L)" required /></div>
+              <div><label for="uQty">Quantity</label><input id="uQty" type="number" min="1" value="1" /></div>
+            </div>
+            <button type="submit" class="btn">Add Uniform</button>
+            <span id="mUni" class="ok-msg"></span>
+          </form>
+          <table>
+            <thead><tr><th>Rider</th><th>Item / Size</th><th>Qty</th><th>Action</th></tr></thead>
+            <tbody id="tUni"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="viewSafeties" class="sec-view">
+        <div class="box" style="border-left:4px solid #2dd4bf;">
+          <h3 style="margin-top:0;">Safeties</h3>
+          <form id="formSafe">
+            <div class="grid-3">
+              <div><label for="sRid">Rider ID / Name</label><input id="sRid" type="text" placeholder="Rider ID or Name" required /></div>
+              <div><label for="sGear">Safety Gear</label><input id="sGear" type="text" placeholder="Helmet / Vest / Guard" required /></div>
+              <div><label for="sCond">Condition</label><select id="sCond"><option value="Issued">Issued</option><option value="Good">Good</option><option value="Replace Needed">Replace Needed</option></select></div>
+            </div>
+            <button type="submit" class="btn">Add Safety</button>
+            <span id="mSafe" class="ok-msg"></span>
+          </form>
+          <table>
+            <thead><tr><th>Rider</th><th>Safety Gear</th><th>Condition</th><th>Action</th></tr></thead>
+            <tbody id="tSafe"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="viewStore" class="sec-view">
+        <div class="box" style="border-left:4px solid #fb7185;">
+          <h3 style="margin-top:0;">Rider Store</h3>
+          <form id="formStore">
+            <div class="grid-3">
+              <div><label for="stRid">Rider ID / Name</label><input id="stRid" type="text" placeholder="Rider ID or Name" required /></div>
+              <div><label for="stItem">Item</label><input id="stItem" type="text" placeholder="Store Item" required /></div>
+              <div><label for="stAmt">Amount (SAR)</label><input id="stAmt" type="number" placeholder="0" required /></div>
+            </div>
+            <button type="submit" class="btn">Add Store Entry</button>
+            <span id="mStore" class="ok-msg"></span>
+          </form>
+          <table>
+            <thead><tr><th>Rider</th><th>Item</th><th>Amount (SAR)</th><th>Action</th></tr></thead>
+            <tbody id="tStore"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <aside class="right-menu" id="sideMenu">
+      <div class="right-title">Sections (Right Side)</div>
+      <button type="button" class="nav-btn active" data-view="viewDashboard"><span class="dot d1"></span>Dashboard</button>
+      <button type="button" class="nav-btn" data-view="viewRiders"><span class="dot d2"></span>Riders & Details</button>
+      <button type="button" class="nav-btn" data-view="viewOrders"><span class="dot d3"></span>Orders (Daily/Batch/Assoc)</button>
+      <button type="button" class="nav-btn" data-view="viewAdvance"><span class="dot d4"></span>Advance & Dates</button>
+      <button type="button" class="nav-btn" data-view="viewIqama"><span class="dot d5"></span>ID & Iqama</button>
+      <button type="button" class="nav-btn" data-view="viewBikes"><span class="dot d6"></span>Bikes & Maintenance</button>
+      <button type="button" class="nav-btn" data-view="viewUniforms"><span class="dot d7"></span>Uniforms</button>
+      <button type="button" class="nav-btn" data-view="viewSafeties"><span class="dot d8"></span>Safeties</button>
+      <button type="button" class="nav-btn" data-view="viewStore"><span class="dot d9"></span>Rider Store</button>
+    </aside>
+  </div>
+
+  <script>
+    const DB_KEY = "aal_clean_db_v2";
+    const SESSION_KEY = "aal_clean_sess_v2";
+
+    function todayStr() {
+      const d = new Date();
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    }
+
+    function loadObj(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function saveObj(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch (e) {}
+    }
+
+    const rawDb = loadObj(DB_KEY, {});
+    const db = {
+      riders: Array.isArray(rawDb.riders) ? rawDb.riders : [],
+      orders: Array.isArray(rawDb.orders) ? rawDb.orders : [],
+      advances: Array.isArray(rawDb.advances) ? rawDb.advances : [],
+      iqamas: Array.isArray(rawDb.iqamas) ? rawDb.iqamas : [],
+      bikes: Array.isArray(rawDb.bikes) ? rawDb.bikes : [],
+      maint: Array.isArray(rawDb.maint) ? rawDb.maint : [],
+      uniforms: Array.isArray(rawDb.uniforms) ? rawDb.uniforms : [],
+      safeties: Array.isArray(rawDb.safeties) ? rawDb.safeties : [],
+      store: Array.isArray(rawDb.store) ? rawDb.store : []
+    };
+
+    const loginBox = document.getElementById("loginBox");
+    const appBox = document.getElementById("appBox");
+    const topSession = document.getElementById("topSession");
+    const whoAmI = document.getElementById("whoAmI");
+    const loginErr = document.getElementById("loginErr");
+
+    function showNotice(id, msg) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = msg;
+      setTimeout(() => { if (el.textContent === msg) el.textContent = ""; }, 2000);
+    }
+
+    function makeCell(text) {
+      const td = document.createElement("td");
+      td.textContent = text === undefined || text === null || text === "" ? "-" : String(text);
+      return td;
+    }
+
+    function makeDelCell(arrName, idx) {
+      const td = document.createElement("td");
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "del";
+      btn.textContent = "Delete";
+      btn.onclick = function () {
+        db[arrName].splice(idx, 1);
+        saveObj(DB_KEY, db);
+        drawAll();
+      };
+      td.appendChild(btn);
+      return td;
+    }
+
+    function maintCountFor(bikeNum, riderId) {
+      const bn = String(bikeNum || "").trim().toLowerCase();
+      const ri = String(riderId || "").trim().toLowerCase();
+      return db.maint.filter(m =>
+        (bn && String(m.bikeNum || "").trim().toLowerCase() === bn) ||
+        (ri && String(m.riderId || "").trim().toLowerCase() === ri)
+      ).length;
+    }
+
+    function advSumFor(riderId, riderName) {
+      const ri = String(riderId || "").trim().toLowerCase();
+      const rn = String(riderName || "").trim().toLowerCase();
+      return db.advances
+        .filter(a =>
+          (ri && String(a.riderId || "").trim().toLowerCase() === ri) ||
+          (rn && String(a.riderName || "").trim().toLowerCase() === rn)
+        )
+        .reduce((sum, a) => sum + Number(a.amount || 0), 0);
+    }
+
+    function drawRiderDetails() {
+      const sel = document.getElementById("pickRider");
+      const box = document.getElementById("riderInfoBox");
+      if (!sel || !box) return;
+      const oldVal = sel.value;
+      sel.innerHTML = '<option value="">-- Select Rider --</option>';
+      db.riders.forEach((r, i) => {
+        const opt = document.createElement("option");
+        opt.value = String(i);
+        opt.textContent = (r.riderId || "-") + " — " + (r.name || "-");
+        sel.appendChild(opt);
+      });
+      if (oldVal !== "" && Number(oldVal) < db.riders.length) sel.value = oldVal;
+      if (sel.value === "") {
+        box.textContent = "Koi rider select karein.";
+        return;
+      }
+      const r = db.riders[Number(sel.value)];
+      if (!r) return;
+      const bObj = db.bikes.find(b =>
+        String(b.riderId || "").trim().toLowerCase() === String(r.riderId || "").trim().toLowerCase() ||
+        (r.bike && String(b.number || "").trim().toLowerCase() === String(r.bike).trim().toLowerCase())
+      );
+      const bikeNo = r.bike || (bObj ? bObj.number : "Not Assigned");
+      const mCnt = maintCountFor(bikeNo, r.riderId);
+      const aSum = advSumFor(r.riderId, r.name);
+      const ordSum = db.orders
+        .filter(o => String(o.riderId || "").trim().toLowerCase() === String(r.riderId || "").trim().toLowerCase())
+        .reduce((s, o) => s + Number(o.daily || 0) + Number(o.batch || 0) + Number(o.assoc || 0), 0);
+      box.textContent =
+        "Rider: " + (r.name || "-") + " (" + (r.riderId || "-") + ") | Phone: " + (r.phone || "-") +
+        " | Bike: " + bikeNo + " | Maintenance: " + mCnt + " dafa | Advance: " + aSum + " SAR | Orders: " + ordSum;
+    }
+
+    function drawAll() {
+      const td = todayStr();
+      const todayOrds = db.orders.filter(o => o.date === td);
+      document.getElementById("sRiders").textContent = String(db.riders.length);
+      document.getElementById("sTodayBatch").textContent = String(todayOrds.reduce((s, o) => s + Number(o.batch || 0), 0));
+      document.getElementById("sTodayAssoc").textContent = String(todayOrds.reduce((s, o) => s + Number(o.assoc || 0), 0));
+      document.getElementById("sTodayOrd").textContent = String(todayOrds.reduce((s, o) => s + Number(o.daily || 0) + Number(o.batch || 0) + Number(o.assoc || 0), 0));
+      document.getElementById("sAdv").textContent = db.advances.reduce((s, a) => s + Number(a.amount || 0), 0) + " SAR";
+      document.getElementById("sBikes").textContent = String(db.bikes.length);
+      document.getElementById("sMaint").textContent = String(db.maint.length);
+      document.getElementById("sIqama").textContent = String(db.iqamas.length);
+      document.getElementById("sUni").textContent = String(db.uniforms.length);
+      document.getElementById("sSafe").textContent = String(db.safeties.length);
+      document.getElementById("sStore").textContent = db.store.reduce((s, i) => s + Number(i.amount || 0), 0) + " SAR";
+
+      const tR = document.getElementById("tRiders"); tR.innerHTML = "";
+      db.riders.forEach((r, i) => {
+        const bObj = db.bikes.find(b => String(b.riderId || "").trim().toLowerCase() === String(r.riderId || "").trim().toLowerCase());
+        const bikeNo = r.bike || (bObj ? bObj.number : "-");
+        const tr = document.createElement("tr");
+        [r.riderId, r.name, r.phone, r.store, bikeNo, maintCountFor(bikeNo, r.riderId) + " dafa", advSumFor(r.riderId, r.name) + " SAR", r.status].forEach(v => tr.appendChild(makeCell(v)));
+        tr.appendChild(makeDelCell("riders", i)); tR.appendChild(tr);
+      });
+
+      const fR = String(document.getElementById("fltRider").value || "").trim().toLowerCase();
+      const fD = String(document.getElementById("fltDate").value || "");
+      const tO = document.getElementById("tOrders"); tO.innerHTML = "";
+      db.orders.forEach((o, i) => {
+        if (fR && String(o.riderId || "").toLowerCase().indexOf(fR) === -1 && String(o.riderName || "").toLowerCase().indexOf(fR) === -1) return;
+        if (fD && o.date !== fD) return;
+        const d = Number(o.daily || 0), b = Number(o.batch || 0), a = Number(o.assoc || 0);
+        const tr = document.createElement("tr");
+        [o.date, o.riderId, o.riderName, d, b, a, d + b + a].forEach(v => tr.appendChild(makeCell(v)));
+        tr.appendChild(makeDelCell("orders", i)); tO.appendChild(tr);
+      });
+
+      const tA = document.getElementById("tAdv"); tA.innerHTML = "";
+      db.advances.forEach((a, i) => { const tr = document.createElement("tr"); [a.date, a.riderId, a.riderName, Number(a.amount || 0) + " SAR", a.note].forEach(v => tr.appendChild(makeCell(v))); tr.appendChild(makeDelCell("advances", i)); tA.appendChild(tr); });
+
+      const tIq = document.getElementById("tIq"); tIq.innerHTML = "";
+      db.iqamas.forEach((q, i) => { const tr = document.createElement("tr"); [q.riderId, q.name, q.idNo, q.iqamaNo, q.expiry, q.license].forEach(v => tr.appendChild(makeCell(v))); tr.appendChild(makeDelCell("iqamas", i)); tIq.appendChild(tr); });
+
+      const tB = document.getElementById("tBikes"); tB.innerHTML = "";
+      db.bikes.forEach((b, i) => { const tr = document.createElement("tr"); [b.number, b.model, b.riderId, b.store, b.status, maintCountFor(b.number, b.riderId) + " dafa"].forEach(v => tr.appendChild(makeCell(v))); tr.appendChild(makeDelCell("bikes", i)); tB.appendChild(tr); });
+
+      const tM = document.getElementById("tMaint"); tM.innerHTML = "";
+      db.maint.forEach((m, i) => { const tr = document.createElement("tr"); [m.date, m.bikeNum, m.riderId, m.type, Number(m.cost || 0) + " SAR", m.note].forEach(v => tr.appendChild(makeCell(v))); tr.appendChild(makeDelCell("maint", i)); tM.appendChild(tr); });
+
+      const tU = document.getElementById("tUni"); tU.innerHTML = "";
+      db.uniforms.forEach((u, i) => { const tr = document.createElement("tr"); [u.rider, u.item, u.qty].forEach(v => tr.appendChild(makeCell(v))); tr.appendChild(makeDelCell("uniforms", i)); tU.appendChild(tr); });
+
+      const tS = document.getElementById("tSafe"); tS.innerHTML = "";
+      db.safeties.forEach((s, i) => { const tr = document.createElement("tr"); [s.rider, s.gear, s.cond].forEach(v => tr.appendChild(makeCell(v))); tr.appendChild(makeDelCell("safeties", i)); tS.appendChild(tr); });
+
+      const tSt = document.getElementById("tStore"); tSt.innerHTML = "";
+      db.store.forEach((s, i) => { const tr = document.createElement("tr"); [s.rider, s.item, Number(s.amount || 0) + " SAR"].forEach(v => tr.appendChild(makeCell(v))); tr.appendChild(makeDelCell("store", i)); tSt.appendChild(tr); });
+
+      drawRiderDetails();
+    }
+
+    function openPortal(sess) {
+      loginBox.style.display = "none";
+      appBox.classList.add("open");
+      topSession.classList.add("show");
+      whoAmI.textContent = sess.role + " (" + sess.user + ")";
+      if (!document.getElementById("oDate").value) document.getElementById("oDate").value = todayStr();
+      if (!document.getElementById("aDate").value) document.getElementById("aDate").value = todayStr();
+      if (!document.getElementById("mDate").value) document.getElementById("mDate").value = todayStr();
+      drawAll();
+    }
+
+    document.querySelectorAll("#sideMenu .nav-btn").forEach(btn => {
+      btn.onclick = function () {
+        document.querySelectorAll("#sideMenu .nav-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".sec-view").forEach(v => v.classList.remove("show"));
+        this.classList.add("active");
+        const target = document.getElementById(this.getAttribute("data-view"));
+        if (target) target.classList.add("show");
+      };
+    });
+
+    document.getElementById("formLogin").onsubmit = function (e) {
+      e.preventDefault();
+      loginErr.textContent = "";
+      const role = document.getElementById("selRole").value;
+      const u = String(document.getElementById("inpUser").value || "").trim().toLowerCase();
+      const p = String(document.getElementById("inpPass").value || "");
+      if (u === "anwanaltaqy" && p === "Az4567Az") {
+        const s = { user: "anwanaltaqy", role: role };
+        saveObj(SESSION_KEY, s);
+        openPortal(s);
+      } else {
+        loginErr.textContent = "Username ya password galat hai.";
+      }
+    };
+
+    document.getElementById("btnLogout").onclick = function () {
+      try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
+      appBox.classList.remove("open");
+      topSession.classList.remove("show");
+      loginBox.style.display = "block";
+    };
+
+    document.getElementById("formRider").onsubmit = function
