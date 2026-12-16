@@ -25,7 +25,6 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Inter", "Segoe UI", Arial, sans-serif; }
     body { background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.45; }
 
-    /* Login */
     .login-screen {
       min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 18px;
     }
@@ -177,9 +176,8 @@
   </style>
 </head>
 <body>
-  <!-- LOGIN (10-Day Session for Super Admin & Boss) -->
   <div id="loginScreen" class="login-screen">
-    <form id="loginForm" class="login-box">
+    <div id="loginBox" class="login-box">
       <div class="login-head">
         <h1>ANWAN AL TAQY LOGISTICS</h1>
         <p>Super Admin & Boss Login — Session valid for 10 days</p>
@@ -187,27 +185,26 @@
       <div id="loginErr" class="login-err">Ghalat username ya password!</div>
       <div class="form-grid" style="grid-template-columns:1fr;">
         <div>
-          <label>Role</label>
+          <label for="loginRole">Role</label>
           <select id="loginRole">
             <option value="Super Admin">Super Admin</option>
             <option value="Boss">Boss</option>
           </select>
         </div>
         <div>
-          <label>Username</label>
-          <input id="loginUser" type="text" placeholder="Enter username" required />
+          <label for="loginUser">Username</label>
+          <input id="loginUser" type="text" placeholder="Enter username" autocomplete="username" />
         </div>
         <div>
-          <label>Password</label>
-          <input id="loginPass" type="password" placeholder="Enter password" required />
+          <label for="loginPass">Password</label>
+          <input id="loginPass" type="password" placeholder="Enter password" autocomplete="current-password" />
         </div>
       </div>
-      <button type="submit" class="btn btn-primary" style="width:100%;">Login (10 Days Session)</button>
+      <button id="loginSubmitBtn" class="btn btn-primary" style="width:100%;" type="button">Login (10 Days Session)</button>
       <div class="login-hint">Session stays active for 10 days on this browser</div>
-    </form>
+    </div>
   </div>
 
-  <!-- MAIN APP -->
   <div id="mainContainer" class="container">
     <header class="header">
       <div>
@@ -574,12 +571,16 @@
       loginScreen.style.display = 'flex';
     }
 
-    loginForm.addEventListener('submit', function (e) {
-      e.preventDefault();
+    function attemptLogin() {
       const selectedRole = loginRole.value;
       const u = loginUser.value.trim().toLowerCase();
-      const p = loginPass.value;
+      const p = loginPass.value.trim();
       const creds = AUTH_USERS[selectedRole];
+      if (!u || !p) {
+        loginErr.textContent = 'Username aur password dono likhein!';
+        loginErr.style.display = 'block';
+        return;
+      }
       if (creds && u === creds.user.toLowerCase() && p === creds.pass) {
         loginErr.style.display = 'none';
         const session = { role: selectedRole, user: u, expiresAt: Date.now() + TEN_DAYS_MS };
@@ -587,9 +588,14 @@
         loginPass.value = '';
         openPortal(session);
       } else {
+        loginErr.textContent = 'Ghalat username ya password!';
         loginErr.style.display = 'block';
       }
-    });
+    }
+
+    loginSubmitBtn.addEventListener('click', attemptLogin);
+    loginUser.addEventListener('keydown', function (e) { if (e.key === 'Enter') attemptLogin(); });
+    loginPass.addEventListener('keydown', function (e) { if (e.key === 'Enter') attemptLogin(); });
 
     logoutBtn.addEventListener('click', function () {
       localStorage.removeItem(SESSION_KEY);
@@ -1083,4 +1089,196 @@
       s.bikesManual = false;
       saveStats(s);
       refreshDashboard();
-      render
+      renderBikesTable(searchBikeInput.value.trim().toLowerCase());
+    };
+
+    bikeForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const bikes = loadBikes();
+      const origNum = editingBikeOrig.value.trim();
+      const newNum = bNumber.value.trim();
+
+      if (!origNum && bikes.some(x => x.number.toLowerCase() === newNum.toLowerCase())) {
+        alert('Bike number already exists!');
+        return;
+      }
+
+      const item = {
+        number: newNum,
+        company: bCompany.value.trim(),
+        status: bStatus.value,
+        rider: bRider.value.trim(),
+        expense: Number(bExpense.value) || 0,
+        note: bNote.value.trim()
+      };
+
+      if (origNum) {
+        const idx = bikes.findIndex(x => x.number === origNum);
+        if (idx !== -1) bikes[idx] = item;
+      } else {
+        bikes.push(item);
+      }
+
+      saveBikes(bikes);
+      const s = loadStats();
+      s.bikesManual = false;
+      saveStats(s);
+
+      resetBikeForm();
+      refreshDashboard();
+      renderBikesTable(searchBikeInput.value.trim().toLowerCase());
+      alert('Bike saved!');
+    });
+
+    function renderBatchSummary(orders) {
+      const map = new Map();
+      orders.forEach(o => {
+        const key = (o.batch || 'General / Unassigned').trim();
+        const prev = map.get(key) || { countEntries: 0, totalOrders: 0 };
+        prev.countEntries += 1;
+        prev.totalOrders += Number(o.count) || 0;
+        map.set(key, prev);
+      });
+
+      if (!map.size) {
+        batchSummaryBody.innerHTML = '<tr><td colspan="3" style="color:#94a3b8;">No batch orders recorded yet.</td></tr>';
+        return;
+      }
+
+      batchSummaryBody.innerHTML = Array.from(map.entries()).map(([batchName, info]) => `
+        <tr>
+          <td><strong>${batchName}</strong></td>
+          <td>${info.countEntries}</td>
+          <td><strong>${info.totalOrders}</strong></td>
+        </tr>
+      `).join('');
+    }
+
+    function renderOrdersTable() {
+      const orders = loadOrders();
+      renderBatchSummary(orders);
+
+      const dFilter = filterOrderDate.value;
+      const rFilter = filterOrderRider.value.trim().toLowerCase();
+
+      const filtered = orders.filter(o => {
+        const matchDate = !dFilter || o.date === dFilter;
+        const matchText = !rFilter ||
+          String(o.rider).toLowerCase().includes(rFilter) ||
+          String(o.batch || '').toLowerCase().includes(rFilter);
+        return matchDate && matchText;
+      });
+
+      const totalFiltered = filtered.reduce((sum, o) => sum + (Number(o.count) || 0), 0);
+      filteredTotalBar.textContent = `Filtered Total Orders: ${totalFiltered}`;
+
+      if (!filtered.length) {
+        ordersTableBody.innerHTML = '<tr><td colspan="5" style="color:#94a3b8;">No order records found.</td></tr>';
+        return;
+      }
+
+      ordersTableBody.innerHTML = filtered.slice().reverse().map(o => `
+        <tr>
+          <td>${o.date}</td>
+          <td>${o.rider}</td>
+          <td>${o.batch || 'General / Unassigned'}</td>
+          <td><strong>${o.count}</strong></td>
+          <td><button class="btn btn-danger btn-sm" type="button" onclick="deleteOrder('${o.id}')">Delete</button></td>
+        </tr>
+      `).join('');
+    }
+
+    window.deleteOrder = function (id) {
+      const next = loadOrders().filter(o => o.id !== id);
+      saveOrders(next);
+      refreshDashboard();
+      renderOrdersTable();
+    };
+
+    orderForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const riderVal = (oRiderManual.value.trim() || oRiderSelect.value.trim());
+      if (!riderVal) {
+        alert('Please select or enter a rider!');
+        return;
+      }
+      const orders = loadOrders();
+      orders.push({
+        id: 'ord_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        date: oDate.value || todayISO(),
+        rider: riderVal,
+        batch: oBatch.value.trim() || 'General / Unassigned',
+        count: Number(oCount.value) || 0
+      });
+      saveOrders(orders);
+
+      const s = loadStats();
+      s.todayOrdersManual = false;
+      saveStats(s);
+
+      oCount.value = '';
+      oRiderManual.value = '';
+      refreshDashboard();
+      renderOrdersTable();
+    });
+
+    tabDash.addEventListener('click', () => { refreshDashboard(); switchPage('dash'); });
+    tabRiders.addEventListener('click', () => { renderRidersTable(searchRiderInput.value.trim().toLowerCase()); switchPage('riders'); });
+    tabAddRider.addEventListener('click', () => { resetRiderForm(); switchPage('add'); });
+    tabBikes.addEventListener('click', () => { resetBikeForm(); renderBikesTable(searchBikeInput.value.trim().toLowerCase()); switchPage('bikes'); });
+    tabOrders.addEventListener('click', () => {
+      populateRiderDropdown();
+      if (!oDate.value) oDate.value = todayISO();
+      renderOrdersTable();
+      switchPage('orders');
+    });
+
+    saveStatsBtn.addEventListener('click', function () {
+      const updated = {
+        totalRiders: Number(iTotalRiders.value) || 0,
+        activeRiders: Number(iActiveRiders.value) || 0,
+        inactiveRiders: Number(iInactiveRiders.value) || 0,
+        totalBikes: Number(iTotalBikes.value) || 0,
+        workingBikes: Number(iWorkingBikes.value) || 0,
+        freeBikes: Number(iFreeBikes.value) || 0,
+        bikeExpense: Number(iBikeExpense.value) || 0,
+        bikesManual: true,
+        todayOrders: Number(iTodayOrders.value) || 0,
+        todayOrdersManual: true,
+        dailyPerf: Number(iDailyPerf.value) || 0,
+        pendingAdv: Number(iPendingAdv.value) || 0
+      };
+      saveStats(updated);
+      refreshDashboard();
+      alert('Dashboard saved!');
+    });
+
+    resetBikeBtn.addEventListener('click', resetBikeForm);
+    searchBikeInput.addEventListener('input', () => renderBikesTable(searchBikeInput.value.trim().toLowerCase()));
+    clearBikeSearchBtn.addEventListener('click', () => { searchBikeInput.value = ''; renderBikesTable(''); });
+
+    cancelEditBtn.addEventListener('click', resetRiderForm);
+    searchRiderInput.addEventListener('input', () => renderRidersTable(searchRiderInput.value.trim().toLowerCase()));
+    clearSearchBtn.addEventListener('click', () => { searchRiderInput.value = ''; renderRidersTable(''); });
+    editSelectedBtn.addEventListener('click', () => { if (selectedRiderId) startEditRider(selectedRiderId); });
+    toggleStatusSelectedBtn.addEventListener('click', () => { if (selectedRiderId) toggleRiderStatus(selectedRiderId); });
+    closeProfileBtn.addEventListener('click', () => { profileBox.style.display = 'none'; });
+
+    filterOrderDate.addEventListener('change', renderOrdersTable);
+    filterOrderRider.addEventListener('input', renderOrdersTable);
+    todayOrdersBtn.addEventListener('click', () => { filterOrderDate.value = todayISO(); renderOrdersTable(); });
+    allOrdersBtn.addEventListener('click', () => { filterOrderDate.value = ''; filterOrderRider.value = ''; renderOrdersTable(); });
+
+    oDate.value = todayISO();
+    mDate.value = todayISO();
+    renderMaintFormList();
+
+    const activeSession = getValidSession();
+    if (activeSession) {
+      openPortal(activeSession);
+    } else {
+      showLoginScreen();
+    }
+  </script>
+</body>
+</html>
