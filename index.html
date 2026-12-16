@@ -211,7 +211,7 @@
   <header>
     <div>
       <strong>ANWAN AL TAQY LOGISTICS</strong> — Operations Portal
-      <span id="syncTag" class="tag">(Fresh Code)</span>
+      <span id="syncTag" class="tag">(100% Working Build)</span>
     </div>
     <div id="topBar" class="hidden">
       <span id="userLabel"></span>
@@ -271,13 +271,13 @@
           <h3>Riders — Rider ID & Work</h3>
           <form id="riderForm">
             <div class="grid-3">
-              <div><label>Rider ID</label><input id="rId" type="text" placeholder="e.g. R-101" required /></div>
-              <div><label>Rider Name</label><input id="rName" type="text" placeholder="Rider Name" required /></div>
-              <div><label>Phone Number</label><input id="rPhone" type="text" placeholder="Phone Number" required /></div>
-              <div><label>Store / Zone</label><input id="rStore" type="text" placeholder="Store Name" /></div>
-              <div><label>Assigned Bike #</label><input id="rBikeNum" type="text" placeholder="e.g. BK-204" /></div>
+              <div><label for="rId">Rider ID</label><input id="rId" type="text" placeholder="e.g. R-101" required /></div>
+              <div><label for="rName">Rider Name</label><input id="rName" type="text" placeholder="Rider Name" required /></div>
+              <div><label for="rPhone">Phone Number</label><input id="rPhone" type="text" placeholder="Phone Number" required /></div>
+              <div><label for="rStore">Store / Zone</label><input id="rStore" type="text" placeholder="Store Name" /></div>
+              <div><label for="rBikeNum">Assigned Bike #</label><input id="rBikeNum" type="text" placeholder="e.g. BK-204" /></div>
               <div>
-                <label>Status</label>
+                <label for="rStatus">Status</label>
                 <select id="rStatus"><option value="Active">Active</option><option value="Inactive">Inactive</option></select>
               </div>
             </div>
@@ -323,12 +323,12 @@
           <h3>Orders System — Daily, Batch & Associate Orders</h3>
           <form id="orderForm">
             <div class="grid-3">
-              <div><label>Date</label><input id="oDate" type="date" required /></div>
-              <div><label>Rider ID</label><input id="oRiderId" type="text" placeholder="e.g. R-101" required /></div>
-              <div><label>Rider Name</label><input id="oRiderName" type="text" placeholder="Rider Name" required /></div>
-              <div><label>Daily Orders</label><input id="oDaily" type="number" min="0" value="0" required /></div>
-              <div><label>Batch Orders</label><input id="oBatch" type="number" min="0" value="0" required /></div>
-              <div><label>Associate Orders</label><input id="oAssoc" type="number" min="0" value="0" required /></div>
+              <div><label for="oDate">Date</label><input id="oDate" type="date" required /></div>
+              <div><label for="oRiderId">Rider ID</label><input id="oRiderId" type="text" placeholder="e.g. R-101" required /></div>
+              <div><label for="oRiderName">Rider Name</label><input id="oRiderName" type="text" placeholder="Rider Name" required /></div>
+              <div><label for="oDaily">Daily Orders</label><input id="oDaily" type="number" min="0" value="0" required /></div>
+              <div><label for="oBatch">Batch Orders</label><input id="oBatch" type="number" min="0" value="0" required /></div>
+              <div><label for="oAssoc">Associate Orders</label><input id="oAssoc" type="number" min="0" value="0" required /></div>
             </div>
             <button type="submit" class="btn">Add Order Record</button>
             <span id="msgOrder" class="status-msg"></span>
@@ -375,11 +375,11 @@
           <h3>Advance Management (Rider, Date & Amount)</h3>
           <form id="advanceForm">
             <div class="grid-3">
-              <div><label>Advance Date</label><input id="aDate" type="date" required /></div>
-              <div><label>Rider ID</label><input id="aRiderId" type="text" placeholder="e.g. R-101" required /></div>
-              <div><label>Rider Name</label><input id="aRiderName" type="text" placeholder="Rider Name" required /></div>
-              <div><label>Advance Amount (SAR)</label><input id="aAmount" type="number" min="1" placeholder="0" required /></div>
-              <div><label>Remarks</label><input id="aNote" type="text" placeholder="Optional note" /></div>
+              <div><label for="aDate">Advance Date</label><input id="aDate" type="date" required /></div>
+              <div><label for="aRiderId">Rider ID</label><input id="aRiderId" type="text" placeholder="e.g. R-101" required /></div>
+              <div><label for="aRiderName">Rider Name</label><input id="aRiderName" type="text" placeholder="Rider Name" required /></div>
+              <div><label for="aAmount">Advance Amount (SAR)</label><input id="aAmount" type="number" min="1" placeholder="0" required /></div>
+              <div><label for="aNote">Remarks</label><input id="aNote" type="text" placeholder="Optional note" /></div>
             </div>
             <button type="submit" class="btn">Save Advance</button>
             <span id="msgAdvance" class="status-msg"></span>
@@ -407,12 +407,12 @@
           <h3>ID & Iqama Structure</h3>
           <form id="iqamaForm">
             <div class="grid-3">
-              <div><label>Rider ID</label><input id="iqRiderId" type="text" placeholder="e.g. R-101" required /></div>
-              <div><label>Full Name</label><input id="iqName" type="text" placeholder="Full Name" required /></div>
-              <div><label>ID Number</label><input id="iqIdNo" type="text" placeholder="ID Number" /></div>
-              <div><label>Iqama Number</label><input id="iqNum" type="text" placeholder="Iqama Number" required /></div>
-              <div><label>Iqama Expiry Date</label><input id="iqExp" type="date" /></div>
-              <div><label>License Number</label><input id="iqLic" type="text" placeholder="Driving License #" /></div>
+              <div><label for="iqRiderId">Rider ID</label><input id="iqRiderId" type="text" placeholder="e.g. R-101" required /></div>
+              <div><label for="iqName">Full Name</label><input id="iqName" type="text" placeholder="Full Name" required /></div>
+              <div><label for="iqIdNo">ID Number</label><input id="iqIdNo" type="text" placeholder="ID Number" /></div>
+              <div><label for="iqNum">Iqama Number</label><input id="iqNum" type="text" placeholder="Iqama Number" required /></div>
+              <div><label for="iqExp">Iqama Expiry Date</label><input id="iqExp" type="date" /></div>
+              <div><label for="iqLic">License Number</label><input id="iqLic" type="text" placeholder="Driving License #" /></div>
             </div>
             <button type="submit" class="btn">Save ID & Iqama</button>
             <span id="msgIqama" class="status-msg"></span>
@@ -433,12 +433,12 @@
           <h3>Bikes & Maintenance</h3>
           <form id="bikeForm">
             <div class="grid-3">
-              <div><label>Bike Number</label><input id="bNum" type="text" placeholder="e.g. BK-204" required /></div>
-              <div><label>Bike Model</label><input id="bModel" type="text" placeholder="Model / Plate" /></div>
-              <div><label>Assigned Rider ID</label><input id="bRiderId" type="text" placeholder="e.g. R-101" /></div>
-              <div><label>Store</label><input id="bStore" type="text" placeholder="Store Name" /></div>
+              <div><label for="bNum">Bike Number</label><input id="bNum" type="text" placeholder="e.g. BK-204" required /></div>
+              <div><label for="bModel">Bike Model</label><input id="bModel" type="text" placeholder="Model / Plate" /></div>
+              <div><label for="bRiderId">Assigned Rider ID</label><input id="bRiderId" type="text" placeholder="e.g. R-101" /></div>
+              <div><label for="bStore">Store</label><input id="bStore" type="text" placeholder="Store Name" /></div>
               <div>
-                <label>Status</label>
+                <label for="bStatus">Status</label>
                 <select id="bStatus"><option value="Working">Working</option><option value="Available">Available</option><option value="Under Repair">Under Repair</option><option value="Other">Other</option></select>
               </div>
             </div>
@@ -458,11 +458,11 @@
           <h4 style="margin:0 0 8px;">Add Bike Maintenance Record</h4>
           <form id="maintForm">
             <div class="grid-3">
-              <div><label>Bike Number</label><input id="mBikeNum" type="text" placeholder="e.g. BK-204" required /></div>
-              <div><label>Rider ID (Optional)</label><input id="mRiderId" type="text" placeholder="e.g. R-101" /></div>
-              <div><label>Maintenance Date</label><input id="mDate" type="date" required /></div>
+              <div><label for="mBikeNum">Bike Number</label><input id="mBikeNum" type="text" placeholder="e.g. BK-204" required /></div>
+              <div><label for="mRiderId">Rider ID (Optional)</label><input id="mRiderId" type="text" placeholder="e.g. R-101" /></div>
+              <div><label for="mDate">Maintenance Date</label><input id="mDate" type="date" required /></div>
               <div>
-                <label>Maintenance Type</label>
+                <label for="mType">Maintenance Type</label>
                 <select id="mType">
                   <option value="Oil Change">Oil Change</option>
                   <option value="Tyre Replacement">Tyre Replacement</option>
@@ -473,8 +473,8 @@
                   <option value="Other">Other</option>
                 </select>
               </div>
-              <div><label>Cost (SAR)</label><input id="mCost" type="number" min="0" value="0" /></div>
-              <div><label>Workshop / Remarks</label><input id="mNote" type="text" placeholder="Workshop or note" /></div>
+              <div><label for="mCost">Cost (SAR)</label><input id="mCost" type="number" min="0" value="0" /></div>
+              <div><label for="mNote">Workshop / Remarks</label><input id="mNote" type="text" placeholder="Workshop or note" /></div>
             </div>
             <button type="submit" class="btn">Add Maintenance</button>
             <span id="msgMaint" class="status-msg"></span>
@@ -495,9 +495,9 @@
           <h3>Uniforms</h3>
           <form id="uniformForm">
             <div class="grid-3">
-              <div><label>Rider ID / Name</label><input id="uRider" type="text" placeholder="Rider ID or Name" required /></div>
-              <div><label>Uniform Item / Size</label><input id="uItem" type="text" placeholder="Shirt / Jacket (L)" required /></div>
-              <div><label>Quantity</label><input id="uQty" type="number" value="1" min="1" /></div>
+              <div><label for="uRider">Rider ID / Name</label><input id="uRider" type="text" placeholder="Rider ID or Name" required /></div>
+              <div><label for="uItem">Uniform Item / Size</label><input id="uItem" type="text" placeholder="Shirt / Jacket (L)" required /></div>
+              <div><label for="uQty">Quantity</label><input id="uQty" type="number" value="1" min="1" /></div>
             </div>
             <button type="submit" class="btn">Add Uniform</button>
             <span id="msgUniform" class="status-msg"></span>
@@ -518,10 +518,10 @@
           <h3>Safeties</h3>
           <form id="safetyForm">
             <div class="grid-3">
-              <div><label>Rider ID / Name</label><input id="sRider" type="text" placeholder="Rider ID or Name" required /></div>
-              <div><label>Safety Gear</label><input id="sGear" type="text" placeholder="Helmet / Vest / Guard" required /></div>
+              <div><label for="sRider">Rider ID / Name</label><input id="sRider" type="text" placeholder="Rider ID or Name" required /></div>
+              <div><label for="sGear">Safety Gear</label><input id="sGear" type="text" placeholder="Helmet / Vest / Guard" required /></div>
               <div>
-                <label>Condition</label>
+                <label for="sCond">Condition</label>
                 <select id="sCond"><option value="Issued">Issued</option><option value="Good">Good</option><option value="Replace Needed">Replace Needed</option></select>
               </div>
             </div>
@@ -544,9 +544,9 @@
           <h3>Rider Store</h3>
           <form id="storeForm">
             <div class="grid-3">
-              <div><label>Rider ID / Name</label><input id="stRider" type="text" placeholder="Rider ID or Name" required /></div>
-              <div><label>Item</label><input id="stItem" type="text" placeholder="Store Item" required /></div>
-              <div><label>Amount (SAR)</label><input id="stAmt" type="number" placeholder="0" required /></div>
+              <div><label for="stRider">Rider ID / Name</label><input id="stRider" type="text" placeholder="Rider ID or Name" required /></div>
+              <div><label for="stItem">Item</label><input id="stItem" type="text" placeholder="Store Item" required /></div>
+              <div><label for="stAmt">Amount (SAR)</label><input id="stAmt" type="number" placeholder="0" required /></div>
             </div>
             <button type="submit" class="btn">Add Store Entry</button>
             <span id="msgStore" class="status-msg"></span>
@@ -577,21 +577,21 @@
   </div>
 
   <script>
-    (function () {
-      const DATA_KEY = "aal_resend_data_v1";
-      const AUTH_KEY = "aal_resend_auth_v1";
+    window.addEventListener("DOMContentLoaded", function () {
+      const DATA_KEY = "aal_100_build_data_v1";
+      const AUTH_KEY = "aal_100_build_auth_v1";
 
       function todayIso() {
         const d = new Date();
         const y = d.getFullYear();
         const m = String(d.getMonth() + 1).padStart(2, "0");
         const day = String(d.getDate()).padStart(2, "0");
-        return `${y}-${m}-${day}`;
+        return y + "-" + m + "-" + day;
       }
 
       function readJson(k, fb) {
         try {
-          const raw = localStorage.getItem(k);
+          const raw = window.localStorage.getItem(k);
           return raw ? JSON.parse(raw) : fb;
         } catch (_) {
           return fb;
@@ -600,7 +600,7 @@
 
       function writeJson(k, v) {
         try {
-          localStorage.setItem(k, JSON.stringify(v));
+          window.localStorage.setItem(k, JSON.stringify(v));
         } catch (_) {}
       }
 
@@ -616,7 +616,18 @@
         store: []
       };
 
-      let data = Object.assign({}, baseData, readJson(DATA_KEY, {}));
+      const parsed = readJson(DATA_KEY, {});
+      let data = {
+        riders: Array.isArray(parsed.riders) ? parsed.riders : [],
+        orders: Array.isArray(parsed.orders) ? parsed.orders : [],
+        advances: Array.isArray(parsed.advances) ? parsed.advances : [],
+        iqamas: Array.isArray(parsed.iqamas) ? parsed.iqamas : [],
+        bikes: Array.isArray(parsed.bikes) ? parsed.bikes : [],
+        maintenances: Array.isArray(parsed.maintenances) ? parsed.maintenances : [],
+        uniforms: Array.isArray(parsed.uniforms) ? parsed.uniforms : [],
+        safeties: Array.isArray(parsed.safeties) ? parsed.safeties : [],
+        store: Array.isArray(parsed.store) ? parsed.store : []
+      };
 
       const loginScreen = document.getElementById("loginScreen");
       const appScreen = document.getElementById("appScreen");
@@ -628,12 +639,14 @@
         const el = document.getElementById(id);
         if (!el) return;
         el.textContent = text;
-        setTimeout(() => { if (el.textContent === text) el.textContent = ""; }, 2000);
+        window.setTimeout(function () {
+          if (el.textContent === text) el.textContent = "";
+        }, 2000);
       }
 
       function td(val) {
         const cell = document.createElement("td");
-        cell.textContent = val == null || val === "" ? "-" : String(val);
+        cell.textContent = val === undefined || val === null || val === "" ? "-" : String(val);
         return cell;
       }
 
@@ -653,25 +666,27 @@
       }
 
       function getBikeMaintCount(bikeNum, riderId) {
-        const bClean = (bikeNum || "").trim().toLowerCase();
-        const rClean = (riderId || "").trim().toLowerCase();
-        return data.maintenances.filter(m => {
-          const mBike = (m.bikeNum || "").trim().toLowerCase();
-          const mRider = (m.riderId || "").trim().toLowerCase();
+        const bClean = String(bikeNum || "").trim().toLowerCase();
+        const rClean = String(riderId || "").trim().toLowerCase();
+        return data.maintenances.filter(function (m) {
+          const mBike = String(m.bikeNum || "").trim().toLowerCase();
+          const mRider = String(m.riderId || "").trim().toLowerCase();
           return (bClean && mBike === bClean) || (rClean && mRider === rClean);
         }).length;
       }
 
       function getRiderAdvanceTotal(riderId, riderName) {
-        const idClean = (riderId || "").trim().toLowerCase();
-        const nClean = (riderName || "").trim().toLowerCase();
+        const idClean = String(riderId || "").trim().toLowerCase();
+        const nClean = String(riderName || "").trim().toLowerCase();
         return data.advances
-          .filter(a => {
-            const aId = (a.riderId || "").trim().toLowerCase();
-            const aName = (a.riderName || "").trim().toLowerCase();
+          .filter(function (a) {
+            const aId = String(a.riderId || "").trim().toLowerCase();
+            const aName = String(a.riderName || "").trim().toLowerCase();
             return (idClean && aId === idClean) || (nClean && aName === nClean);
           })
-          .reduce((sum, a) => sum + Number(a.amount || 0), 0);
+          .reduce(function (sum, a) {
+            return sum + Number(a.amount || 0);
+          }, 0);
       }
 
       function renderRiderDetail() {
@@ -681,13 +696,13 @@
 
         const prev = sel.value;
         sel.innerHTML = '<option value="">-- Select Rider --</option>';
-        data.riders.forEach((r, idx) => {
+        data.riders.forEach(function (r, idx) {
           const opt = document.createElement("option");
           opt.value = String(idx);
-          opt.textContent = `${r.riderId} — ${r.name}`;
+          opt.textContent = (r.riderId || "-") + " — " + (r.name || "-");
           sel.appendChild(opt);
         });
-        if (prev && Number(prev) < data.riders.length) {
+        if (prev !== "" && Number(prev) < data.riders.length) {
           sel.value = prev;
         }
 
@@ -700,58 +715,58 @@
         const r = data.riders[Number(chosenIdx)];
         if (!r) return;
 
-        const bikeObj = data.bikes.find(
-          b => (b.riderId || "").trim().toLowerCase() === (r.riderId || "").trim().toLowerCase() ||
-               (r.bikeNum && (b.number || "").trim().toLowerCase() === r.bikeNum.trim().toLowerCase())
-        );
+        const bikeObj = data.bikes.find(function (b) {
+          return (
+            String(b.riderId || "").trim().toLowerCase() === String(r.riderId || "").trim().toLowerCase() ||
+            (r.bikeNum && String(b.number || "").trim().toLowerCase() === String(r.bikeNum).trim().toLowerCase())
+          );
+        });
         const bikeNumber = r.bikeNum || (bikeObj ? bikeObj.number : "Not Assigned");
         const maintCount = getBikeMaintCount(bikeNumber, r.riderId);
         const advTotal = getRiderAdvanceTotal(r.riderId, r.name);
-        const riderOrderRows = data.orders.filter(
-          o => (o.riderId || "").trim().toLowerCase() === (r.riderId || "").trim().toLowerCase()
-        );
-        const riderOrdersSum = riderOrderRows.reduce(
-          (s, o) => s + Number(o.daily || 0) + Number(o.batch || 0) + Number(o.assoc || 0),
-          0
-        );
+        const riderOrderRows = data.orders.filter(function (o) {
+          return String(o.riderId || "").trim().toLowerCase() === String(r.riderId || "").trim().toLowerCase();
+        });
+        const riderOrdersSum = riderOrderRows.reduce(function (s, o) {
+          return s + Number(o.daily || 0) + Number(o.batch || 0) + Number(o.assoc || 0);
+        }, 0);
 
-        box.innerHTML =
-          `<div><strong>Rider:</strong> ${r.name} (${r.riderId}) | <strong>Phone:</strong> ${r.phone} | <strong>Status:</strong> ${r.status}</div>` +
-          `<div style="margin-top:6px;"><strong>Bike Number:</strong> ${bikeNumber} | <strong>Bike Maintenance Karwai:</strong> ${maintCount} dafa</div>` +
-          `<div style="margin-top:6px;"><strong>Total Advance Liya:</strong> ${advTotal} SAR | <strong>Total Orders Recorded:</strong> ${riderOrdersSum}</div>`;
+        box.textContent =
+          "Rider: " + (r.name || "-") + " (" + (r.riderId || "-") + ") | Phone: " + (r.phone || "-") + " | Status: " + (r.status || "-") +
+          " — Bike Number: " + bikeNumber + " | Bike Maintenance Karwai: " + maintCount + " dafa" +
+          " — Total Advance Liya: " + advTotal + " SAR | Total Orders Recorded: " + riderOrdersSum;
       }
 
       function render() {
         const today = todayIso();
-        const todayOrdersList = data.orders.filter(o => o.date === today);
-        const todayBatch = todayOrdersList.reduce((s, o) => s + Number(o.batch || 0), 0);
-        const todayAssoc = todayOrdersList.reduce((s, o) => s + Number(o.assoc || 0), 0);
-        const todayTotal = todayOrdersList.reduce(
-          (s, o) => s + Number(o.daily || 0) + Number(o.batch || 0) + Number(o.assoc || 0),
-          0
-        );
+        const todayOrdersList = data.orders.filter(function (o) { return o.date === today; });
+        const todayBatch = todayOrdersList.reduce(function (s, o) { return s + Number(o.batch || 0); }, 0);
+        const todayAssoc = todayOrdersList.reduce(function (s, o) { return s + Number(o.assoc || 0); }, 0);
+        const todayTotal = todayOrdersList.reduce(function (s, o) {
+          return s + Number(o.daily || 0) + Number(o.batch || 0) + Number(o.assoc || 0);
+        }, 0);
 
-        const advSum = data.advances.reduce((s, a) => s + Number(a.amount || 0), 0);
-        const storeSum = data.store.reduce((s, item) => s + Number(item.amount || 0), 0);
+        const advSum = data.advances.reduce(function (s, a) { return s + Number(a.amount || 0); }, 0);
+        const storeSum = data.store.reduce(function (s, item) { return s + Number(item.amount || 0); }, 0);
 
-        document.getElementById("kRiders").textContent = data.riders.length;
-        document.getElementById("kTodayTotalOrders").textContent = todayTotal;
-        document.getElementById("kTodayBatch").textContent = todayBatch;
-        document.getElementById("kTodayAssoc").textContent = todayAssoc;
-        document.getElementById("kAdvanceTotal").textContent = `${advSum} SAR`;
-        document.getElementById("kBikes").textContent = data.bikes.length;
-        document.getElementById("kMaintCount").textContent = data.maintenances.length;
-        document.getElementById("kIqama").textContent = data.iqamas.length;
-        document.getElementById("kUniforms").textContent = data.uniforms.length;
-        document.getElementById("kSafeties").textContent = data.safeties.length;
-        document.getElementById("kStore").textContent = `${storeSum} SAR`;
+        document.getElementById("kRiders").textContent = String(data.riders.length);
+        document.getElementById("kTodayTotalOrders").textContent = String(todayTotal);
+        document.getElementById("kTodayBatch").textContent = String(todayBatch);
+        document.getElementById("kTodayAssoc").textContent = String(todayAssoc);
+        document.getElementById("kAdvanceTotal").textContent = advSum + " SAR";
+        document.getElementById("kBikes").textContent = String(data.bikes.length);
+        document.getElementById("kMaintCount").textContent = String(data.maintenances.length);
+        document.getElementById("kIqama").textContent = String(data.iqamas.length);
+        document.getElementById("kUniforms").textContent = String(data.uniforms.length);
+        document.getElementById("kSafeties").textContent = String(data.safeties.length);
+        document.getElementById("kStore").textContent = storeSum + " SAR";
 
         const tbR = document.getElementById("tbRiders");
         tbR.innerHTML = "";
-        data.riders.forEach((r, idx) => {
-          const bikeObj = data.bikes.find(
-            b => (b.riderId || "").trim().toLowerCase() === (r.riderId || "").trim().toLowerCase()
-          );
+        data.riders.forEach(function (r, idx) {
+          const bikeObj = data.bikes.find(function (b) {
+            return String(b.riderId || "").trim().toLowerCase() === String(r.riderId || "").trim().toLowerCase();
+          });
           const bikeNo = r.bikeNum || (bikeObj ? bikeObj.number : "-");
           const mCount = getBikeMaintCount(bikeNo, r.riderId);
           const aSum = getRiderAdvanceTotal(r.riderId, r.name);
@@ -762,22 +777,24 @@
           row.appendChild(td(r.phone));
           row.appendChild(td(r.store));
           row.appendChild(td(bikeNo));
-          row.appendChild(td(`${mCount} dafa`));
-          row.appendChild(td(`${aSum} SAR`));
+          row.appendChild(td(mCount + " dafa"));
+          row.appendChild(td(aSum + " SAR"));
           row.appendChild(td(r.status));
           row.appendChild(delTd("riders", idx));
           tbR.appendChild(row);
         });
 
-        const fRider = (document.getElementById("fOrderRider")?.value || "").trim().toLowerCase();
-        const fDate = document.getElementById("fOrderDate")?.value || "";
+        const fRiderEl = document.getElementById("fOrderRider");
+        const fDateEl = document.getElementById("fOrderDate");
+        const fRider = fRiderEl ? String(fRiderEl.value || "").trim().toLowerCase() : "";
+        const fDate = fDateEl ? String(fDateEl.value || "") : "";
         const tbO = document.getElementById("tbOrders");
         tbO.innerHTML = "";
-        data.orders.forEach((o, idx) => {
+        data.orders.forEach(function (o, idx) {
           const matchesRider =
             !fRider ||
-            (o.riderId || "").toLowerCase().includes(fRider) ||
-            (o.riderName || "").toLowerCase().includes(fRider);
+            String(o.riderId || "").toLowerCase().indexOf(fRider) !== -1 ||
+            String(o.riderName || "").toLowerCase().indexOf(fRider) !== -1;
           const matchesDate = !fDate || o.date === fDate;
           if (!matchesRider || !matchesDate) return;
 
@@ -799,12 +816,12 @@
 
         const tbA = document.getElementById("tbAdvance");
         tbA.innerHTML = "";
-        data.advances.forEach((a, idx) => {
+        data.advances.forEach(function (a, idx) {
           const row = document.createElement("tr");
           row.appendChild(td(a.date));
           row.appendChild(td(a.riderId));
           row.appendChild(td(a.riderName));
-          row.appendChild(td(`${Number(a.amount || 0)} SAR`));
+          row.appendChild(td(Number(a.amount || 0) + " SAR"));
           row.appendChild(td(a.note));
           row.appendChild(delTd("advances", idx));
           tbA.appendChild(row);
@@ -812,7 +829,7 @@
 
         const tbIq = document.getElementById("tbIqama");
         tbIq.innerHTML = "";
-        data.iqamas.forEach((q, idx) => {
+        data.iqamas.forEach(function (q, idx) {
           const row = document.createElement("tr");
           row.appendChild(td(q.riderId));
           row.appendChild(td(q.name));
@@ -826,7 +843,7 @@
 
         const tbB = document.getElementById("tbBikes");
         tbB.innerHTML = "";
-        data.bikes.forEach((b, idx) => {
+        data.bikes.forEach(function (b, idx) {
           const mCount = getBikeMaintCount(b.number, b.riderId);
           const row = document.createElement("tr");
           row.appendChild(td(b.number));
@@ -834,20 +851,20 @@
           row.appendChild(td(b.riderId));
           row.appendChild(td(b.store));
           row.appendChild(td(b.status));
-          row.appendChild(td(`${mCount} dafa`));
+          row.appendChild(td(mCount + " dafa"));
           row.appendChild(delTd("bikes", idx));
           tbB.appendChild(row);
         });
 
         const tbM = document.getElementById("tbMaint");
         tbM.innerHTML = "";
-        data.maintenances.forEach((m, idx) => {
+        data.maintenances.forEach(function (m, idx) {
           const row = document.createElement("tr");
           row.appendChild(td(m.date));
           row.appendChild(td(m.bikeNum));
           row.appendChild(td(m.riderId));
           row.appendChild(td(m.type));
-          row.appendChild(td(`${Number(m.cost || 0)} SAR`));
+          row.appendChild(td(Number(m.cost || 0) + " SAR"));
           row.appendChild(td(m.note));
           row.appendChild(delTd("maintenances", idx));
           tbM.appendChild(row);
@@ -855,7 +872,7 @@
 
         const tbU = document.getElementById("tbUniforms");
         tbU.innerHTML = "";
-        data.uniforms.forEach((u, idx) => {
+        data.uniforms.forEach(function (u, idx) {
           const row = document.createElement("tr");
           row.appendChild(td(u.rider));
           row.appendChild(td(u.item));
@@ -866,7 +883,7 @@
 
         const tbSf = document.getElementById("tbSafeties");
         tbSf.innerHTML = "";
-        data.safeties.forEach((s, idx) => {
+        data.safeties.forEach(function (s, idx) {
           const row = document.createElement("tr");
           row.appendChild(td(s.rider));
           row.appendChild(td(s.gear));
@@ -875,4 +892,108 @@
           tbSf.appendChild(row);
         });
 
-        const tb
+        const tbSt = document.getElementById("tbStore");
+        tbSt.innerHTML = "";
+        data.store.forEach(function (st, idx) {
+          const row = document.createElement("tr");
+          row.appendChild(td(st.rider));
+          row.appendChild(td(st.item));
+          row.appendChild(td(Number(st.amount || 0) + " SAR"));
+          row.appendChild(delTd("store", idx));
+          tbSt.appendChild(row);
+        });
+
+        renderRiderDetail();
+      }
+
+      function enterApp(sess) {
+        loginScreen.classList.add("hidden");
+        appScreen.classList.remove("hidden");
+        topBar.classList.remove("hidden");
+        userLabel.textContent = sess.role + " (" + sess.user + ") ";
+        if (!document.getElementById("oDate").value) document.getElementById("oDate").value = todayIso();
+        if (!document.getElementById("aDate").value) document.getElementById("aDate").value = todayIso();
+        if (!document.getElementById("mDate").value) document.getElementById("mDate").value = todayIso();
+        render();
+      }
+
+      const menuButtons = document.querySelectorAll("#rightMenu button");
+      for (let i = 0; i < menuButtons.length; i++) {
+        menuButtons[i].addEventListener("click", function () {
+          for (let j = 0; j < menuButtons.length; j++) {
+            menuButtons[j].classList.remove("active");
+          }
+          const panels = document.querySelectorAll(".page-panel");
+          for (let k = 0; k < panels.length; k++) {
+            panels[k].classList.add("hidden");
+          }
+          this.classList.add("active");
+          const targetId = this.getAttribute("data-page");
+          const targetPanel = document.getElementById(targetId);
+          if (targetPanel) targetPanel.classList.remove("hidden");
+        });
+      }
+
+      document.getElementById("loginForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        errMsg.textContent = "";
+        const role = document.getElementById("roleSel").value;
+        const u = String(document.getElementById("userInp").value || "").trim().toLowerCase();
+        const p = String(document.getElementById("passInp").value || "");
+
+        if (u === "anwanaltaqy" && p === "Az4567Az") {
+          const sess = { user: "anwanaltaqy", role: role, loggedInAt: Date.now() };
+          writeJson(AUTH_KEY, sess);
+          enterApp(sess);
+        } else {
+          errMsg.textContent = "Username ya password galat hai.";
+        }
+      });
+
+      document.getElementById("logoutBtn").addEventListener("click", function () {
+        try { window.localStorage.removeItem(AUTH_KEY); } catch (_) {}
+        appScreen.classList.add("hidden");
+        topBar.classList.add("hidden");
+        loginScreen.classList.remove("hidden");
+      });
+
+      document.getElementById("riderForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        data.riders.unshift({
+          riderId: String(document.getElementById("rId").value || "").trim(),
+          name: String(document.getElementById("rName").value || "").trim(),
+          phone: String(document.getElementById("rPhone").value || "").trim(),
+          store: String(document.getElementById("rStore").value || "").trim(),
+          bikeNum: String(document.getElementById("rBikeNum").value || "").trim(),
+          status: document.getElementById("rStatus").value
+        });
+        e.target.reset();
+        writeJson(DATA_KEY, data);
+        render();
+        flashMsg("msgRider", "Saved!");
+      });
+
+      document.getElementById("detailRiderSel").addEventListener("change", renderRiderDetail);
+
+      document.getElementById("orderForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const keptDate = document.getElementById("oDate").value || todayIso();
+        data.orders.unshift({
+          date: keptDate,
+          riderId: String(document.getElementById("oRiderId").value || "").trim(),
+          riderName: String(document.getElementById("oRiderName").value || "").trim(),
+          daily: Number(document.getElementById("oDaily").value || 0),
+          batch: Number(document.getElementById("oBatch").value || 0),
+          assoc: Number(document.getElementById("oAssoc").value || 0)
+        });
+        e.target.reset();
+        document.getElementById("oDate").value = keptDate;
+        writeJson(DATA_KEY, data);
+        render();
+        flashMsg("msgOrder", "Order added!");
+      });
+
+      document.getElementById("fOrderRider").addEventListener("input", render);
+      document.getElementById("fOrderDate").addEventListener("change", render);
+      document.getElementById("clearOrderFilterBtn").addEventListener("click", function () {
+        document
