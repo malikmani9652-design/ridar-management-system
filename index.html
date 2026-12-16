@@ -5,64 +5,74 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Anwan Al Taqy Logistics — Operations Dashboard</title>
   <style>
-    body { font-family: Arial, sans-serif; margin: 0; background: #0f172a; color: #f8fafc; }
-    header { background: #1e293b; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-    .box { max-width: 390px; margin: 50px auto; background: #1e293b; padding: 22px; border-radius: 10px; }
-    .wrap { max-width: 1050px; margin: 20px auto; padding: 0 16px; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, sans-serif; background: #0f172a; color: #f8fafc; }
+    header { background: #1e293b; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-bottom: 1px solid #334155; }
+    .login-wrap { max-width: 390px; margin: 50px auto; background: #1e293b; padding: 22px; border-radius: 10px; border: 1px solid #334155; }
+    .app-wrap { max-width: 1080px; margin: 20px auto; padding: 0 16px; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 18px; }
-    .card, .panel { background: #1e293b; padding: 16px; border-radius: 10px; margin-bottom: 16px; }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
-    input, select { width: 100%; padding: 9px 10px; margin-bottom: 10px; border-radius: 6px; border: 1px solid #475569; background: #0f172a; color: #fff; box-sizing: border-box; }
+    .card, .panel { background: #1e293b; padding: 16px; border-radius: 10px; border: 1px solid #334155; margin-bottom: 16px; }
+    .card small { color: #94a3b8; display: block; margin-bottom: 6px; }
+    .card strong { font-size: 20px; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 10px; }
+    label { display: block; font-size: 13px; color: #cbd5e1; margin-bottom: 4px; }
+    input, select { width: 100%; padding: 9px 10px; margin-bottom: 10px; border-radius: 6px; border: 1px solid #475569; background: #0f172a; color: #fff; }
     button { background: #2563eb; color: #fff; border: none; padding: 10px 14px; border-radius: 6px; cursor: pointer; font-weight: 600; }
     button.sec { background: #475569; }
     table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-    th, td { border-bottom: 1px solid #334155; padding: 8px; text-align: left; font-size: 14px; }
+    th, td { border-bottom: 1px solid #334155; padding: 9px; text-align: left; font-size: 14px; }
     .hidden { display: none; }
-    .err { color: #f87171; font-size: 13px; }
+    .err { color: #f87171; font-size: 13px; min-height: 18px; }
   </style>
 </head>
 <body>
   <header>
     <div><strong>ANWAN AL TAQY LOGISTICS</strong> — Operations Portal</div>
     <div id="topBar" class="hidden">
-      <span id="sessionInfo"></span>
+      <span id="userLabel"></span>
       <button id="logoutBtn" class="sec" type="button">Logout</button>
     </div>
   </header>
 
-  <div id="loginBox" class="box">
+  <div id="loginBox" class="login-wrap">
     <h3>Portal Login</h3>
     <form id="loginForm">
-      <label>Role</label>
-      <select id="roleSelect">
+      <label for="roleInput">Role</label>
+      <select id="roleInput">
         <option value="Super Admin">Super Admin</option>
         <option value="Boss">Boss</option>
       </select>
 
-      <label>Username</label>
+      <label for="userInput">Username</label>
       <input id="userInput" type="text" placeholder="anwanaltaqy" required />
 
-      <label>Password</label>
+      <label for="passInput">Password</label>
       <input id="passInput" type="password" placeholder="Password" required />
 
       <button type="submit" style="width:100%;">Login</button>
     </form>
-    <p id="errMsg" class="err"></p>
+    <p id="errText" class="err"></p>
   </div>
 
-  <div id="mainApp" class="wrap hidden">
+  <div id="appBox" class="app-wrap hidden">
     <div class="grid">
-      <div class="card"><small>Total Riders</small><strong id="sTotal">0</strong></div>
-      <div class="card"><small>Active Riders</small><strong id="sActive">0</strong></div>
-      <div class="card"><small>Today's Orders</small><strong id="sOrders">0</strong></div>
-      <div class="card"><small>Pending Advance</small><strong id="sAdvance">0 SAR</strong></div>
+      <div class="card"><small>Total Riders</small><strong id="statTotal">0</strong></div>
+      <div class="card"><small>Active Riders</small><strong id="statActive">0</strong></div>
+      <div class="card"><small>Today's Orders</small><strong id="statOrders">0</strong></div>
+      <div class="card"><small>Pending Advance</small><strong id="statAdvance">0 SAR</strong></div>
     </div>
 
     <div class="panel">
       <h3>Quick Dashboard Numbers (Saved in Browser)</h3>
       <div class="form-grid">
-        <input id="inOrders" type="number" placeholder="Today's Orders" />
-        <input id="inAdvance" type="number" placeholder="Pending Advance (SAR)" />
+        <div>
+          <label for="inOrders">Today's Orders</label>
+          <input id="inOrders" type="number" placeholder="0" />
+        </div>
+        <div>
+          <label for="inAdvance">Pending Advance (SAR)</label>
+          <input id="inAdvance" type="number" placeholder="0" />
+        </div>
       </div>
       <button id="saveStatsBtn" type="button">Save Dashboard</button>
     </div>
@@ -71,12 +81,21 @@
       <h3>Add New Rider</h3>
       <form id="riderForm">
         <div class="form-grid">
-          <input id="rName" type="text" placeholder="Rider Name" required />
-          <input id="rPhone" type="text" placeholder="Phone Number" required />
-          <select id="rStatus">
-            <option value="Active">Active</option>
-            <option value="Inactive">Inactive</option>
-          </select>
+          <div>
+            <label for="rName">Rider Name</label>
+            <input id="rName" type="text" placeholder="Rider Name" required />
+          </div>
+          <div>
+            <label for="rPhone">Phone Number</label>
+            <input id="rPhone" type="text" placeholder="Phone Number" required />
+          </div>
+          <div>
+            <label for="rStatus">Status</label>
+            <select id="rStatus">
+              <option value="Active">Active</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+          </div>
         </div>
         <button type="submit">Add Rider</button>
       </form>
@@ -85,7 +104,9 @@
     <div class="panel">
       <h3>Riders List</h3>
       <table>
-        <thead><tr><th>Name</th><th>Phone</th><th>Status</th></tr></thead>
+        <thead>
+          <tr><th>Name</th><th>Phone</th><th>Status</th></tr>
+        </thead>
         <tbody id="ridersBody"></tbody>
       </table>
     </div>
@@ -93,57 +114,86 @@
 
   <script>
     (function () {
+      const RIDERS_KEY = "aal_v1_riders";
+      const STATS_KEY = "aal_v1_stats";
+      const SESSION_KEY = "aal_v1_session";
+
+      function safeRead(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (_) {
+          return fallback;
+        }
+      }
+
+      function safeWrite(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch (_) {}
+      }
+
+      let riders = safeRead(RIDERS_KEY, []);
+      let stats = safeRead(STATS_KEY, { todaysOrders: 0, pendingAdvance: 0 });
+
       const loginBox = document.getElementById("loginBox");
-      const mainApp = document.getElementById("mainApp");
+      const appBox = document.getElementById("appBox");
       const topBar = document.getElementById("topBar");
-      const sessionInfo = document.getElementById("sessionInfo");
-      const errMsg = document.getElementById("errMsg");
+      const userLabel = document.getElementById("userLabel");
+      const errText = document.getElementById("errText");
 
-      let riders = JSON.parse(localStorage.getItem("aal_riders") || "[]");
-      let stats = JSON.parse(localStorage.getItem("aal_stats") || "{}");
-
-      function renderAll() {
-        document.getElementById("sTotal").textContent = riders.length;
-        document.getElementById("sActive").textContent = riders.filter(r => r.status === "Active").length;
-        document.getElementById("sOrders").textContent = stats.todaysOrders ?? 0;
-        document.getElementById("sAdvance").textContent = `${stats.pendingAdvance ?? 0} SAR`;
+      function render() {
+        document.getElementById("statTotal").textContent = riders.length;
+        document.getElementById("statActive").textContent = riders.filter(r => r.status === "Active").length;
+        document.getElementById("statOrders").textContent = Number(stats.todaysOrders || 0);
+        document.getElementById("statAdvance").textContent = `${Number(stats.pendingAdvance || 0)} SAR`;
 
         const tbody = document.getElementById("ridersBody");
         tbody.innerHTML = "";
         riders.forEach(r => {
           const tr = document.createElement("tr");
-          tr.innerHTML = `<td>${r.name}</td><td>${r.phone}</td><td>${r.status}</td>`;
+          const tdName = document.createElement("td");
+          const tdPhone = document.createElement("td");
+          const tdStatus = document.createElement("td");
+          tdName.textContent = r.name || "";
+          tdPhone.textContent = r.phone || "";
+          tdStatus.textContent = r.status || "Active";
+          tr.appendChild(tdName);
+          tr.appendChild(tdPhone);
+          tr.appendChild(tdStatus);
           tbody.appendChild(tr);
         });
       }
 
-      function showApp(session) {
+      function openApp(session) {
         loginBox.classList.add("hidden");
-        mainApp.classList.remove("hidden");
+        appBox.classList.remove("hidden");
         topBar.classList.remove("hidden");
-        sessionInfo.textContent = `${session.role} (${session.user}) `;
-        renderAll();
+        userLabel.textContent = `${session.role} (${session.user}) `;
+        document.getElementById("inOrders").value = stats.todaysOrders || "";
+        document.getElementById("inAdvance").value = stats.pendingAdvance || "";
+        render();
       }
 
       document.getElementById("loginForm").addEventListener("submit", function (e) {
         e.preventDefault();
-        errMsg.textContent = "";
-        const role = document.getElementById("roleSelect").value;
+        errText.textContent = "";
+        const role = document.getElementById("roleInput").value;
         const user = document.getElementById("userInput").value.trim().toLowerCase();
         const pass = document.getElementById("passInput").value;
 
         if (user === "anwanaltaqy" && pass === "Az4567Az") {
-          const session = { user: "anwanaltaqy", role: role, ts: Date.now() };
-          localStorage.setItem("aal_session", JSON.stringify(session));
-          showApp(session);
+          const session = { user: "anwanaltaqy", role: role, loggedInAt: Date.now() };
+          safeWrite(SESSION_KEY, session);
+          openApp(session);
         } else {
-          errMsg.textContent = "Username ya password galat hai.";
+          errText.textContent = "Username ya password galat hai.";
         }
       });
 
       document.getElementById("logoutBtn").addEventListener("click", function () {
-        localStorage.removeItem("aal_session");
-        mainApp.classList.add("hidden");
+        try { localStorage.removeItem(SESSION_KEY); } catch (_) {}
+        appBox.classList.add("hidden");
         topBar.classList.add("hidden");
         loginBox.classList.remove("hidden");
       });
@@ -153,27 +203,28 @@
           todaysOrders: Number(document.getElementById("inOrders").value || 0),
           pendingAdvance: Number(document.getElementById("inAdvance").value || 0)
         };
-        localStorage.setItem("aal_stats", JSON.stringify(stats));
-        renderAll();
+        safeWrite(STATS_KEY, stats);
+        render();
         alert("Saved!");
       });
 
       document.getElementById("riderForm").addEventListener("submit", function (e) {
         e.preventDefault();
-        riders.unshift({
-          name: document.getElementById("rName").value.trim(),
-          phone: document.getElementById("rPhone").value.trim(),
-          status: document.getElementById("rStatus").value
-        });
-        localStorage.setItem("aal_riders", JSON.stringify(riders));
+        const name = document.getElementById("rName").value.trim();
+        const phone = document.getElementById("rPhone").value.trim();
+        const status = document.getElementById("rStatus").value;
+        if (!name || !phone) return;
+
+        riders.unshift({ name: name, phone: phone, status: status });
+        safeWrite(RIDERS_KEY, riders);
         e.target.reset();
-        renderAll();
+        render();
         alert("Rider added!");
       });
 
-      const saved = JSON.parse(localStorage.getItem("aal_session") || "null");
-      if (saved && saved.user === "anwanaltaqy") {
-        showApp(saved);
+      const existing = safeRead(SESSION_KEY, null);
+      if (existing && existing.user === "anwanaltaqy") {
+        openApp(existing);
       }
     })();
   </script>
