@@ -50,7 +50,7 @@
 
   <header>
     <div class="brand"><span>ANWAN AL TAQY</span> LOGISTICS — Operations Dashboard</div>
-    <div style="font-size:13px;color:#94a3b8;">Direct Access Active</div>
+    <div style="font-size:13px;color:#34d399;">Ready • v777</div>
   </header>
 
   <div id="portalWrap">
@@ -63,7 +63,7 @@
         <div class="kpi" style="border-top:3px solid #f472b6;"><small>Total Advance</small><strong id="kAdv">0 SAR</strong></div>
         <div class="kpi" style="border-top:3px solid #fbbf24;"><small>Total Bikes</small><strong id="kBikes">0</strong></div>
         <div class="kpi" style="border-top:3px solid #fbbf24;"><small>Bike Maintenances</small><strong id="kMaint">0</strong></div>
-        <div class="kpi" style="border-top:3px solid #60a5fa;"><small>ID & Iqama</small><strong id="kIqama">0</strong></div>
+        <div class="kpi" style="border-top:3px solid #60a5fa;"><small>ID &amp; Iqama</small><strong id="kIqama">0</strong></div>
         <div class="kpi" style="border-top:3px solid #a78bfa;"><small>Uniforms</small><strong id="kUni">0</strong></div>
         <div class="kpi" style="border-top:3px solid #2dd4bf;"><small>Safeties</small><strong id="kSafe">0</strong></div>
         <div class="kpi" style="border-top:3px solid #fb7185;"><small>Rider Store</small><strong id="kStore">0 SAR</strong></div>
@@ -90,7 +90,7 @@
       <!-- 2. RIDERS & DETAILS -->
       <div id="tabRiders" class="tab-pane">
         <div class="section-card" style="border-left:4px solid #34d399;">
-          <h3 style="margin-top:0;">Riders Management & Complete Details</h3>
+          <h3 style="margin-top:0;">Riders Management &amp; Complete Details</h3>
           <form id="riderForm">
             <div class="form-grid">
               <div><label for="rId">Rider ID</label><input id="rId" type="text" placeholder="e.g. R-101" required /></div>
@@ -129,7 +129,7 @@
       <!-- 3. ORDERS -->
       <div id="tabOrders" class="tab-pane">
         <div class="section-card" style="border-left:4px solid #f59e0b;">
-          <h3 style="margin-top:0;">Orders — Daily, Batch & Associate</h3>
+          <h3 style="margin-top:0;">Orders — Daily, Batch &amp; Associate</h3>
           <form id="orderForm">
             <div class="form-grid">
               <div><label for="oDate">Date</label><input id="oDate" type="date" required /></div>
@@ -163,7 +163,7 @@
       <!-- 4. ADVANCE -->
       <div id="tabAdvance" class="tab-pane">
         <div class="section-card" style="border-left:4px solid #f472b6;">
-          <h3 style="margin-top:0;">Advance & Dates</h3>
+          <h3 style="margin-top:0;">Advance &amp; Dates</h3>
           <form id="advForm">
             <div class="form-grid">
               <div><label for="aDate">Advance Date</label><input id="aDate" type="date" required /></div>
@@ -188,7 +188,7 @@
       <!-- 5. ID & IQAMA -->
       <div id="tabIqama" class="tab-pane">
         <div class="section-card" style="border-left:4px solid #60a5fa;">
-          <h3 style="margin-top:0;">ID & Iqama Records</h3>
+          <h3 style="margin-top:0;">ID &amp; Iqama Records</h3>
           <form id="iqForm">
             <div class="form-grid">
               <div><label for="iqRid">Rider ID</label><input id="iqRid" type="text" placeholder="e.g. R-101" required /></div>
@@ -198,7 +198,7 @@
               <div><label for="iqExp">Expiry Date</label><input id="iqExp" type="date" /></div>
               <div><label for="iqLic">License Number</label><input id="iqLic" type="text" placeholder="License #" /></div>
             </div>
-            <button type="submit" class="btn-primary">Save ID & Iqama</button>
+            <button type="submit" class="btn-primary">Save ID &amp; Iqama</button>
             <span id="msgIq" class="toast"></span>
           </form>
 
@@ -214,7 +214,7 @@
       <!-- 6. BIKES & MAINTENANCE -->
       <div id="tabBikes" class="tab-pane">
         <div class="section-card" style="border-left:4px solid #fbbf24;">
-          <h3 style="margin-top:0;">Bikes & Maintenance</h3>
+          <h3 style="margin-top:0;">Bikes &amp; Maintenance</h3>
           <form id="bikeForm">
             <div class="form-grid">
               <div><label for="bNum">Bike Number</label><input id="bNum" type="text" placeholder="e.g. BK-204" required /></div>
@@ -341,11 +341,11 @@
     <aside class="right-sidebar" id="rightNav">
       <div class="sidebar-head">Operations Menu</div>
       <button type="button" class="menu-item active" onclick="switchTab(this, 'tabDashboard')"><span class="badge-dot" style="background:#38bdf8;"></span>Dashboard</button>
-      <button type="button" class="menu-item" onclick="switchTab(this, 'tabRiders')"><span class="badge-dot" style="background:#34d399;"></span>Riders & Details</button>
+      <button type="button" class="menu-item" onclick="switchTab(this, 'tabRiders')"><span class="badge-dot" style="background:#34d399;"></span>Riders &amp; Details</button>
       <button type="button" class="menu-item" onclick="switchTab(this, 'tabOrders')"><span class="badge-dot" style="background:#f59e0b;"></span>Orders (Daily/Batch/Assoc)</button>
-      <button type="button" class="menu-item" onclick="switchTab(this, 'tabAdvance')"><span class="badge-dot" style="background:#f472b6;"></span>Advance & Dates</button>
-      <button type="button" class="menu-item" onclick="switchTab(this, 'tabIqama')"><span class="badge-dot" style="background:#60a5fa;"></span>ID & Iqama</button>
-      <button type="button" class="menu-item" onclick="switchTab(this, 'tabBikes')"><span class="badge-dot" style="background:#fbbf24;"></span>Bikes & Maintenance</button>
+      <button type="button" class="menu-item" onclick="switchTab(this, 'tabAdvance')"><span class="badge-dot" style="background:#f472b6;"></span>Advance &amp; Dates</button>
+      <button type="button" class="menu-item" onclick="switchTab(this, 'tabIqama')"><span class="badge-dot" style="background:#60a5fa;"></span>ID &amp; Iqama</button>
+      <button type="button" class="menu-item" onclick="switchTab(this, 'tabBikes')"><span class="badge-dot" style="background:#fbbf24;"></span>Bikes &amp; Maintenance</button>
       <button type="button" class="menu-item" onclick="switchTab(this, 'tabUniforms')"><span class="badge-dot" style="background:#a78bfa;"></span>Uniforms</button>
       <button type="button" class="menu-item" onclick="switchTab(this, 'tabSafeties')"><span class="badge-dot" style="background:#2dd4bf;"></span>Safeties</button>
       <button type="button" class="menu-item" onclick="switchTab(this, 'tabStore')"><span class="badge-dot" style="background:#fb7185;"></span>Rider Store</button>
@@ -353,7 +353,7 @@
   </div>
 
   <script>
-    var STORE_KEY = "anwan_ops_portal_v5";
+    var STORE_KEY = "anwan_ops_portal_v777";
 
     function getToday() {
       var d = new Date();
@@ -532,4 +532,82 @@
       state.safeties.forEach(function (s, idx) { var tr = document.createElement("tr"); [s.rider, s.gear, s.cond].forEach(function (v) { tr.appendChild(cell(v)); }); tr.appendChild(deleteCell("safeties", idx)); tbS.appendChild(tr); });
 
       var tbSt = document.getElementById("tbStore"); tbSt.innerHTML = "";
-      state.store.forEach(function (st, idx) { var tr = document.createElement("tr"); [st.rider, st.item, Number(st.amount || 0) + " SAR"].forEach(function (v) { tr.appendChild(cell(v)); }); tr.appendChild(
+      state.store.forEach(function (st, idx) { var tr = document.createElement("tr"); [st.rider, st.item, Number(st.amount || 0) + " SAR"].forEach(function (v) { tr.appendChild(cell(v)); }); tr.appendChild(deleteCell("store", idx)); tbSt.appendChild(tr); });
+
+      renderRiderSummary();
+    }
+
+    function switchTab(btn, targetId) {
+      var items = document.querySelectorAll("#rightNav .menu-item");
+      for (var i = 0; i < items.length; i++) items[i].classList.remove("active");
+      var panes = document.querySelectorAll(".tab-pane");
+      for (var j = 0; j < panes.length; j++) panes[j].classList.remove("active");
+      btn.classList.add("active");
+      var el = document.getElementById(targetId);
+      if (el) el.classList.add("active");
+    }
+
+    document.getElementById("riderForm").onsubmit = function (e) {
+      e.preventDefault();
+      state.riders.unshift({ riderId: document.getElementById("rId").value.trim(), name: document.getElementById("rName").value.trim(), phone: document.getElementById("rPhone").value.trim(), store: document.getElementById("rStore").value.trim(), bike: document.getElementById("rBike").value.trim(), status: document.getElementById("rStatus").value });
+      e.target.reset(); writeStore(STORE_KEY, state); renderAll(); toast("msgRider", "Rider Saved!");
+    };
+
+    document.getElementById("orderForm").onsubmit = function (e) {
+      e.preventDefault();
+      var d = document.getElementById("oDate").value || getToday();
+      state.orders.unshift({ date: d, riderId: document.getElementById("oRid").value.trim(), riderName: document.getElementById("oRname").value.trim(), daily: Number(document.getElementById("oDaily").value || 0), batch: Number(document.getElementById("oBatch").value || 0), assoc: Number(document.getElementById("oAssoc").value || 0) });
+      e.target.reset(); document.getElementById("oDate").value = d; writeStore(STORE_KEY, state); renderAll(); toast("msgOrder", "Order Added!");
+    };
+
+    document.getElementById("advForm").onsubmit = function (e) {
+      e.preventDefault();
+      var d = document.getElementById("aDate").value || getToday();
+      state.advances.unshift({ date: d, riderId: document.getElementById("aRid").value.trim(), riderName: document.getElementById("aRname").value.trim(), amount: Number(document.getElementById("aAmt").value || 0), note: document.getElementById("aNote").value.trim() });
+      e.target.reset(); document.getElementById("aDate").value = d; writeStore(STORE_KEY, state); renderAll(); toast("msgAdv", "Advance Saved!");
+    };
+
+    document.getElementById("iqForm").onsubmit = function (e) {
+      e.preventDefault();
+      state.iqamas.unshift({ riderId: document.getElementById("iqRid").value.trim(), name: document.getElementById("iqName").value.trim(), idNo: document.getElementById("iqId").value.trim(), iqamaNo: document.getElementById("iqNum").value.trim(), expiry: document.getElementById("iqExp").value, license: document.getElementById("iqLic").value.trim() });
+      e.target.reset(); writeStore(STORE_KEY, state); renderAll(); toast("msgIq", "Saved!");
+    };
+
+    document.getElementById("bikeForm").onsubmit = function (e) {
+      e.preventDefault();
+      state.bikes.unshift({ number: document.getElementById("bNum").value.trim(), model: document.getElementById("bMod").value.trim(), riderId: document.getElementById("bRid").value.trim(), store: document.getElementById("bStore").value.trim(), status: document.getElementById("bSt").value });
+      e.target.reset(); writeStore(STORE_KEY, state); renderAll(); toast("msgBike", "Bike Saved!");
+    };
+
+    document.getElementById("maintForm").onsubmit = function (e) {
+      e.preventDefault();
+      var d = document.getElementById("mDate").value || getToday();
+      state.maint.unshift({ bikeNum: document.getElementById("mBike").value.trim(), riderId: document.getElementById("mRid").value.trim(), date: d, type: document.getElementById("mType").value, cost: Number(document.getElementById("mCost").value || 0), note: document.getElementById("mNote").value.trim() });
+      e.target.reset(); document.getElementById("mDate").value = d; writeStore(STORE_KEY, state); renderAll(); toast("msgMaint", "Maintenance Saved!");
+    };
+
+    document.getElementById("uniForm").onsubmit = function (e) {
+      e.preventDefault();
+      state.uniforms.unshift({ rider: document.getElementById("uRid").value.trim(), item: document.getElementById("uItem").value.trim(), qty: Number(document.getElementById("uQty").value || 1) });
+      e.target.reset(); writeStore(STORE_KEY, state); renderAll(); toast("msgUni", "Saved!");
+    };
+
+    document.getElementById("safeForm").onsubmit = function (e) {
+      e.preventDefault();
+      state.safeties.unshift({ rider: document.getElementById("sRid").value.trim(), gear: document.getElementById("sGear").value.trim(), cond: document.getElementById("sCond").value });
+      e.target.reset(); writeStore(STORE_KEY, state); renderAll(); toast("msgSafe", "Saved!");
+    };
+
+    document.getElementById("storeForm").onsubmit = function (e) {
+      e.preventDefault();
+      state.store.unshift({ rider: document.getElementById("stRid").value.trim(), item: document.getElementById("stItem").value.trim(), amount: Number(document.getElementById("stAmt").value || 0) });
+      e.target.reset(); writeStore(STORE_KEY, state); renderAll(); toast("msgStore", "Saved!");
+    };
+
+    document.getElementById("oDate").value = getToday();
+    document.getElementById("aDate").value = getToday();
+    document.getElementById("mDate").value = getToday();
+    renderAll();
+  </script>
+</body>
+</html>
