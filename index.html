@@ -906,4 +906,160 @@
         loginScreen.classList.remove("hidden");
       });
 
-      document.getElementById("riderForm").addEventListener("submit",
+      document.getElementById("riderForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        data.riders.unshift({
+          riderId: document.getElementById("rId").value.trim(),
+          name: document.getElementById("rName").value.trim(),
+          phone: document.getElementById("rPhone").value.trim(),
+          store: document.getElementById("rStore").value.trim(),
+          bikeNum: document.getElementById("rBikeNum").value.trim(),
+          status: document.getElementById("rStatus").value
+        });
+        e.target.reset();
+        writeJson(DATA_KEY, data);
+        render();
+        alert("Rider saved!");
+      });
+
+      document.getElementById("detailRiderSel").addEventListener("change", renderRiderDetail);
+
+      document.getElementById("orderForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        data.orders.unshift({
+          date: document.getElementById("oDate").value || todayIso(),
+          riderId: document.getElementById("oRiderId").value.trim(),
+          riderName: document.getElementById("oRiderName").value.trim(),
+          daily: Number(document.getElementById("oDaily").value || 0),
+          batch: Number(document.getElementById("oBatch").value || 0),
+          assoc: Number(document.getElementById("oAssoc").value || 0)
+        });
+        const keptDate = document.getElementById("oDate").value;
+        e.target.reset();
+        document.getElementById("oDate").value = keptDate || todayIso();
+        writeJson(DATA_KEY, data);
+        render();
+        alert("Order record added!");
+      });
+
+      document.getElementById("fOrderRider").addEventListener("input", render);
+      document.getElementById("fOrderDate").addEventListener("change", render);
+      document.getElementById("clearOrderFilterBtn").addEventListener("click", function () {
+        document.getElementById("fOrderRider").value = "";
+        document.getElementById("fOrderDate").value = "";
+        render();
+      });
+
+      document.getElementById("advanceForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        data.advances.unshift({
+          date: document.getElementById("aDate").value || todayIso(),
+          riderId: document.getElementById("aRiderId").value.trim(),
+          riderName: document.getElementById("aRiderName").value.trim(),
+          amount: Number(document.getElementById("aAmount").value || 0),
+          note: document.getElementById("aNote").value.trim()
+        });
+        const keptDate = document.getElementById("aDate").value;
+        e.target.reset();
+        document.getElementById("aDate").value = keptDate || todayIso();
+        writeJson(DATA_KEY, data);
+        render();
+        alert("Advance saved!");
+      });
+
+      document.getElementById("iqamaForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        data.iqamas.unshift({
+          riderId: document.getElementById("iqRiderId").value.trim(),
+          name: document.getElementById("iqName").value.trim(),
+          idNo: document.getElementById("iqIdNo").value.trim(),
+          iqamaNo: document.getElementById("iqNum").value.trim(),
+          expiry: document.getElementById("iqExp").value,
+          license: document.getElementById("iqLic").value.trim()
+        });
+        e.target.reset();
+        writeJson(DATA_KEY, data);
+        render();
+        alert("ID & Iqama saved!");
+      });
+
+      document.getElementById("bikeForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        data.bikes.unshift({
+          number: document.getElementById("bNum").value.trim(),
+          model: document.getElementById("bModel").value.trim(),
+          riderId: document.getElementById("bRiderId").value.trim(),
+          store: document.getElementById("bStore").value.trim(),
+          status: document.getElementById("bStatus").value
+        });
+        e.target.reset();
+        writeJson(DATA_KEY, data);
+        render();
+        alert("Bike saved!");
+      });
+
+      document.getElementById("maintForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        data.maintenances.unshift({
+          bikeNum: document.getElementById("mBikeNum").value.trim(),
+          riderId: document.getElementById("mRiderId").value.trim(),
+          date: document.getElementById("mDate").value || todayIso(),
+          type: document.getElementById("mType").value,
+          cost: Number(document.getElementById("mCost").value || 0),
+          note: document.getElementById("mNote").value.trim()
+        });
+        const keptDate = document.getElementById("mDate").value;
+        e.target.reset();
+        document.getElementById("mDate").value = keptDate || todayIso();
+        writeJson(DATA_KEY, data);
+        render();
+        alert("Maintenance added!");
+      });
+
+      document.getElementById("uniformForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        data.uniforms.unshift({
+          rider: document.getElementById("uRider").value.trim(),
+          item: document.getElementById("uItem").value.trim(),
+          qty: Number(document.getElementById("uQty").value || 1)
+        });
+        e.target.reset();
+        writeJson(DATA_KEY, data);
+        render();
+        alert("Uniform saved!");
+      });
+
+      document.getElementById("safetyForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        data.safeties.unshift({
+          rider: document.getElementById("sRider").value.trim(),
+          gear: document.getElementById("sGear").value.trim(),
+          cond: document.getElementById("sCond").value
+        });
+        e.target.reset();
+        writeJson(DATA_KEY, data);
+        render();
+        alert("Safety saved!");
+      });
+
+      document.getElementById("storeForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        data.store.unshift({
+          rider: document.getElementById("stRider").value.trim(),
+          item: document.getElementById("stItem").value.trim(),
+          amount: Number(document.getElementById("stAmt").value || 0)
+        });
+        e.target.reset();
+        writeJson(DATA_KEY, data);
+        render();
+        alert("Store entry saved!");
+      });
+
+      const savedAuth = readJson(AUTH_KEY, null);
+      if (savedAuth && savedAuth.user === "anwanaltaqy") {
+        enterApp(savedAuth);
+      }
+    })();
+  </script>
+</body>
+</html>
