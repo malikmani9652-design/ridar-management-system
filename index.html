@@ -5,330 +5,47 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Anwan Al Taqy Logistics — Operations Portal</title>
   <style>
-    :root {
-      --bg: #0b1120;
-      --panel: #111827;
-      --card: #1e293b;
-      --border: #334155;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-    }
-
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-    }
-
-    header {
-      background: var(--panel);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .brand {
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: 0.3px;
-    }
-
-    .brand span {
-      color: #38bdf8;
-    }
-
-    /* LOGIN */
-    #loginWrap {
-      max-width: 400px;
-      margin: 65px auto;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 26px;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
-    }
-
-    #loginWrap h2 {
-      margin: 0 0 6px;
-      font-size: 20px;
-    }
-
-    #loginWrap p.sub {
-      margin: 0 0 18px;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    /* MAIN LAYOUT */
-    #portalWrap {
-      display: none;
-      max-width: 1400px;
-      margin: 18px auto;
-      padding: 0 18px;
-      gap: 18px;
-      align-items: flex-start;
-    }
-
-    #portalWrap.active {
-      display: flex;
-    }
-
-    .content-col {
-      flex: 1;
-      min-width: 0;
-    }
-
-    /* RIGHT SIDEBAR */
-    .right-sidebar {
-      width: 255px;
-      flex-shrink: 0;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      position: sticky;
-      top: 16px;
-    }
-
-    .sidebar-head {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: var(--muted);
-      font-weight: 700;
-      padding: 4px 8px 10px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 8px;
-    }
-
-    .menu-item {
-      width: 100%;
-      background: transparent;
-      color: #cbd5e1;
-      border: 1px solid transparent;
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 13.5px;
-      font-weight: 600;
-      text-align: left;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 4px;
-      transition: 0.15s ease;
-    }
-
-    .menu-item:hover {
-      background: #1e293b;
-      color: #fff;
-    }
-
-    .menu-item.active {
-      background: rgba(37, 99, 235, 0.22);
-      border-color: rgba(96, 165, 250, 0.5);
-      color: #93c5fd;
-    }
-
-    .badge-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-
-    /* KPI GRID */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .kpi {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-    }
-
-    .kpi small {
-      display: block;
-      color: var(--muted);
-      font-size: 12px;
-      margin-bottom: 6px;
-    }
-
-    .kpi strong {
-      font-size: 19px;
-      font-weight: 700;
-    }
-
-    /* PANELS & FORMS */
-    .section-card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px;
-      margin-bottom: 18px;
-    }
-
-    .section-card h3 {
-      margin: 0 0 14px;
-      font-size: 17px;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-    }
-
-    label {
-      display: block;
-      font-size: 12.5px;
-      color: #cbd5e1;
-      margin-bottom: 5px;
-      font-weight: 600;
-    }
-
-    input, select {
-      width: 100%;
-      padding: 9px 11px;
-      border-radius: 7px;
-      border: 1px solid #475569;
-      background: #0f172a;
-      color: #fff;
-      font-size: 13.5px;
-      margin-bottom: 10px;
-    }
-
-    input:focus, select:focus {
-      outline: none;
-      border-color: #60a5fa;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      padding: 10px 16px;
-      border-radius: 7px;
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-primary:hover { background: var(--primary-hover); }
-
-    .btn-muted {
-      background: #334155;
-      color: #fff;
-      border: none;
-      padding: 9px 13px;
-      border-radius: 7px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-del {
-      background: #dc2626;
-      color: #fff;
-      border: none;
-      padding: 5px 10px;
-      border-radius: 5px;
-      font-size: 12px;
-      cursor: pointer;
-    }
-
-    .filter-box {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      background: #0f172a;
-      padding: 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      margin: 14px 0 8px;
-    }
-
-    .filter-box > div {
-      flex: 1;
-      min-width: 165px;
-    }
-
+    body { margin: 0; font-family: Arial, sans-serif; background: #0b1120; color: #f1f5f9; }
+    header { background: #111827; border-bottom: 1px solid #334155; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .brand { font-size: 16px; font-weight: 700; }
+    .brand span { color: #38bdf8; }
+    #loginWrap { max-width: 400px; margin: 55px auto; background: #111827; border: 1px solid #334155; border-radius: 12px; padding: 24px; }
+    #portalWrap { display: none; max-width: 1400px; margin: 18px auto; padding: 0 18px; gap: 18px; align-items: flex-start; }
+    #portalWrap.active { display: flex; }
+    .content-col { flex: 1; min-width: 0; }
+    .right-sidebar { width: 255px; flex-shrink: 0; background: #111827; border: 1px solid #334155; border-radius: 12px; padding: 12px; position: sticky; top: 16px; }
+    .sidebar-head { font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; color: #94a3b8; font-weight: 700; padding: 4px 8px 10px; border-bottom: 1px solid #334155; margin-bottom: 8px; }
+    .menu-item { width: 100%; background: transparent; color: #cbd5e1; border: 1px solid transparent; padding: 10px 12px; border-radius: 8px; font-size: 13.5px; font-weight: 600; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+    .menu-item:hover { background: #1e293b; color: #fff; }
+    .menu-item.active { background: rgba(37, 99, 235, 0.25); border-color: #60a5fa; color: #93c5fd; }
+    .badge-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .kpi { background: #111827; border: 1px solid #334155; border-radius: 10px; padding: 14px; }
+    .kpi small { display: block; color: #94a3b8; font-size: 12px; margin-bottom: 6px; }
+    .kpi strong { font-size: 19px; font-weight: 700; }
+    .section-card { background: #111827; border: 1px solid #334155; border-radius: 12px; padding: 18px; margin-bottom: 18px; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+    label { display: block; font-size: 12.5px; color: #cbd5e1; margin-bottom: 5px; font-weight: 600; }
+    input, select { width: 100%; padding: 9px 11px; border-radius: 7px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 13.5px; margin-bottom: 10px; }
+    .btn-primary { background: #2563eb; color: #fff; border: none; padding: 10px 16px; border-radius: 7px; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+    .btn-green { background: #059669; color: #fff; border: none; padding: 10px 16px; border-radius: 7px; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+    .btn-muted { background: #334155; color: #fff; border: none; padding: 9px 13px; border-radius: 7px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .btn-del { background: #dc2626; color: #fff; border: none; padding: 5px 10px; border-radius: 5px; font-size: 12px; cursor: pointer; }
+    .filter-box { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; background: #0f172a; padding: 12px; border-radius: 8px; border: 1px solid #334155; margin: 14px 0 8px; }
+    .filter-box > div { flex: 1; min-width: 165px; }
     .filter-box input { margin-bottom: 0; }
-
-    .rider-summary-box {
-      background: #0f172a;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 15px;
-      margin-top: 16px;
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-      margin-top: 10px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 620px;
-    }
-
-    th, td {
-      padding: 9px 10px;
-      border-bottom: 1px solid var(--border);
-      text-align: left;
-      font-size: 13px;
-    }
-
-    th {
-      color: #94a3b8;
-      font-weight: 700;
-      background: rgba(15, 23, 42, 0.5);
-    }
-
+    .rider-summary-box { background: #0f172a; border: 1px solid #334155; border-radius: 9px; padding: 15px; margin-top: 16px; }
+    .table-wrap { overflow-x: auto; margin-top: 10px; }
+    table { width: 100%; border-collapse: collapse; min-width: 620px; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid #334155; text-align: left; font-size: 13px; }
+    th { color: #94a3b8; font-weight: 700; background: rgba(15, 23, 42, 0.5); }
     .tab-pane { display: none; }
     .tab-pane.active { display: block; }
-
-    .toast {
-      color: #34d399;
-      font-size: 13px;
-      font-weight: 600;
-      margin-left: 10px;
-    }
-
-    .err {
-      color: #f87171;
-      font-size: 13px;
-      margin-top: 10px;
-      min-height: 18px;
-    }
-
-    #headerUser {
-      display: none;
-      align-items: center;
-      gap: 10px;
-      font-size: 13px;
-    }
-
-    #headerUser.active {
-      display: flex;
-    }
-
+    .toast { color: #34d399; font-size: 13px; font-weight: 600; margin-left: 10px; }
+    .err { color: #f87171; font-size: 13px; margin-top: 10px; min-height: 18px; }
+    #headerUser { display: none; align-items: center; gap: 10px; font-size: 13px; }
+    #headerUser.active { display: flex; }
     @media (max-width: 900px) {
       #portalWrap.active { flex-direction: column; }
       .right-sidebar { width: 100%; position: static; }
@@ -341,36 +58,33 @@
     <div class="brand"><span>ANWAN AL TAQY</span> LOGISTICS — Operations Portal</div>
     <div id="headerUser">
       <span id="userBadge"></span>
-      <button type="button" id="logoutBtn" class="btn-muted">Logout</button>
+      <button type="button" class="btn-muted" onclick="logoutPortal()">Logout</button>
     </div>
   </header>
 
   <!-- LOGIN SCREEN -->
   <div id="loginWrap">
-    <h2>Admin / Boss Login</h2>
-    <p class="sub">Apna username aur password darj karein</p>
-    <form id="loginForm">
-      <label for="roleInput">Role</label>
-      <select id="roleInput">
-        <option value="Super Admin">Super Admin</option>
-        <option value="Boss">Boss</option>
-      </select>
+    <h2 style="margin-top:0;">Admin / Boss Login</h2>
+    <label for="roleInput">Role</label>
+    <select id="roleInput">
+      <option value="Super Admin">Super Admin</option>
+      <option value="Boss">Boss</option>
+    </select>
 
-      <label for="userInput">Username</label>
-      <input id="userInput" type="text" placeholder="anwanaltaqy" required />
+    <label for="userInput">Username</label>
+    <input id="userInput" type="text" value="anwanaltaqy" />
 
-      <label for="passInput">Password</label>
-      <input id="passInput" type="password" placeholder="••••••••" required />
+    <label for="passInput">Password</label>
+    <input id="passInput" type="text" value="Az4567Az" />
 
-      <button type="submit" class="btn-primary" style="width:100%;margin-top:4px;">Sign In</button>
-    </form>
+    <button type="button" class="btn-primary" style="width:100%;margin-bottom:10px;" onclick="loginWithCheck()">Sign In</button>
+    <button type="button" class="btn-green" style="width:100%;" onclick="directEnter()">Direct Open Dashboard (1-Click)</button>
     <div id="loginError" class="err"></div>
   </div>
 
   <!-- DASHBOARD APP -->
   <div id="portalWrap">
     <div class="content-col">
-      <!-- TOP KPI CARDS -->
       <div class="kpi-grid">
         <div class="kpi" style="border-top:3px solid #34d399;"><small>Total Riders</small><strong id="kRiders">0</strong></div>
         <div class="kpi" style="border-top:3px solid #f59e0b;"><small>Today's Total Orders</small><strong id="kTodayTotal">0</strong></div>
@@ -388,22 +102,14 @@
       <!-- 1. DASHBOARD -->
       <div id="tabDashboard" class="tab-pane active">
         <div class="section-card" style="border-left:4px solid #38bdf8;">
-          <h3>Dashboard Overview</h3>
+          <h3 style="margin-top:0;">Dashboard Overview</h3>
           <p style="color:#cbd5e1;font-size:14px;margin:0 0 12px;">
-            Right side menu mein se kisi bhi section par click karein — har section yahin samne open hoga aur saara data automatically save rahega.
+            Right side menu se kisi bhi section par click karein — sab data automatically save hoga.
           </p>
           <div class="table-wrap">
             <table>
               <thead>
-                <tr>
-                  <th>Recent Date</th>
-                  <th>Rider ID</th>
-                  <th>Rider Name</th>
-                  <th>Daily</th>
-                  <th>Batch</th>
-                  <th>Associate</th>
-                  <th>Total Orders</th>
-                </tr>
+                <tr><th>Recent Date</th><th>Rider ID</th><th>Rider Name</th><th>Daily</th><th>Batch</th><th>Associate</th><th>Total Orders</th></tr>
               </thead>
               <tbody id="recentOrdersBody"></tbody>
             </table>
@@ -414,7 +120,7 @@
       <!-- 2. RIDERS & DETAILS -->
       <div id="tabRiders" class="tab-pane">
         <div class="section-card" style="border-left:4px solid #34d399;">
-          <h3>Riders Management & Complete Details</h3>
+          <h3 style="margin-top:0;">Riders Management & Complete Details</h3>
           <form id="riderForm">
             <div class="form-grid">
               <div><label for="rId">Rider ID</label><input id="rId" type="text" placeholder="e.g. R-101" required /></div>
@@ -422,10 +128,7 @@
               <div><label for="rPhone">Phone Number</label><input id="rPhone" type="text" placeholder="05XXXXXXXX" required /></div>
               <div><label for="rStore">Store / Zone</label><input id="rStore" type="text" placeholder="Zone / Store" /></div>
               <div><label for="rBike">Assigned Bike #</label><input id="rBike" type="text" placeholder="e.g. BK-204" /></div>
-              <div>
-                <label for="rStatus">Status</label>
-                <select id="rStatus"><option value="Active">Active</option><option value="Inactive">Inactive</option></select>
-              </div>
+              <div><label for="rStatus">Status</label><select id="rStatus"><option value="Active">Active</option><option value="Inactive">Inactive</option></select></div>
             </div>
             <button type="submit" class="btn-primary">Save Rider</button>
             <span id="msgRider" class="toast"></span>
@@ -434,17 +137,7 @@
           <div class="table-wrap">
             <table>
               <thead>
-                <tr>
-                  <th>Rider ID</th>
-                  <th>Name</th>
-                  <th>Phone</th>
-                  <th>Store</th>
-                  <th>Bike #</th>
-                  <th>Maint. Count</th>
-                  <th>Total Advance</th>
-                  <th>Status</th>
-                  <th>Action</th>
-                </tr>
+                <tr><th>Rider ID</th><th>Name</th><th>Phone</th><th>Store</th><th>Bike #</th><th>Maint. Count</th><th>Total Advance</th><th>Status</th><th>Action</th></tr>
               </thead>
               <tbody id="tbRiders"></tbody>
             </table>
@@ -454,7 +147,7 @@
             <h4 style="margin:0 0 10px;">Rider Individual Summary (Bike #, Maintenance Count, Advance, Orders)</h4>
             <div style="max-width:340px;">
               <label for="selectRiderDetail">Select Rider</label>
-              <select id="selectRiderDetail"><option value="">-- Choose Rider --</option></select>
+              <select id="selectRiderDetail" onchange="renderRiderSummary()"><option value="">-- Choose Rider --</option></select>
             </div>
             <div id="riderDetailText" style="font-size:14px;color:#e2e8f0;margin-top:6px;">
               Upar dropdown se koi rider select karein.
@@ -466,7 +159,7 @@
       <!-- 3. ORDERS -->
       <div id="tabOrders" class="tab-pane">
         <div class="section-card" style="border-left:4px solid #f59e0b;">
-          <h3>Orders — Daily, Batch & Associate</h3>
+          <h3 style="margin-top:0;">Orders — Daily, Batch & Associate</h3>
           <form id="orderForm">
             <div class="form-grid">
               <div><label for="oDate">Date</label><input id="oDate" type="date" required /></div>
@@ -481,32 +174,15 @@
           </form>
 
           <div class="filter-box">
-            <div>
-              <label for="fltOrderRider">Search by Rider ID or Name</label>
-              <input id="fltOrderRider" type="text" placeholder="Type Rider ID or Name..." />
-            </div>
-            <div>
-              <label for="fltOrderDate">Filter by Date</label>
-              <input id="fltOrderDate" type="date" />
-            </div>
-            <div style="flex:0;">
-              <button type="button" id="resetOrderFilter" class="btn-muted">Show All</button>
-            </div>
+            <div><label for="fltOrderRider">Search by Rider ID or Name</label><input id="fltOrderRider" type="text" placeholder="Type Rider ID or Name..." oninput="renderAll()" /></div>
+            <div><label for="fltOrderDate">Filter by Date</label><input id="fltOrderDate" type="date" onchange="renderAll()" /></div>
+            <div style="flex:0;"><button type="button" class="btn-muted" onclick="document.getElementById('fltOrderRider').value='';document.getElementById('fltOrderDate').value='';renderAll();">Show All</button></div>
           </div>
 
           <div class="table-wrap">
             <table>
               <thead>
-                <tr>
-                  <th>Date</th>
-                  <th>Rider ID</th>
-                  <th>Rider Name</th>
-                  <th>Daily</th>
-                  <th>Batch</th>
-                  <th>Associate</th>
-                  <th>Total</th>
-                  <th>Action</th>
-                </tr>
+                <tr><th>Date</th><th>Rider ID</th><th>Rider Name</th><th>Daily</th><th>Batch</th><th>Associate</th><th>Total</th><th>Action</th></tr>
               </thead>
               <tbody id="tbOrders"></tbody>
             </table>
@@ -517,7 +193,7 @@
       <!-- 4. ADVANCE -->
       <div id="tabAdvance" class="tab-pane">
         <div class="section-card" style="border-left:4px solid #f472b6;">
-          <h3>Advance & Dates</h3>
+          <h3 style="margin-top:0;">Advance & Dates</h3>
           <form id="advForm">
             <div class="form-grid">
               <div><label for="aDate">Advance Date</label><input id="aDate" type="date" required /></div>
@@ -532,9 +208,7 @@
 
           <div class="table-wrap">
             <table>
-              <thead>
-                <tr><th>Date</th><th>Rider ID</th><th>Rider Name</th><th>Amount (SAR)</th><th>Remarks</th><th>Action</th></tr>
-              </thead>
+              <thead><tr><th>Date</th><th>Rider ID</th><th>Rider Name</th><th>Amount (SAR)</th><th>Remarks</th><th>Action</th></tr></thead>
               <tbody id="tbAdv"></tbody>
             </table>
           </div>
@@ -544,7 +218,7 @@
       <!-- 5. ID & IQAMA -->
       <div id="tabIqama" class="tab-pane">
         <div class="section-card" style="border-left:4px solid #60a5fa;">
-          <h3>ID & Iqama Records</h3>
+          <h3 style="margin-top:0;">ID & Iqama Records</h3>
           <form id="iqForm">
             <div class="form-grid">
               <div><label for="iqRid">Rider ID</label><input id="iqRid" type="text" placeholder="e.g. R-101" required /></div>
@@ -560,9 +234,7 @@
 
           <div class="table-wrap">
             <table>
-              <thead>
-                <tr><th>Rider ID</th><th>Name</th><th>ID Number</th><th>Iqama Number</th><th>Expiry</th><th>License</th><th>Action</th></tr>
-              </thead>
+              <thead><tr><th>Rider ID</th><th>Name</th><th>ID Number</th><th>Iqama Number</th><th>Expiry</th><th>License</th><th>Action</th></tr></thead>
               <tbody id="tbIq"></tbody>
             </table>
           </div>
@@ -572,17 +244,14 @@
       <!-- 6. BIKES & MAINTENANCE -->
       <div id="tabBikes" class="tab-pane">
         <div class="section-card" style="border-left:4px solid #fbbf24;">
-          <h3>Bikes & Maintenance</h3>
+          <h3 style="margin-top:0;">Bikes & Maintenance</h3>
           <form id="bikeForm">
             <div class="form-grid">
               <div><label for="bNum">Bike Number</label><input id="bNum" type="text" placeholder="e.g. BK-204" required /></div>
               <div><label for="bMod">Model / Plate</label><input id="bMod" type="text" placeholder="Model / Plate" /></div>
               <div><label for="bRid">Assigned Rider ID</label><input id="bRid" type="text" placeholder="e.g. R-101" /></div>
               <div><label for="bStore">Store</label><input id="bStore" type="text" placeholder="Store Name" /></div>
-              <div>
-                <label for="bSt">Status</label>
-                <select id="bSt"><option value="Working">Working</option><option value="Available">Available</option><option value="Under Repair">Under Repair</option><option value="Other">Other</option></select>
-              </div>
+              <div><label for="bSt">Status</label><select id="bSt"><option value="Working">Working</option><option value="Available">Available</option><option value="Under Repair">Under Repair</option><option value="Other">Other</option></select></div>
             </div>
             <button type="submit" class="btn-primary">Save Bike</button>
             <span id="msgBike" class="toast"></span>
@@ -590,9 +259,7 @@
 
           <div class="table-wrap">
             <table>
-              <thead>
-                <tr><th>Bike #</th><th>Model</th><th>Rider ID</th><th>Store</th><th>Status</th><th>Maint. Count</th><th>Action</th></tr>
-              </thead>
+              <thead><tr><th>Bike #</th><th>Model</th><th>Rider ID</th><th>Store</th><th>Status</th><th>Maint. Count</th><th>Action</th></tr></thead>
               <tbody id="tbBikes"></tbody>
             </table>
           </div>
@@ -613,3 +280,24 @@
                   <option value="Engine Repair">Engine Repair</option>
                   <option value="Brake Repair">Brake Repair</option>
                   <option value="Battery">Battery</option>
+                  <option value="General Maintenance">General Maintenance</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div><label for="mCost">Cost (SAR)</label><input id="mCost" type="number" min="0" value="0" /></div>
+              <div><label for="mNote">Workshop / Remarks</label><input id="mNote" type="text" placeholder="Note" /></div>
+            </div>
+            <button type="submit" class="btn-primary">Save Maintenance</button>
+            <span id="msgMaint" class="toast"></span>
+          </form>
+
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Date</th><th>Bike #</th><th>Rider ID</th><th>Type</th><th>Cost (SAR)</th><th>Remarks</th><th>Action</th></tr></thead>
+              <tbody id="tbMaint"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. UNIFORMS
