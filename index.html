@@ -3,35 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Anwan Al Taqy Logistics — Operations Dashboard</title>
+  <title>Anwan Al Taqy Logistics — Complete Operations Portal</title>
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; font-family: Arial, sans-serif; background: #0f172a; color: #f8fafc; }
     header { background: #1e293b; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-bottom: 1px solid #334155; }
+    nav { background: #162032; padding: 8px 16px; display: flex; gap: 8px; flex-wrap: wrap; border-bottom: 1px solid #334155; }
+    nav button { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 13px; }
+    nav button.active, nav button:hover { background: #2563eb; color: #fff; border-color: #2563eb; }
     .login-box { max-width: 390px; margin: 50px auto; background: #1e293b; padding: 22px; border-radius: 10px; border: 1px solid #334155; }
-    .wrap { max-width: 1080px; margin: 20px auto; padding: 0 16px; }
-    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .wrap { max-width: 1160px; margin: 20px auto; padding: 0 16px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 16px; }
     .card, .box { background: #1e293b; padding: 16px; border-radius: 10px; border: 1px solid #334155; margin-bottom: 16px; }
-    .card small { color: #94a3b8; display: block; margin-bottom: 6px; }
-    .card strong { font-size: 20px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+    .card small { color: #94a3b8; display: block; margin-bottom: 5px; }
+    .card strong { font-size: 19px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
     label { display: block; font-size: 13px; color: #cbd5e1; margin-bottom: 4px; }
     input, select { width: 100%; padding: 9px 10px; margin-bottom: 10px; border-radius: 6px; border: 1px solid #475569; background: #0f172a; color: #fff; }
-    button { background: #2563eb; color: #fff; border: none; padding: 10px 14px; border-radius: 6px; cursor: pointer; font-weight: 600; }
-    button.sec { background: #475569; }
+    button.btn { background: #2563eb; color: #fff; border: none; padding: 10px 14px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+    button.sec { background: #475569; color: #fff; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+    button.del { background: #dc2626; color: #fff; border: none; padding: 5px 9px; border-radius: 5px; cursor: pointer; font-size: 12px; }
     table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-    th, td { border-bottom: 1px solid #334155; padding: 9px; text-align: left; font-size: 14px; }
+    th, td { border-bottom: 1px solid #334155; padding: 8px; text-align: left; font-size: 13px; }
     .hidden { display: none; }
     .err { color: #f87171; font-size: 13px; min-height: 18px; }
-    .sync-tag { font-size: 12px; color: #94a3b8; margin-left: 8px; }
+    .tag { font-size: 12px; color: #94a3b8; margin-left: 8px; }
   </style>
 </head>
 <body>
   <header>
     <div>
       <strong>ANWAN AL TAQY LOGISTICS</strong> — Operations Portal
-      <span id="syncBadge" class="sync-tag">(Local Mode)</span>
+      <span id="syncModeTag" class="tag">(Local Mode)</span>
     </div>
     <div id="topBar" class="hidden">
       <span id="userLabel"></span>
@@ -54,76 +57,170 @@
       <label for="passInp">Password</label>
       <input id="passInp" type="password" placeholder="Password" required />
 
-      <button type="submit" style="width:100%;">Login</button>
+      <button type="submit" class="btn" style="width:100%;">Login</button>
     </form>
     <p id="errMsg" class="err"></p>
   </div>
 
-  <div id="dashScreen" class="wrap hidden">
-    <div class="cards">
-      <div class="card"><small>Total Riders</small><strong id="cTotalRiders">0</strong></div>
-      <div class="card"><small>Active Riders</small><strong id="cActiveRiders">0</strong></div>
-      <div class="card"><small>Today's Orders</small><strong id="cOrders">0</strong></div>
-      <div class="card"><small>Pending Advance</small><strong id="cAdvance">0 SAR</strong></div>
-    </div>
+  <div id="appScreen" class="hidden">
+    <nav id="mainNav">
+      <button type="button" class="active" data-sec="secDashboard">Dashboard</button>
+      <button type="button" data-sec="secRidersIdIqama">Riders, ID & Iqama</button>
+      <button type="button" data-sec="secBikes">Bikes System</button>
+      <button type="button" data-sec="secUniforms">Uniforms System</button>
+      <button type="button" data-sec="secSafeties">Safeties System</button>
+      <button type="button" data-sec="secStore">Rider Store System</button>
+    </nav>
 
-    <div class="box">
-      <h3>Quick Dashboard Numbers</h3>
-      <div class="grid-2">
-        <div>
-          <label for="iOrders">Today's Orders</label>
-          <input id="iOrders" type="number" placeholder="Today's Orders" />
-        </div>
-        <div>
-          <label for="iAdvance">Pending Advance (SAR)</label>
-          <input id="iAdvance" type="number" placeholder="Pending Advance (SAR)" />
-        </div>
+    <div class="wrap">
+      <div class="cards">
+        <div class="card"><small>Total Riders</small><strong id="kRiders">0</strong></div>
+        <div class="card"><small>Total Bikes</small><strong id="kBikes">0</strong></div>
+        <div class="card"><small>Iqama Records</small><strong id="kIqama">0</strong></div>
+        <div class="card"><small>Uniforms</small><strong id="kUniforms">0</strong></div>
+        <div class="card"><small>Safeties</small><strong id="kSafeties">0</strong></div>
+        <div class="card"><small>Store Total (SAR)</small><strong id="kStore">0 SAR</strong></div>
+        <div class="card"><small>Today's Orders</small><strong id="kOrders">0</strong></div>
+        <div class="card"><small>Pending Advance</small><strong id="kAdvance">0 SAR</strong></div>
       </div>
-      <button id="saveBtn" type="button">Save Dashboard</button>
-    </div>
 
-    <div class="box">
-      <h3>Add New Rider</h3>
-      <form id="riderForm">
+      <!-- 1. Dashboard -->
+      <section id="secDashboard" class="box tab-sec">
+        <h3>Quick Dashboard Numbers</h3>
         <div class="grid-3">
           <div>
-            <label for="rName">Rider Name</label>
-            <input id="rName" type="text" placeholder="Rider Name" required />
+            <label for="dOrders">Today's Orders</label>
+            <input id="dOrders" type="number" placeholder="0" />
           </div>
           <div>
-            <label for="rPhone">Phone Number</label>
-            <input id="rPhone" type="text" placeholder="Phone Number" required />
-          </div>
-          <div>
-            <label for="rStatus">Status</label>
-            <select id="rStatus">
-              <option value="Active">Active</option>
-              <option value="Inactive">Inactive</option>
-            </select>
+            <label for="dAdvance">Pending Advance (SAR)</label>
+            <input id="dAdvance" type="number" placeholder="0" />
           </div>
         </div>
-        <button type="submit">Add Rider</button>
-      </form>
-    </div>
+        <button id="saveDashBtn" class="btn" type="button">Save Dashboard</button>
+      </section>
 
-    <div class="box">
-      <h3>Riders List</h3>
-      <table>
-        <thead>
-          <tr><th>Name</th><th>Phone</th><th>Status</th></tr>
-        </thead>
-        <tbody id="ridersBody"></tbody>
-      </table>
+      <!-- 2. Riders + ID + Iqama Save System -->
+      <section id="secRidersIdIqama" class="box tab-sec hidden">
+        <h3>Riders, ID & Iqama Save System</h3>
+        <form id="riderIqamaForm">
+          <div class="grid-3">
+            <div><label>Rider Name</label><input id="riName" type="text" placeholder="Rider Name" required /></div>
+            <div><label>Phone Number</label><input id="riPhone" type="text" placeholder="Phone Number" required /></div>
+            <div><label>ID Number</label><input id="riIdNo" type="text" placeholder="National / System ID" /></div>
+            <div><label>Iqama Number</label><input id="riIqamaNo" type="text" placeholder="Iqama Number" /></div>
+            <div><label>Iqama Expiry</label><input id="riIqamaExp" type="date" /></div>
+            <div>
+              <label>Status</label>
+              <select id="riStatus"><option value="Active">Active</option><option value="Inactive">Inactive</option></select>
+            </div>
+          </div>
+          <button type="submit" class="btn">Save Rider & Iqama</button>
+        </form>
+
+        <table>
+          <thead>
+            <tr><th>Name</th><th>Phone</th><th>ID</th><th>Iqama</th><th>Expiry</th><th>Status</th><th>Action</th></tr>
+          </thead>
+          <tbody id="tbRiders"></tbody>
+        </table>
+      </section>
+
+      <!-- 3. Bikes System -->
+      <section id="secBikes" class="box tab-sec hidden">
+        <h3>Bikes System</h3>
+        <form id="bikeForm">
+          <div class="grid-3">
+            <div><label>Bike Number</label><input id="bNumber" type="text" placeholder="Bike Plate / #" required /></div>
+            <div><label>Assigned Rider</label><input id="bRider" type="text" placeholder="Rider Name" /></div>
+            <div>
+              <label>Bike Status</label>
+              <select id="bStatus"><option value="Working">Working</option><option value="Free">Free</option><option value="Maintenance">Maintenance</option></select>
+            </div>
+            <div><label>Expense (SAR)</label><input id="bExpense" type="number" placeholder="0" /></div>
+          </div>
+          <button type="submit" class="btn">Add / Save Bike</button>
+        </form>
+
+        <table>
+          <thead>
+            <tr><th>Bike #</th><th>Rider</th><th>Status</th><th>Expense (SAR)</th><th>Action</th></tr>
+          </thead>
+          <tbody id="tbBikes"></tbody>
+        </table>
+      </section>
+
+      <!-- 4. Uniforms System -->
+      <section id="secUniforms" class="box tab-sec hidden">
+        <h3>Uniforms System</h3>
+        <form id="uniformForm">
+          <div class="grid-3">
+            <div><label>Rider Name</label><input id="uRider" type="text" placeholder="Rider Name" required /></div>
+            <div><label>Uniform Item / Size</label><input id="uItem" type="text" placeholder="T-Shirt / Jacket (L)" required /></div>
+            <div><label>Quantity</label><input id="uQty" type="number" value="1" min="1" /></div>
+          </div>
+          <button type="submit" class="btn">Save Uniform</button>
+        </form>
+
+        <table>
+          <thead>
+            <tr><th>Rider</th><th>Item / Size</th><th>Qty</th><th>Action</th></tr>
+          </thead>
+          <tbody id="tbUniforms"></tbody>
+        </table>
+      </section>
+
+      <!-- 5. Safeties System -->
+      <section id="secSafeties" class="box tab-sec hidden">
+        <h3>Safeties System</h3>
+        <form id="safetyForm">
+          <div class="grid-3">
+            <div><label>Rider Name</label><input id="sfRider" type="text" placeholder="Rider Name" required /></div>
+            <div><label>Safety Gear</label><input id="sfGear" type="text" placeholder="Helmet / Knee Guard / Vest" required /></div>
+            <div>
+              <label>Condition</label>
+              <select id="sfCond"><option value="Issued">Issued</option><option value="Good">Good</option><option value="Replace Needed">Replace Needed</option></select>
+            </div>
+          </div>
+          <button type="submit" class="btn">Save Safety Record</button>
+        </form>
+
+        <table>
+          <thead>
+            <tr><th>Rider</th><th>Safety Gear</th><th>Condition</th><th>Action</th></tr>
+          </thead>
+          <tbody id="tbSafeties"></tbody>
+        </table>
+      </section>
+
+      <!-- 6. Rider Store System -->
+      <section id="secStore" class="box tab-sec hidden">
+        <h3>Rider Store System</h3>
+        <form id="storeForm">
+          <div class="grid-3">
+            <div><label>Rider Name</label><input id="stRider" type="text" placeholder="Rider Name" required /></div>
+            <div><label>Store Item</label><input id="stItem" type="text" placeholder="Box / Phone Holder / Battery" required /></div>
+            <div><label>Amount (SAR)</label><input id="stAmount" type="number" placeholder="0" required /></div>
+          </div>
+          <button type="submit" class="btn">Add Store Entry</button>
+        </form>
+
+        <table>
+          <thead>
+            <tr><th>Rider</th><th>Item</th><th>Amount (SAR)</th><th>Action</th></tr>
+          </thead>
+          <tbody id="tbStore"></tbody>
+        </table>
+      </section>
     </div>
   </div>
 
   <script>
     (function () {
-      const K_RIDERS = "aal_all_riders";
-      const K_STATS = "aal_all_stats";
-      const K_USER = "aal_all_user";
+      const STORE_KEY = "aal_complete_portal_v1";
+      const AUTH_KEY = "aal_complete_auth_v1";
 
-      function readStorage(key, fallback) {
+      function safeRead(key, fallback) {
         try {
           const raw = localStorage.getItem(key);
           return raw ? JSON.parse(raw) : fallback;
@@ -132,57 +229,155 @@
         }
       }
 
-      function writeStorage(key, val) {
+      function safeWrite(key, val) {
         try {
           localStorage.setItem(key, JSON.stringify(val));
         } catch (_) {}
       }
 
-      let riders = readStorage(K_RIDERS, []);
-      let stats = readStorage(K_STATS, { todaysOrders: 0, pendingAdvance: 0 });
-      let cloudSaveStats = null;
-      let cloudAddRider = null;
+      const defaultState = {
+        orders: 0,
+        advance: 0,
+        riders: [],
+        bikes: [],
+        uniforms: [],
+        safeties: [],
+        store: []
+      };
+
+      let state = Object.assign({}, defaultState, safeRead(STORE_KEY, {}));
+      let cloudPush = null;
 
       const loginScreen = document.getElementById("loginScreen");
-      const dashScreen = document.getElementById("dashScreen");
+      const appScreen = document.getElementById("appScreen");
       const topBar = document.getElementById("topBar");
       const userLabel = document.getElementById("userLabel");
       const errMsg = document.getElementById("errMsg");
-      const syncBadge = document.getElementById("syncBadge");
+      const syncModeTag = document.getElementById("syncModeTag");
 
-      function renderUI() {
-        document.getElementById("cTotalRiders").textContent = riders.length;
-        document.getElementById("cActiveRiders").textContent = riders.filter(r => r.status === "Active").length;
-        document.getElementById("cOrders").textContent = Number(stats.todaysOrders || 0);
-        document.getElementById("cAdvance").textContent = `${Number(stats.pendingAdvance || 0)} SAR`;
+      function persistAndRender() {
+        safeWrite(STORE_KEY, state);
+        renderAll();
+        if (typeof cloudPush === "function") {
+          try { cloudPush(state); } catch (_) {}
+        }
+      }
 
-        const tbody = document.getElementById("ridersBody");
-        tbody.innerHTML = "";
-        riders.forEach(r => {
+      function makeCell(text) {
+        const td = document.createElement("td");
+        td.textContent = text == null || text === "" ? "-" : String(text);
+        return td;
+      }
+
+      function makeDeleteBtn(listName, idx) {
+        const td = document.createElement("td");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "del";
+        btn.textContent = "Delete";
+        btn.addEventListener("click", function () {
+          state[listName].splice(idx, 1);
+          persistAndRender();
+        });
+        td.appendChild(btn);
+        return td;
+      }
+
+      function renderAll() {
+        const iqamaCount = state.riders.filter(r => r.iqama || r.idNo).length;
+        const storeTotal = state.store.reduce((sum, item) => sum + Number(item.amount || 0), 0);
+
+        document.getElementById("kRiders").textContent = state.riders.length;
+        document.getElementById("kBikes").textContent = state.bikes.length;
+        document.getElementById("kIqama").textContent = iqamaCount;
+        document.getElementById("kUniforms").textContent = state.uniforms.length;
+        document.getElementById("kSafeties").textContent = state.safeties.length;
+        document.getElementById("kStore").textContent = `${storeTotal} SAR`;
+        document.getElementById("kOrders").textContent = Number(state.orders || 0);
+        document.getElementById("kAdvance").textContent = `${Number(state.advance || 0)} SAR`;
+
+        const tbRiders = document.getElementById("tbRiders");
+        tbRiders.innerHTML = "";
+        state.riders.forEach((r, i) => {
           const tr = document.createElement("tr");
-          const td1 = document.createElement("td");
-          const td2 = document.createElement("td");
-          const td3 = document.createElement("td");
-          td1.textContent = r.name || "";
-          td2.textContent = r.phone || "";
-          td3.textContent = r.status || "Active";
-          tr.appendChild(td1);
-          tr.appendChild(td2);
-          tr.appendChild(td3);
-          tbody.appendChild(tr);
+          tr.appendChild(makeCell(r.name));
+          tr.appendChild(makeCell(r.phone));
+          tr.appendChild(makeCell(r.idNo));
+          tr.appendChild(makeCell(r.iqama));
+          tr.appendChild(makeCell(r.expiry));
+          tr.appendChild(makeCell(r.status));
+          tr.appendChild(makeDeleteBtn("riders", i));
+          tbRiders.appendChild(tr);
+        });
+
+        const tbBikes = document.getElementById("tbBikes");
+        tbBikes.innerHTML = "";
+        state.bikes.forEach((b, i) => {
+          const tr = document.createElement("tr");
+          tr.appendChild(makeCell(b.number));
+          tr.appendChild(makeCell(b.rider));
+          tr.appendChild(makeCell(b.status));
+          tr.appendChild(makeCell(`${Number(b.expense || 0)} SAR`));
+          tr.appendChild(makeDeleteBtn("bikes", i));
+          tbBikes.appendChild(tr);
+        });
+
+        const tbUniforms = document.getElementById("tbUniforms");
+        tbUniforms.innerHTML = "";
+        state.uniforms.forEach((u, i) => {
+          const tr = document.createElement("tr");
+          tr.appendChild(makeCell(u.rider));
+          tr.appendChild(makeCell(u.item));
+          tr.appendChild(makeCell(u.qty));
+          tr.appendChild(makeDeleteBtn("uniforms", i));
+          tbUniforms.appendChild(tr);
+        });
+
+        const tbSafeties = document.getElementById("tbSafeties");
+        tbSafeties.innerHTML = "";
+        state.safeties.forEach((s, i) => {
+          const tr = document.createElement("tr");
+          tr.appendChild(makeCell(s.rider));
+          tr.appendChild(makeCell(s.gear));
+          tr.appendChild(makeCell(s.cond));
+          tr.appendChild(makeDeleteBtn("safeties", i));
+          tbSafeties.appendChild(tr);
+        });
+
+        const tbStore = document.getElementById("tbStore");
+        tbStore.innerHTML = "";
+        state.store.forEach((st, i) => {
+          const tr = document.createElement("tr");
+          tr.appendChild(makeCell(st.rider));
+          tr.appendChild(makeCell(st.item));
+          tr.appendChild(makeCell(`${Number(st.amount || 0)} SAR`));
+          tr.appendChild(makeDeleteBtn("store", i));
+          tbStore.appendChild(tr);
         });
       }
 
-      function showDashboard(session) {
+      function openPortal(session) {
         loginScreen.classList.add("hidden");
-        dashScreen.classList.remove("hidden");
+        appScreen.classList.remove("hidden");
         topBar.classList.remove("hidden");
         userLabel.textContent = `${session.role} (${session.user}) `;
-        document.getElementById("iOrders").value = stats.todaysOrders || "";
-        document.getElementById("iAdvance").value = stats.pendingAdvance || "";
-        renderUI();
+        document.getElementById("dOrders").value = state.orders || "";
+        document.getElementById("dAdvance").value = state.advance || "";
+        renderAll();
       }
 
+      // Tabs
+      document.querySelectorAll("#mainNav button").forEach(btn => {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll("#mainNav button").forEach(b => b.classList.remove("active"));
+          document.querySelectorAll(".tab-sec").forEach(sec => sec.classList.add("hidden"));
+          btn.classList.add("active");
+          const target = document.getElementById(btn.dataset.sec);
+          if (target) target.classList.remove("hidden");
+        });
+      });
+
+      // Login
       document.getElementById("loginForm").addEventListener("submit", function (e) {
         e.preventDefault();
         errMsg.textContent = "";
@@ -191,82 +386,121 @@
         const p = document.getElementById("passInp").value;
 
         if (u === "anwanaltaqy" && p === "Az4567Az") {
-          const session = { user: "anwanaltaqy", role: role, loggedInAt: Date.now() };
-          writeStorage(K_USER, session);
-          showDashboard(session);
+          const sess = { user: "anwanaltaqy", role: role, ts: Date.now() };
+          safeWrite(AUTH_KEY, sess);
+          openPortal(sess);
         } else {
           errMsg.textContent = "Username ya password galat hai.";
         }
       });
 
       document.getElementById("logoutBtn").addEventListener("click", function () {
-        try { localStorage.removeItem(K_USER); } catch (_) {}
-        dashScreen.classList.add("hidden");
+        try { localStorage.removeItem(AUTH_KEY); } catch (_) {}
+        appScreen.classList.add("hidden");
         topBar.classList.add("hidden");
         loginScreen.classList.remove("hidden");
       });
 
-      document.getElementById("saveBtn").addEventListener("click", async function () {
-        const nextStats = {
-          todaysOrders: Number(document.getElementById("iOrders").value || 0),
-          pendingAdvance: Number(document.getElementById("iAdvance").value || 0)
-        };
-        stats = nextStats;
-        writeStorage(K_STATS, stats);
-        renderUI();
-
-        if (cloudSaveStats) {
-          try { await cloudSaveStats(nextStats); } catch (_) {}
-        }
-        alert("Saved!");
+      // Dashboard numbers
+      document.getElementById("saveDashBtn").addEventListener("click", function () {
+        state.orders = Number(document.getElementById("dOrders").value || 0);
+        state.advance = Number(document.getElementById("dAdvance").value || 0);
+        persistAndRender();
+        alert("Dashboard saved!");
       });
 
-      document.getElementById("riderForm").addEventListener("submit", async function (e) {
+      // Riders + ID + Iqama
+      document.getElementById("riderIqamaForm").addEventListener("submit", function (e) {
         e.preventDefault();
-        const name = document.getElementById("rName").value.trim();
-        const phone = document.getElementById("rPhone").value.trim();
-        const status = document.getElementById("rStatus").value;
-        if (!name || !phone) return;
-
-        const rider = { name, phone, status, createdAt: Date.now() };
-        riders.unshift(rider);
-        writeStorage(K_RIDERS, riders);
+        state.riders.unshift({
+          name: document.getElementById("riName").value.trim(),
+          phone: document.getElementById("riPhone").value.trim(),
+          idNo: document.getElementById("riIdNo").value.trim(),
+          iqama: document.getElementById("riIqamaNo").value.trim(),
+          expiry: document.getElementById("riIqamaExp").value,
+          status: document.getElementById("riStatus").value
+        });
         e.target.reset();
-        renderUI();
-
-        if (cloudAddRider) {
-          try { await cloudAddRider(rider); } catch (_) {}
-        }
-        alert("Rider added!");
+        persistAndRender();
+        alert("Rider & Iqama saved!");
       });
 
-      window.__AAL_BIND_CLOUD__ = function (handlers) {
-        cloudSaveStats = handlers.saveStats || null;
-        cloudAddRider = handlers.addRider || null;
-        if (handlers.onStatsUpdate) {
-          handlers.onStatsUpdate((remoteStats) => {
-            stats = { ...stats, ...remoteStats };
-            writeStorage(K_STATS, stats);
-            renderUI();
+      // Bikes
+      document.getElementById("bikeForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        state.bikes.unshift({
+          number: document.getElementById("bNumber").value.trim(),
+          rider: document.getElementById("bRider").value.trim(),
+          status: document.getElementById("bStatus").value,
+          expense: Number(document.getElementById("bExpense").value || 0)
+        });
+        e.target.reset();
+        persistAndRender();
+        alert("Bike saved!");
+      });
+
+      // Uniforms
+      document.getElementById("uniformForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        state.uniforms.unshift({
+          rider: document.getElementById("uRider").value.trim(),
+          item: document.getElementById("uItem").value.trim(),
+          qty: Number(document.getElementById("uQty").value || 1)
+        });
+        e.target.reset();
+        persistAndRender();
+        alert("Uniform saved!");
+      });
+
+      // Safeties
+      document.getElementById("safetyForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        state.safeties.unshift({
+          rider: document.getElementById("sfRider").value.trim(),
+          gear: document.getElementById("sfGear").value.trim(),
+          cond: document.getElementById("sfCond").value
+        });
+        e.target.reset();
+        persistAndRender();
+        alert("Safety saved!");
+      });
+
+      // Store
+      document.getElementById("storeForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        state.store.unshift({
+          rider: document.getElementById("stRider").value.trim(),
+          item: document.getElementById("stItem").value.trim(),
+          amount: Number(document.getElementById("stAmount").value || 0)
+        });
+        e.target.reset();
+        persistAndRender();
+        alert("Store entry saved!");
+      });
+
+      // Optional Cloud Hook
+      window.__AAL_CONNECT_CLOUD__ = function (pushFn, subscribeFn) {
+        cloudPush = pushFn;
+        if (syncModeTag) syncModeTag.textContent = "(Live Cloud Sync)";
+        if (typeof subscribeFn === "function") {
+          subscribeFn((remoteData) => {
+            if (remoteData && typeof remoteData === "object") {
+              state = Object.assign({}, defaultState, remoteData);
+              safeWrite(STORE_KEY, state);
+              renderAll();
+            }
           });
         }
-        if (handlers.onRidersUpdate) {
-          handlers.onRidersUpdate((remoteRiders) => {
-            riders = remoteRiders;
-            writeStorage(K_RIDERS, riders);
-            renderUI();
-          });
-        }
-        if (syncBadge) syncBadge.textContent = "(Live Cloud Sync)";
       };
 
-      const savedSession = readStorage(K_USER, null);
-      if (savedSession && savedSession.user === "anwanaltaqy") {
-        showDashboard(savedSession);
+      const savedAuth = safeRead(AUTH_KEY, null);
+      if (savedAuth && savedAuth.user === "anwanaltaqy") {
+        openPortal(savedAuth);
       }
     })();
   </script>
 
+  <!-- Live Firebase Cloud Sync (Sirf jab firebaseConfig mein real keys daalenge to active hoga) -->
   <script type="module">
     const firebaseConfig = {
       apiKey: "YOUR_API_KEY",
@@ -277,25 +511,20 @@
       appId: "YOUR_APP_ID"
     };
 
-    if (!firebaseConfig.apiKey.startsWith("YOUR_") && typeof window.__AAL_BIND_CLOUD__ === "function") {
+    if (!firebaseConfig.apiKey.startsWith("YOUR_") && typeof window.__AAL_CONNECT_CLOUD__ === "function") {
       try {
         const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
-        const { getFirestore, doc, setDoc, onSnapshot, collection, addDoc, query, orderBy } =
+        const { getFirestore, doc, setDoc, onSnapshot } =
           await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
 
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
-        const summaryRef = doc(db, "operations", "dashboardSummary");
-        const ridersCol = collection(db, "riders");
+        const portalDoc = doc(db, "operations", "anwanPortalState");
 
-        window.__AAL_BIND_CLOUD__({
-          saveStats: (data) => setDoc(summaryRef, { ...data, updatedAt: Date.now() }, { merge: true }),
-          addRider: (rider) => addDoc(ridersCol, rider),
-          onStatsUpdate: (cb) => onSnapshot(summaryRef, (snap) => { if (snap.exists()) cb(snap.data()); }),
-          onRidersUpdate: (cb) => onSnapshot(query(ridersCol, orderBy("createdAt", "desc")), (snap) => {
-            cb(snap.docs.map(d => ({ id: d.id, ...d.data() })));
-          })
-        });
+        window.__AAL_CONNECT_CLOUD__(
+          (nextState) => setDoc(portalDoc, { ...nextState, updatedAt: Date.now() }, { merge: true }),
+          (onRemote) => onSnapshot(portalDoc, (snap) => { if (snap.exists()) onRemote(snap.data()); })
+        );
       } catch (_) {}
     }
   </script>
