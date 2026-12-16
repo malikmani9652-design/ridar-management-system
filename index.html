@@ -20,15 +20,30 @@
       --red: #ef4444;
       --red-soft: rgba(239, 68, 68, 0.14);
       --blue: #38bdf8;
-      --blue-soft: rgba(56, 189, 248, 0.14);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Inter", "Segoe UI", Arial, sans-serif; }
     body { background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.45; }
 
-    .container { max-width: 1260px; margin: 0 auto; padding: 18px; }
+    /* Login */
+    .login-screen {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 18px;
+    }
+    .login-box {
+      width: 100%; max-width: 410px; background: var(--panel); border: 1px solid var(--border);
+      border-radius: 16px; padding: 28px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+    .login-head { text-align: center; padding-bottom: 16px; margin-bottom: 18px; border-bottom: 1px solid var(--border); }
+    .login-head h1 { font-size: 19px; color: #fff; }
+    .login-head p { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+    .login-err {
+      display: none; background: var(--red-soft); border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5; padding: 9px 12px; border-radius: 9px; font-size: 12.5px; margin-bottom: 12px;
+    }
+    .login-hint { text-align: center; font-size: 12px; color: var(--muted); margin-top: 14px; }
 
-    /* Header */
+    .container { display: none; max-width: 1260px; margin: 0 auto; padding: 18px; }
+
     .header {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
       gap: 14px; background: linear-gradient(135deg, #0f172a 0%, #132238 100%);
@@ -43,7 +58,6 @@
       padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
     }
 
-    /* Navigation Tabs */
     .tabs {
       display: flex; flex-wrap: wrap; gap: 8px; background: var(--panel);
       border: 1px solid var(--border); border-radius: 12px; padding: 8px; margin-bottom: 18px;
@@ -55,7 +69,6 @@
     .tab-btn:hover { color: #fff; background: var(--panel-2); }
     .tab-btn.active { background: var(--accent); color: #052e16; }
 
-    /* KPI Cards */
     .kpi-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
       gap: 12px; margin-bottom: 18px;
@@ -74,7 +87,6 @@
     .kpi-label { font-size: 12px; color: var(--muted); font-weight: 500; }
     .kpi-val { font-size: 23px; font-weight: 700; color: #fff; margin-top: 6px; }
 
-    /* Cards & Forms */
     .card {
       background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
       padding: 18px 20px; margin-bottom: 16px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
@@ -101,9 +113,16 @@
       padding: 14px; margin-bottom: 14px;
     }
     .sub-title { font-size: 13px; font-weight: 700; color: #e2e8f0; margin-bottom: 10px; }
-    .gear-list { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 12px; }
-    .gear-item { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: #cbd5e1; cursor: pointer; }
-    .gear-item input[type="checkbox"] { width: auto; accent-color: var(--accent); cursor: pointer; }
+    .gear-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px; margin-bottom: 12px;
+    }
+    .gear-tile {
+      display: flex; align-items: center; gap: 9px; padding: 10px 12px;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 9px;
+      font-size: 13px; color: #e2e8f0; cursor: pointer; user-select: none;
+    }
+    .gear-tile input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer; }
 
     .maint-entry-list { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
     .maint-chip {
@@ -112,7 +131,6 @@
       padding: 8px 12px; font-size: 12.5px; color: #e2e8f0;
     }
 
-    /* Buttons */
     .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
     .btn {
       border: none; border-radius: 9px; padding: 9px 15px; font-size: 13px;
@@ -126,7 +144,6 @@
     .btn-amber { background: var(--amber-soft); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); }
     .btn-danger { background: var(--red-soft); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.35); }
 
-    /* Filter & Tables */
     .toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
     .toolbar input, .toolbar select { flex: 1; min-width: 175px; }
     .table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid var(--border); }
@@ -143,7 +160,6 @@
     .badge-bad { background: var(--red-soft); color: #f87171; }
     .badge-warn { background: var(--amber-soft); color: #fbbf24; }
 
-    /* Profile / Month-End Detail */
     .profile-card {
       display: none; background: var(--bg); border: 1px solid var(--border);
       border-radius: 12px; padding: 16px; margin-top: 16px;
@@ -161,14 +177,46 @@
   </style>
 </head>
 <body>
-  <div class="container">
+  <!-- LOGIN (10-Day Session for Super Admin & Boss) -->
+  <div id="loginScreen" class="login-screen">
+    <form id="loginForm" class="login-box">
+      <div class="login-head">
+        <h1>ANWAN AL TAQY LOGISTICS</h1>
+        <p>Super Admin & Boss Login — Session valid for 10 days</p>
+      </div>
+      <div id="loginErr" class="login-err">Ghalat username ya password!</div>
+      <div class="form-grid" style="grid-template-columns:1fr;">
+        <div>
+          <label>Role</label>
+          <select id="loginRole">
+            <option value="Super Admin">Super Admin</option>
+            <option value="Boss">Boss</option>
+          </select>
+        </div>
+        <div>
+          <label>Username</label>
+          <input id="loginUser" type="text" placeholder="Enter username" required />
+        </div>
+        <div>
+          <label>Password</label>
+          <input id="loginPass" type="password" placeholder="Enter password" required />
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">Login (10 Days Session)</button>
+      <div class="login-hint">Session stays active for 10 days on this browser</div>
+    </form>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="mainContainer" class="container">
     <header class="header">
       <div>
         <div class="brand-title">ANWAN AL TAQY LOGISTICS</div>
-        <div class="brand-sub">Rider, Fleet & Daily Operations Control Center</div>
+        <div id="sessionInfo" class="brand-sub">Rider, Fleet & Daily Operations Control Center</div>
       </div>
       <div class="header-right">
-        <span class="pill">Operations Portal</span>
+        <span id="roleBadge" class="pill">Super Admin</span>
+        <button id="logoutBtn" class="btn btn-secondary btn-sm" type="button">Logout</button>
       </div>
     </header>
 
@@ -180,7 +228,6 @@
       <button id="tabOrders" class="tab-btn" type="button">Daily Orders</button>
     </nav>
 
-    <!-- DASHBOARD (Maintenance Bike card removed from main dashboard) -->
     <section id="dashPage">
       <div class="kpi-grid">
         <div class="kpi"><div class="kpi-label">Total Riders</div><div id="vTotalRiders" class="kpi-val">0</div></div>
@@ -217,7 +264,6 @@
       </div>
     </section>
 
-    <!-- RIDERS -->
     <section id="ridersPage" style="display:none;">
       <div class="card">
         <div class="card-head">
@@ -262,7 +308,6 @@
       </div>
     </section>
 
-    <!-- ADD / EDIT RIDER -->
     <section id="addRiderPage" style="display:none;">
       <div class="card">
         <div class="card-head">
@@ -295,14 +340,14 @@
           </div>
 
           <div class="sub-panel">
-            <div class="sub-title">Uniform & Safety Gear (First Issue & Re-Issue Tracking)</div>
-            <div class="gear-list">
-              <label class="gear-item"><input id="gHelmet" type="checkbox" /> Helmet</label>
-              <label class="gear-item"><input id="gTshirt" type="checkbox" /> T-Shirt</label>
-              <label class="gear-item"><input id="gTrouser" type="checkbox" /> Trouser</label>
-              <label class="gear-item"><input id="gShoes" type="checkbox" /> Safety Shoes (Paun)</label>
-              <label class="gear-item"><input id="gArmJacket" type="checkbox" /> Arm / Safety Jacket (Bazu)</label>
-              <label class="gear-item"><input id="gGloves" type="checkbox" /> Safety Gloves</label>
+            <div class="sub-title">Uniform & Safety Items (Click to Issue — Auto Shows in Rider Detail)</div>
+            <div class="gear-grid">
+              <label class="gear-tile"><input id="gHelmet" type="checkbox" /> <span>Helmet</span></label>
+              <label class="gear-tile"><input id="gTshirt" type="checkbox" /> <span>T-Shirt</span></label>
+              <label class="gear-tile"><input id="gTrouser" type="checkbox" /> <span>Trouser</span></label>
+              <label class="gear-tile"><input id="gShoes" type="checkbox" /> <span>Safety Shoes (Paun)</span></label>
+              <label class="gear-tile"><input id="gArmJacket" type="checkbox" /> <span>Arm / Safety Jacket (Bazu)</span></label>
+              <label class="gear-tile"><input id="gGloves" type="checkbox" /> <span>Safety Gloves</span></label>
             </div>
             <div class="form-grid" style="margin-bottom:0;">
               <div><label>First Issued Date</label><input id="rGearFirstDate" type="date" /></div>
@@ -312,7 +357,6 @@
             </div>
           </div>
 
-          <!-- Rider Bike Maintenance (Shown in Rider Detail at Month-End) -->
           <div class="sub-panel">
             <div class="sub-title">Rider Bike Maintenance Log (Shown in Rider Detail at Month-End)</div>
             <div class="form-grid" style="margin-bottom:8px;">
@@ -338,7 +382,6 @@
       </div>
     </section>
 
-    <!-- BIKES -->
     <section id="bikesPage" style="display:none;">
       <div class="card">
         <div class="card-head">
@@ -395,7 +438,6 @@
       </div>
     </section>
 
-    <!-- DAILY ORDERS -->
     <section id="ordersPage" style="display:none;">
       <div class="card">
         <div class="card-head">
@@ -472,6 +514,14 @@
     const RIDERS_KEY = 'aat_rms_riders_v1';
     const BIKES_KEY = 'aat_rms_bikes_v1';
     const ORDERS_KEY = 'aat_rms_orders_v1';
+    const SESSION_KEY = 'aat_auth_session_10d_v1';
+    const TEN_DAYS_MS = 10 * 24 * 60 * 60 * 1000;
+
+    const AUTH_USERS = {
+      'Super Admin': { user: 'anwanaltaqy', pass: 'Az4567Az' },
+      'Boss': { user: 'anwanaltaqy', pass: 'Az4567Az' }
+    };
+
     let tempIqamaData = '';
     let tempLicenseData = '';
     let tempMaintEntries = [];
@@ -491,6 +541,60 @@
       const local = new Date(d.getTime() - off * 60000);
       return local.toISOString().slice(0, 10);
     }
+
+    function getValidSession() {
+      try {
+        const s = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+        if (!s || !s.expiresAt) return null;
+        if (Date.now() > Number(s.expiresAt)) {
+          localStorage.removeItem(SESSION_KEY);
+          return null;
+        }
+        return s;
+      } catch {
+        return null;
+      }
+    }
+
+    function openPortal(session) {
+      loginScreen.style.display = 'none';
+      mainContainer.style.display = 'block';
+      const activeRole = session.role || 'Super Admin';
+      roleBadge.textContent = activeRole;
+      const expDate = new Date(Number(session.expiresAt)).toLocaleDateString();
+      sessionInfo.textContent = `${activeRole} Portal — Session valid until ${expDate} (10-day period)`;
+      populateRiderDropdown();
+      refreshDashboard();
+      renderBikesTable('');
+      renderOrdersTable();
+    }
+
+    function showLoginScreen() {
+      mainContainer.style.display = 'none';
+      loginScreen.style.display = 'flex';
+    }
+
+    loginForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const selectedRole = loginRole.value;
+      const u = loginUser.value.trim().toLowerCase();
+      const p = loginPass.value;
+      const creds = AUTH_USERS[selectedRole];
+      if (creds && u === creds.user.toLowerCase() && p === creds.pass) {
+        loginErr.style.display = 'none';
+        const session = { role: selectedRole, user: u, expiresAt: Date.now() + TEN_DAYS_MS };
+        localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+        loginPass.value = '';
+        openPortal(session);
+      } else {
+        loginErr.style.display = 'block';
+      }
+    });
+
+    logoutBtn.addEventListener('click', function () {
+      localStorage.removeItem(SESSION_KEY);
+      showLoginScreen();
+    });
 
     function loadStats() {
       try { return { ...defaultStats, ...JSON.parse(localStorage.getItem(STATS_KEY) || '{}') }; }
@@ -627,8 +731,7 @@
             logs.push({
               date: todayISO(),
               work: `Bike Maintenance (${b.company || 'Bike'}): ${b.note || 'Maintenance'}`,
-              cost: Number(b.expense) || 0,
-              fromFleet: true
+              cost: Number(b.expense) || 0
             });
           }
         });
@@ -733,7 +836,7 @@
       `;
 
       profGear.innerHTML = `
-        <div><strong>Uniform & Safety Issued:</strong> ${itemsList.length ? itemsList.join(', ') : 'None recorded'}</div>
+        <div><strong>Uniform & Safety Issued:</strong> ${itemsList.length ? itemsList.join(', ') : 'None clicked/issued'}</div>
         <div><strong>First Issued Date:</strong> ${g.firstDate || '-'}</div>
         <div><strong>Dubara Li (Re-Issued Item):</strong> ${g.reissueItem || '-'}</div>
         <div><strong>Dubara Kab Li (Re-Issue Date):</strong> ${g.reissueDate || '-'}</div>
@@ -894,7 +997,8 @@
       refreshDashboard();
       renderRidersTable('');
       switchPage('riders');
-      alert('Rider saved!');
+      openProfile(newId);
+      alert('Rider saved! Uniform & details added to Rider Detail.');
     });
 
     function renderBikesTable(filterText) {
@@ -979,193 +1083,4 @@
       s.bikesManual = false;
       saveStats(s);
       refreshDashboard();
-      renderBikesTable(searchBikeInput.value.trim().toLowerCase());
-    };
-
-    bikeForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      const bikes = loadBikes();
-      const origNum = editingBikeOrig.value.trim();
-      const newNum = bNumber.value.trim();
-
-      if (!origNum && bikes.some(x => x.number.toLowerCase() === newNum.toLowerCase())) {
-        alert('Bike number already exists!');
-        return;
-      }
-
-      const item = {
-        number: newNum,
-        company: bCompany.value.trim(),
-        status: bStatus.value,
-        rider: bRider.value.trim(),
-        expense: Number(bExpense.value) || 0,
-        note: bNote.value.trim()
-      };
-
-      if (origNum) {
-        const idx = bikes.findIndex(x => x.number === origNum);
-        if (idx !== -1) bikes[idx] = item;
-      } else {
-        bikes.push(item);
-      }
-
-      saveBikes(bikes);
-      const s = loadStats();
-      s.bikesManual = false;
-      saveStats(s);
-
-      resetBikeForm();
-      refreshDashboard();
-      renderBikesTable(searchBikeInput.value.trim().toLowerCase());
-      alert('Bike saved!');
-    });
-
-    function renderBatchSummary(orders) {
-      const map = new Map();
-      orders.forEach(o => {
-        const key = (o.batch || 'General / Unassigned').trim();
-        const prev = map.get(key) || { countEntries: 0, totalOrders: 0 };
-        prev.countEntries += 1;
-        prev.totalOrders += Number(o.count) || 0;
-        map.set(key, prev);
-      });
-
-      if (!map.size) {
-        batchSummaryBody.innerHTML = '<tr><td colspan="3" style="color:#94a3b8;">No batch orders recorded yet.</td></tr>';
-        return;
-      }
-
-      batchSummaryBody.innerHTML = Array.from(map.entries()).map(([batchName, info]) => `
-        <tr>
-          <td><strong>${batchName}</strong></td>
-          <td>${info.countEntries}</td>
-          <td><strong>${info.totalOrders}</strong></td>
-        </tr>
-      `).join('');
-    }
-
-    function renderOrdersTable() {
-      const orders = loadOrders();
-      renderBatchSummary(orders);
-
-      const dFilter = filterOrderDate.value;
-      const rFilter = filterOrderRider.value.trim().toLowerCase();
-
-      const filtered = orders.filter(o => {
-        const matchDate = !dFilter || o.date === dFilter;
-        const matchText = !rFilter ||
-          String(o.rider).toLowerCase().includes(rFilter) ||
-          String(o.batch || '').toLowerCase().includes(rFilter);
-        return matchDate && matchText;
-      });
-
-      const totalFiltered = filtered.reduce((sum, o) => sum + (Number(o.count) || 0), 0);
-      filteredTotalBar.textContent = `Filtered Total Orders: ${totalFiltered}`;
-
-      if (!filtered.length) {
-        ordersTableBody.innerHTML = '<tr><td colspan="5" style="color:#94a3b8;">No order records found.</td></tr>';
-        return;
-      }
-
-      ordersTableBody.innerHTML = filtered.slice().reverse().map(o => `
-        <tr>
-          <td>${o.date}</td>
-          <td>${o.rider}</td>
-          <td>${o.batch || 'General / Unassigned'}</td>
-          <td><strong>${o.count}</strong></td>
-          <td><button class="btn btn-danger btn-sm" type="button" onclick="deleteOrder('${o.id}')">Delete</button></td>
-        </tr>
-      `).join('');
-    }
-
-    window.deleteOrder = function (id) {
-      const next = loadOrders().filter(o => o.id !== id);
-      saveOrders(next);
-      refreshDashboard();
-      renderOrdersTable();
-    };
-
-    orderForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      const riderVal = (oRiderManual.value.trim() || oRiderSelect.value.trim());
-      if (!riderVal) {
-        alert('Please select or enter a rider!');
-        return;
-      }
-      const orders = loadOrders();
-      orders.push({
-        id: 'ord_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-        date: oDate.value || todayISO(),
-        rider: riderVal,
-        batch: oBatch.value.trim() || 'General / Unassigned',
-        count: Number(oCount.value) || 0
-      });
-      saveOrders(orders);
-
-      const s = loadStats();
-      s.todayOrdersManual = false;
-      saveStats(s);
-
-      oCount.value = '';
-      oRiderManual.value = '';
-      refreshDashboard();
-      renderOrdersTable();
-    });
-
-    tabDash.addEventListener('click', () => { refreshDashboard(); switchPage('dash'); });
-    tabRiders.addEventListener('click', () => { renderRidersTable(searchRiderInput.value.trim().toLowerCase()); switchPage('riders'); });
-    tabAddRider.addEventListener('click', () => { resetRiderForm(); switchPage('add'); });
-    tabBikes.addEventListener('click', () => { resetBikeForm(); renderBikesTable(searchBikeInput.value.trim().toLowerCase()); switchPage('bikes'); });
-    tabOrders.addEventListener('click', () => {
-      populateRiderDropdown();
-      if (!oDate.value) oDate.value = todayISO();
-      renderOrdersTable();
-      switchPage('orders');
-    });
-
-    saveStatsBtn.addEventListener('click', function () {
-      const updated = {
-        totalRiders: Number(iTotalRiders.value) || 0,
-        activeRiders: Number(iActiveRiders.value) || 0,
-        inactiveRiders: Number(iInactiveRiders.value) || 0,
-        totalBikes: Number(iTotalBikes.value) || 0,
-        workingBikes: Number(iWorkingBikes.value) || 0,
-        freeBikes: Number(iFreeBikes.value) || 0,
-        bikeExpense: Number(iBikeExpense.value) || 0,
-        bikesManual: true,
-        todayOrders: Number(iTodayOrders.value) || 0,
-        todayOrdersManual: true,
-        dailyPerf: Number(iDailyPerf.value) || 0,
-        pendingAdv: Number(iPendingAdv.value) || 0
-      };
-      saveStats(updated);
-      refreshDashboard();
-      alert('Dashboard saved!');
-    });
-
-    resetBikeBtn.addEventListener('click', resetBikeForm);
-    searchBikeInput.addEventListener('input', () => renderBikesTable(searchBikeInput.value.trim().toLowerCase()));
-    clearBikeSearchBtn.addEventListener('click', () => { searchBikeInput.value = ''; renderBikesTable(''); });
-
-    cancelEditBtn.addEventListener('click', resetRiderForm);
-    searchRiderInput.addEventListener('input', () => renderRidersTable(searchRiderInput.value.trim().toLowerCase()));
-    clearSearchBtn.addEventListener('click', () => { searchRiderInput.value = ''; renderRidersTable(''); });
-    editSelectedBtn.addEventListener('click', () => { if (selectedRiderId) startEditRider(selectedRiderId); });
-    toggleStatusSelectedBtn.addEventListener('click', () => { if (selectedRiderId) toggleRiderStatus(selectedRiderId); });
-    closeProfileBtn.addEventListener('click', () => { profileBox.style.display = 'none'; });
-
-    filterOrderDate.addEventListener('change', renderOrdersTable);
-    filterOrderRider.addEventListener('input', renderOrdersTable);
-    todayOrdersBtn.addEventListener('click', () => { filterOrderDate.value = todayISO(); renderOrdersTable(); });
-    allOrdersBtn.addEventListener('click', () => { filterOrderDate.value = ''; filterOrderRider.value = ''; renderOrdersTable(); });
-
-    oDate.value = todayISO();
-    mDate.value = todayISO();
-    renderMaintFormList();
-    populateRiderDropdown();
-    refreshDashboard();
-    renderBikesTable('');
-    renderOrdersTable();
-  </script>
-</body>
-</html>
+      render
