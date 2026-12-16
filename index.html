@@ -3,70 +3,60 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Anwan Al Taqy Logistics — Rider Management System</title>
+  <title>Anwan Al Taqy Logistics - Rider Management</title>
   <style>
-    :root {
-      --bg: #0b1120;
-      --surface: #111827;
-      --surface-2: #1e293b;
-      --border: #283548;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --primary: #16a34a;
-      --primary-hover: #15803d;
-      --warn: #d97706;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Arial, sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body { background: #0f172a; color: #f8fafc; min-height: 100vh; }
 
-    .app { max-width: 1240px; margin: 0 auto; padding: 16px; }
-    .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--border); padding: 14px 18px; border-radius: 12px; margin-bottom: 14px; }
-    .topbar-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .topbar h2 { font-size: 17px; }
-    .role-pill { background: rgba(22, 163, 74, 0.16); color: #4ade80; border: 1px solid rgba(22, 163, 74, 0.35); padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+    .app { max-width: 1200px; margin: 0 auto; padding: 16px; }
+    .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; background: #1e293b; padding: 14px 18px; border-radius: 10px; margin-bottom: 14px; }
+    .topbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .topbar h2 { font-size: 18px; }
+    .role-badge { background: #16a34a; color: #fff; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: bold; }
 
     .nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-    .nav-btn { background: var(--surface); color: var(--muted); border: 1px solid var(--border); padding: 9px 15px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600; }
-    .nav-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .nav-btn { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; padding: 9px 14px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 13px; }
+    .nav-btn.active { background: #16a34a; border-color: #16a34a; color: #fff; }
 
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 12px; margin-bottom: 18px; }
-    .stat { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--primary); padding: 16px; border-radius: 10px; }
-    .stat .label { color: var(--muted); font-size: 12px; margin-bottom: 6px; }
-    .stat .val { font-size: 24px; font-weight: 700; color: #fff; }
-    .panel { background: var(--surface); border: 1px solid var(--border); padding: 18px; border-radius: 12px; margin-bottom: 16px; }
-    .panel h3 { font-size: 16px; margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .stat { background: #1e293b; padding: 16px; border-radius: 10px; border-left: 4px solid #16a34a; }
+    .stat .label { font-size: 12px; color: #94a3b8; margin-bottom: 6px; }
+    .stat .val { font-size: 24px; font-weight: bold; }
+
+    .panel { background: #1e293b; padding: 18px; border-radius: 10px; margin-bottom: 16px; }
+    .panel h3 { margin-bottom: 14px; font-size: 16px; border-bottom: 1px solid #334155; padding-bottom: 8px; }
+
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 12px; }
-    .form-grid label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+    .form-grid label { display: block; font-size: 12px; color: #cbd5e1; margin-bottom: 4px; }
+    input, select, textarea { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 14px; }
 
-    select, input, textarea { width: 100%; padding: 11px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 14px; }
-    select:focus, input:focus, textarea:focus { outline: none; border-color: var(--primary); }
-
-    .btn-save { background: var(--primary); color: #fff; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 13px; }
-    .btn-save:hover { background: var(--primary-hover); }
-    .btn-sec { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); padding: 7px 12px; border-radius: 7px; cursor: pointer; font-size: 12px; font-weight: 600; }
-    .btn-warn { background: var(--warn); color: #fff; border: none; padding: 7px 12px; border-radius: 7px; cursor: pointer; font-size: 12px; font-weight: 600; }
+    .btn-save { background: #16a34a; color: #fff; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+    .btn-save:hover { background: #15803d; }
+    .btn-sec { background: #334155; color: #fff; border: none; padding: 7px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; }
+    .btn-warn { background: #d97706; color: #fff; border: none; padding: 7px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; }
     .actions { display: flex; gap: 6px; flex-wrap: wrap; }
-    .badge-active { background: rgba(22, 163, 74, 0.16); color: #4ade80; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; }
-    .badge-inactive { background: rgba(220, 38, 38, 0.16); color: #f87171; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; }
-    .badge-maint { background: rgba(217, 119, 6, 0.18); color: #fbbf24; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; }
 
     .search-row { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
     .search-row input { flex: 1; min-width: 220px; }
+
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { padding: 11px 10px; border-bottom: 1px solid var(--border); text-align: left; }
-    th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.4px; }
+    th, td { padding: 10px; border-bottom: 1px solid #334155; text-align: left; }
+    th { color: #94a3b8; font-size: 12px; }
 
-    .profile-box { display: none; border: 1px solid var(--border); background: var(--bg); padding: 16px; border-radius: 10px; margin-top: 16px; }
-    .doc-preview { max-width: 170px; max-height: 125px; border-radius: 8px; border: 1px solid var(--border); margin-top: 6px; display: block; }
+    .badge-active { background: #14532d; color: #86efac; padding: 3px 8px; border-radius: 999px; font-size: 11px; }
+    .badge-inactive { background: #7f1d1d; color: #fca5a5; padding: 3px 8px; border-radius: 999px; font-size: 11px; }
+
+    .profile-box { display: none; border: 1px solid #475569; background: #0f172a; padding: 16px; border-radius: 10px; margin-top: 16px; }
+    .doc-preview { max-width: 160px; max-height: 120px; border-radius: 6px; border: 1px solid #475569; margin-top: 6px; display: block; }
   </style>
 </head>
 <body>
   <div id="appView" class="app">
     <div class="topbar">
       <div class="topbar-left">
-        <h2>ANWAN AL TAQY LOGISTICS</h2>
-        <span class="role-pill">Boss / Admin</span>
+        <h2>ANWAN AL TAQY LOGISTICS — Dashboard</h2>
+        <span class="role-badge">Super Admin</span>
       </div>
     </div>
 
@@ -74,7 +64,6 @@
       <button id="tabDash" class="nav-btn active" type="button">Dashboard</button>
       <button id="tabRiders" class="nav-btn" type="button">Riders</button>
       <button id="tabAddRider" class="nav-btn" type="button">Add New Rider</button>
-      <button id="tabBikes" class="nav-btn" type="button">Bikes & Maintenance</button>
     </div>
 
     <div id="dashPage">
@@ -91,8 +80,14 @@
       </div>
 
       <div class="panel">
-        <h3>Quick Operational Counters (Saved in Browser)</h3>
+        <h3>Quick Dashboard Numbers (Saved in Browser)</h3>
         <div class="form-grid">
+          <div><label>Total Riders</label><input id="iTotalRiders" type="number" min="0" /></div>
+          <div><label>Active Riders</label><input id="iActiveRiders" type="number" min="0" /></div>
+          <div><label>Inactive Riders</label><input id="iInactiveRiders" type="number" min="0" /></div>
+          <div><label>Total Bikes</label><input id="iTotalBikes" type="number" min="0" /></div>
+          <div><label>Available Bikes</label><input id="iAvailBikes" type="number" min="0" /></div>
+          <div><label>Maintenance Bikes</label><input id="iMaintBikes" type="number" min="0" /></div>
           <div><label>Today's Orders</label><input id="iTodayOrders" type="number" min="0" /></div>
           <div><label>Daily Performance (%)</label><input id="iDailyPerf" type="number" min="0" max="100" /></div>
           <div><label>Pending Advance (SAR)</label><input id="iPendingAdv" type="number" min="0" /></div>
@@ -103,7 +98,7 @@
 
     <div id="ridersPage" style="display:none;">
       <div class="panel">
-        <h3>Riders Directory</h3>
+        <h3>Riders List</h3>
         <div class="search-row">
           <input id="searchRiderInput" type="text" placeholder="Search by Rider ID, Name, Store, or Bike..." />
           <button id="clearSearchBtn" class="btn-sec" type="button">Clear</button>
@@ -165,8 +160,8 @@
             <div><label>Iqama Photo Upload</label><input id="rIqamaPhoto" type="file" accept="image/*" /></div>
             <div><label>Driving License Photo Upload</label><input id="rLicensePhoto" type="file" accept="image/*" /></div>
           </div>
-          <div class="field">
-            <label>Remarks</label>
+          <div style="margin-bottom:12px;">
+            <label style="display:block;font-size:12px;color:#cbd5e1;margin-bottom:4px;">Remarks</label>
             <textarea id="rRemarks" rows="2"></textarea>
           </div>
           <div class="actions">
@@ -176,69 +171,20 @@
         </form>
       </div>
     </div>
-
-    <div id="bikesPage" style="display:none;">
-      <div class="panel">
-        <h3 id="bikeFormTitle">Add / Update Bike & Maintenance</h3>
-        <form id="bikeForm">
-          <input id="editingBikeOrig" type="hidden" />
-          <div class="form-grid">
-            <div><label>Bike Number *</label><input id="bNumber" type="text" placeholder="e.g. BK-101" required /></div>
-            <div><label>Model / Brand</label><input id="bModel" type="text" placeholder="e.g. Honda CG 125" /></div>
-            <div><label>Assigned Rider ID</label><input id="bRiderId" type="text" placeholder="Optional Rider ID" /></div>
-            <div>
-              <label>Status</label>
-              <select id="bStatus">
-                <option value="Available">Available</option>
-                <option value="Assigned">Assigned</option>
-                <option value="Maintenance">Maintenance</option>
-              </select>
-            </div>
-            <div><label>Last Service / Maintenance Note</label><input id="bMaintNote" type="text" placeholder="Oil change, tyre, brake..." /></div>
-            <div><label>Maintenance Cost (SAR)</label><input id="bMaintCost" type="number" min="0" /></div>
-          </div>
-          <div class="actions">
-            <button type="submit" class="btn-save">Save Bike</button>
-            <button id="resetBikeBtn" class="btn-sec" type="button">Reset</button>
-          </div>
-        </form>
-      </div>
-
-      <div class="panel">
-        <h3>Fleet & Maintenance List</h3>
-        <div class="search-row">
-          <input id="searchBikeInput" type="text" placeholder="Search by Bike No., Model, Rider ID, or Note..." />
-          <button id="clearBikeSearchBtn" class="btn-sec" type="button">Clear</button>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Bike No.</th>
-                <th>Model</th>
-                <th>Rider ID</th>
-                <th>Status</th>
-                <th>Maintenance Note</th>
-                <th>Cost (SAR)</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody id="bikesTableBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </div>
   </div>
 
   <script>
     const STATS_KEY = 'aat_rms_dashboard_v1';
     const RIDERS_KEY = 'aat_rms_riders_v1';
-    const BIKES_KEY = 'aat_rms_bikes_v1';
     let tempIqamaData = '';
     let tempLicenseData = '';
     let selectedRiderId = '';
 
-    const defaultStats = { todayOrders: 0, dailyPerf: 0, pendingAdv: 0 };
+    const defaultStats = {
+      totalRiders: 0, activeRiders: 0, inactiveRiders: 0,
+      totalBikes: 0, availBikes: 0, maintBikes: 0,
+      todayOrders: 0, dailyPerf: 0, pendingAdv: 0
+    };
 
     function loadStats() {
       try { return { ...defaultStats, ...JSON.parse(localStorage.getItem(STATS_KEY) || '{}') }; }
@@ -254,49 +200,43 @@
       localStorage.setItem(RIDERS_KEY, JSON.stringify(list));
     }
 
-    function loadBikes() {
-      try { return JSON.parse(localStorage.getItem(BIKES_KEY) || '[]'); }
-      catch { return []; }
-    }
-
-    function saveBikes(list) {
-      localStorage.setItem(BIKES_KEY, JSON.stringify(list));
-    }
-
-    function refreshAll() {
+    function refreshDashboard() {
       const s = loadStats();
       const riders = loadRiders();
-      const bikes = loadBikes();
+      const hasSavedRiders = riders.length > 0;
 
-      vTotalRiders.textContent = riders.length;
-      vActiveRiders.textContent = riders.filter(r => r.status === 'Active').length;
-      vInactiveRiders.textContent = riders.filter(r => r.status !== 'Active').length;
+      const totalR = hasSavedRiders ? riders.length : s.totalRiders;
+      const activeR = hasSavedRiders ? riders.filter(r => r.status === 'Active').length : s.activeRiders;
+      const inactiveR = hasSavedRiders ? riders.filter(r => r.status !== 'Active').length : s.inactiveRiders;
 
-      vTotalBikes.textContent = bikes.length;
-      vAvailBikes.textContent = bikes.filter(b => b.status === 'Available').length;
-      vMaintBikes.textContent = bikes.filter(b => b.status === 'Maintenance').length;
-
+      vTotalRiders.textContent = totalR;
+      vActiveRiders.textContent = activeR;
+      vInactiveRiders.textContent = inactiveR;
+      vTotalBikes.textContent = s.totalBikes;
+      vAvailBikes.textContent = s.availBikes;
+      vMaintBikes.textContent = s.maintBikes;
       vTodayOrders.textContent = s.todayOrders;
       vDailyPerf.textContent = s.dailyPerf + '%';
       vPendingAdv.textContent = s.pendingAdv + ' SAR';
 
+      iTotalRiders.value = totalR;
+      iActiveRiders.value = activeR;
+      iInactiveRiders.value = inactiveR;
+      iTotalBikes.value = s.totalBikes;
+      iAvailBikes.value = s.availBikes;
+      iMaintBikes.value = s.maintBikes;
       iTodayOrders.value = s.todayOrders;
       iDailyPerf.value = s.dailyPerf;
       iPendingAdv.value = s.pendingAdv;
-
-      renderRidersTable(searchRiderInput.value.trim().toLowerCase());
-      renderBikesTable(searchBikeInput.value.trim().toLowerCase());
     }
 
     function switchPage(page) {
       dashPage.style.display = page === 'dash' ? 'block' : 'none';
       ridersPage.style.display = page === 'riders' ? 'block' : 'none';
       addRiderPage.style.display = page === 'add' ? 'block' : 'none';
-      bikesPage.style.display = page === 'bikes' ? 'block' : 'none';
       tabDash.classList.toggle('active', page === 'dash');
       tabRiders.classList.toggle('active', page === 'riders');
       tabAddRider.classList.toggle('active', page === 'add');
-      tabBikes.classList.toggle('active', page === 'bikes');
     }
 
     function fileToBase64(fileInput, cb) {
@@ -396,7 +336,8 @@
       if (idx === -1) return;
       riders[idx].status = riders[idx].status === 'Active' ? 'Inactive' : 'Active';
       saveRiders(riders);
-      refreshAll();
+      refreshDashboard();
+      renderRidersTable(searchRiderInput.value.trim().toLowerCase());
       if (selectedRiderId === id && profileBox.style.display === 'block') openProfile(id);
     };
 
@@ -449,113 +390,32 @@
 
       saveRiders(riders);
       resetRiderForm();
-      refreshAll();
+      refreshDashboard();
+      renderRidersTable('');
       switchPage('riders');
       alert('Rider saved!');
     });
 
-    function renderBikesTable(filterText) {
-      const bikes = loadBikes();
-      const filtered = bikes.filter(b =>
-        !filterText ||
-        String(b.number).toLowerCase().includes(filterText) ||
-        String(b.model || '').toLowerCase().includes(filterText) ||
-        String(b.riderId || '').toLowerCase().includes(filterText) ||
-        String(b.maintNote || '').toLowerCase().includes(filterText)
-      );
+    tabDash.addEventListener('click', () => { refreshDashboard(); switchPage('dash'); });
+    tabRiders.addEventListener('click', () => { renderRidersTable(searchRiderInput.value.trim().toLowerCase()); switchPage('riders'); });
+    tabAddRider.addEventListener('click', () => { resetRiderForm(); switchPage('add'); });
 
-      if (!filtered.length) {
-        bikesTableBody.innerHTML = '<tr><td colspan="7" style="color:#94a3b8;">No bikes recorded yet.</td></tr>';
-        return;
-      }
-
-      bikesTableBody.innerHTML = filtered.map(b => {
-        const badgeClass = b.status === 'Maintenance' ? 'badge-maint' : 'badge-active';
-        return `
-          <tr>
-            <td>${b.number}</td>
-            <td>${b.model || '-'}</td>
-            <td>${b.riderId || '-'}</td>
-            <td><span class="${badgeClass}">${b.status}</span></td>
-            <td>${b.maintNote || '-'}</td>
-            <td>${Number(b.maintCost) || 0} SAR</td>
-            <td>
-              <div class="actions">
-                <button class="btn-warn" type="button" onclick="startEditBike('${b.number}')">Edit</button>
-                <button class="btn-sec" type="button" onclick="cycleBikeStatus('${b.number}')">Change Status</button>
-              </div>
-            </td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    function resetBikeForm() {
-      bikeForm.reset();
-      editingBikeOrig.value = '';
-      bikeFormTitle.textContent = 'Add / Update Bike & Maintenance';
-    }
-
-    window.startEditBike = function (num) {
-      const b = loadBikes().find(x => x.number === num);
-      if (!b) return;
-      editingBikeOrig.value = b.number;
-      bikeFormTitle.textContent = `Edit Bike — ${b.number}`;
-      bNumber.value = b.number;
-      bModel.value = b.model || '';
-      bRiderId.value = b.riderId || '';
-      bStatus.value = b.status || 'Available';
-      bMaintNote.value = b.maintNote || '';
-      bMaintCost.value = b.maintCost || '';
-    };
-
-    window.cycleBikeStatus = function (num) {
-      const order = ['Available', 'Assigned', 'Maintenance'];
-      const bikes = loadBikes();
-      const idx = bikes.findIndex(x => x.number === num);
-      if (idx === -1) return;
-      const nextIdx = (order.indexOf(bikes[idx].status) + 1) % order.length;
-      bikes[idx].status = order[nextIdx];
-      saveBikes(bikes);
-      refreshAll();
-    };
-
-    bikeForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      const bikes = loadBikes();
-      const origNum = editingBikeOrig.value.trim();
-      const newNum = bNumber.value.trim();
-
-      if (!origNum && bikes.some(x => x.number.toLowerCase() === newNum.toLowerCase())) {
-        alert('Bike number already exists!');
-        return;
-      }
-
-      const item = {
-        number: newNum,
-        model: bModel.value.trim(),
-        riderId: bRiderId.value.trim(),
-        status: bStatus.value,
-        maintNote: bMaintNote.value.trim(),
-        maintCost: Number(bMaintCost.value) || 0
+    saveStatsBtn.addEventListener('click', function () {
+      const updated = {
+        totalRiders: Number(iTotalRiders.value) || 0,
+        activeRiders: Number(iActiveRiders.value) || 0,
+        inactiveRiders: Number(iInactiveRiders.value) || 0,
+        totalBikes: Number(iTotalBikes.value) || 0,
+        availBikes: Number(iAvailBikes.value) || 0,
+        maintBikes: Number(iMaintBikes.value) || 0,
+        todayOrders: Number(iTodayOrders.value) || 0,
+        dailyPerf: Number(iDailyPerf.value) || 0,
+        pendingAdv: Number(iPendingAdv.value) || 0
       };
-
-      if (origNum) {
-        const idx = bikes.findIndex(x => x.number === origNum);
-        if (idx !== -1) bikes[idx] = item;
-      } else {
-        bikes.push(item);
-      }
-
-      saveBikes(bikes);
-      resetBikeForm();
-      refreshAll();
-      alert('Bike saved!');
+      localStorage.setItem(STATS_KEY, JSON.stringify(updated));
+      refreshDashboard();
+      alert('Dashboard saved!');
     });
-
-    resetBikeBtn.addEventListener('click', resetBikeForm);
-    searchBikeInput.addEventListener('input', () => renderBikesTable(searchBikeInput.value.trim().toLowerCase()));
-    clearBikeSearchBtn.addEventListener('click', () => { searchBikeInput.value = ''; renderBikesTable(''); });
 
     cancelEditBtn.addEventListener('click', resetRiderForm);
     searchRiderInput.addEventListener('input', () => renderRidersTable(searchRiderInput.value.trim().toLowerCase()));
@@ -564,23 +424,7 @@
     toggleStatusSelectedBtn.addEventListener('click', () => { if (selectedRiderId) toggleRiderStatus(selectedRiderId); });
     closeProfileBtn.addEventListener('click', () => { profileBox.style.display = 'none'; });
 
-    tabDash.addEventListener('click', () => switchPage('dash'));
-    tabRiders.addEventListener('click', () => switchPage('riders'));
-    tabAddRider.addEventListener('click', () => { resetRiderForm(); switchPage('add'); });
-    tabBikes.addEventListener('click', () => { resetBikeForm(); switchPage('bikes'); });
-
-    saveStatsBtn.addEventListener('click', function () {
-      const updated = {
-        todayOrders: Number(iTodayOrders.value) || 0,
-        dailyPerf: Number(iDailyPerf.value) || 0,
-        pendingAdv: Number(iPendingAdv.value) || 0
-      };
-      localStorage.setItem(STATS_KEY, JSON.stringify(updated));
-      refreshAll();
-      alert('Dashboard saved!');
-    });
-
-    refreshAll();
+    refreshDashboard();
   </script>
 </body>
 </html>
