@@ -1,29 +1,63 @@
-<script>
-  document.addEventListener("DOMContentLoaded", () => {
-    const form = document.querySelector("form");
-    if (!form) return;
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anwan Al Taqy Logistics — Dashboard</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background: #f8fafc; color: #0f172a; }
+    .box { max-width: 720px; margin: auto; background: #fff; padding: 20px; border-radius: 8px; border: 1px solid #e2e8f0; }
+    input, select, button { padding: 8px 10px; margin: 6px 0; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>ANWAN AL TAQY LOGISTICS — Safe Mode</h2>
+    <p id="statusText">Dashboard loaded safely.</p>
+    <div id="appArea">
+      <p><strong>Total Riders:</strong> <span id="rCount">0</span></p>
+      <input id="rName" type="text" placeholder="Rider Name" />
+      <button id="addBtn" type="button">Add Rider</button>
+      <ul id="rList"></ul>
+    </div>
+  </div>
 
-    form.addEventListener("submit", (e) => {
-      const inputs = [...form.querySelectorAll("input")];
-      const userField = inputs.find((i) => i.type !== "password");
-      const passField = inputs.find((i) => i.type === "password");
-      const roleField = form.querySelector("select");
+  <script>
+    window.addEventListener("error", (e) => {
+      const el = document.getElementById("statusText");
+      if (el) el.textContent = "Error caught: " + (e.message || "Script error");
+    });
 
-      const u = (userField?.value || "").trim().toLowerCase();
-      const p = passField?.value || "";
-      const selectedRole = roleField?.value || "Super Admin";
+    try {
+      const key = "aal_safe_riders";
+      const riders = JSON.parse(localStorage.getItem(key) || "[]");
+      const listEl = document.getElementById("rList");
+      const countEl = document.getElementById("rCount");
 
-      if (u === "anwanaltaqy" && p === "Az4567Az") {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        localStorage.setItem("aal_auth_user", JSON.stringify({
-          user: "anwanaltaqy",
-          role: selectedRole,
-          loggedInAt: Date.now(),
-          expiresAt: Date.now() + 10 * 24 * 60 * 60 * 1000
-        }));
-        location.reload();
+      function render() {
+        countEl.textContent = riders.length;
+        listEl.innerHTML = "";
+        riders.forEach((name) => {
+          const li = document.createElement("li");
+          li.textContent = name;
+          listEl.appendChild(li);
+        });
       }
-    }, true);
-  });
-</script>
+
+      document.getElementById("addBtn").addEventListener("click", () => {
+        const input = document.getElementById("rName");
+        const val = input.value.trim();
+        if (!val) return;
+        riders.unshift(val);
+        localStorage.setItem(key, JSON.stringify(riders));
+        input.value = "";
+        render();
+      });
+
+      render();
+    } catch (err) {
+      document.getElementById("statusText").textContent = "Init error: " + err.message;
+    }
+  </script>
+</body>
+</html>
