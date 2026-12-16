@@ -23,16 +23,17 @@
     .kpi small { display: block; color: #94a3b8; font-size: 12px; margin-bottom: 6px; }
     .kpi strong { font-size: 19px; font-weight: 700; }
     .section-card { background: #111827; border: 1px solid #334155; border-radius: 12px; padding: 18px; margin-bottom: 18px; }
+    .sub-panel { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 15px; margin-top: 16px; }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
     label { display: block; font-size: 12.5px; color: #cbd5e1; margin-bottom: 5px; font-weight: 600; }
     input, select { width: 100%; padding: 9px 11px; border-radius: 7px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 13.5px; margin-bottom: 10px; }
+    .sub-panel input, .sub-panel select { background: #111827; }
     .btn-primary { background: #2563eb; color: #fff; border: none; padding: 10px 16px; border-radius: 7px; font-size: 13.5px; font-weight: 600; cursor: pointer; }
     .btn-muted { background: #334155; color: #fff; border: none; padding: 9px 13px; border-radius: 7px; font-size: 13px; font-weight: 600; cursor: pointer; }
     .btn-del { background: #dc2626; color: #fff; border: none; padding: 5px 10px; border-radius: 5px; font-size: 12px; cursor: pointer; }
     .filter-box { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; background: #0f172a; padding: 12px; border-radius: 8px; border: 1px solid #334155; margin: 14px 0 8px; }
     .filter-box > div { flex: 1; min-width: 165px; }
     .filter-box input { margin-bottom: 0; }
-    .rider-summary-box { background: #0f172a; border: 1px solid #334155; border-radius: 9px; padding: 15px; margin-top: 16px; }
     .table-wrap { overflow-x: auto; margin-top: 10px; }
     table { width: 100%; border-collapse: collapse; min-width: 620px; }
     th, td { padding: 9px 10px; border-bottom: 1px solid #334155; text-align: left; font-size: 13px; }
@@ -50,7 +51,7 @@
 
   <header>
     <div class="brand"><span>ANWAN AL TAQY</span> LOGISTICS — Operations Dashboard</div>
-    <div style="font-size:13px;color:#34d399;">Ready • v777</div>
+    <div style="font-size:13px;color:#34d399;">Ready • Rider Details Integrated</div>
   </header>
 
   <div id="portalWrap">
@@ -64,8 +65,6 @@
         <div class="kpi" style="border-top:3px solid #fbbf24;"><small>Total Bikes</small><strong id="kBikes">0</strong></div>
         <div class="kpi" style="border-top:3px solid #fbbf24;"><small>Bike Maintenances</small><strong id="kMaint">0</strong></div>
         <div class="kpi" style="border-top:3px solid #60a5fa;"><small>ID &amp; Iqama</small><strong id="kIqama">0</strong></div>
-        <div class="kpi" style="border-top:3px solid #a78bfa;"><small>Uniforms</small><strong id="kUni">0</strong></div>
-        <div class="kpi" style="border-top:3px solid #2dd4bf;"><small>Safeties</small><strong id="kSafe">0</strong></div>
         <div class="kpi" style="border-top:3px solid #fb7185;"><small>Rider Store</small><strong id="kStore">0 SAR</strong></div>
       </div>
 
@@ -74,7 +73,7 @@
         <div class="section-card" style="border-left:4px solid #38bdf8;">
           <h3 style="margin-top:0;">Dashboard Overview</h3>
           <p style="color:#cbd5e1;font-size:14px;margin:0 0 12px;">
-            Right side menu se kisi bhi section par click karein — sab data automatically save hoga.
+            Riders ke Uniforms aur Safeties ab <strong>Riders &amp; Details</strong> ke andar hi shamil hain.
           </p>
           <div class="table-wrap">
             <table>
@@ -87,10 +86,10 @@
         </div>
       </div>
 
-      <!-- 2. RIDERS & DETAILS -->
+      <!-- 2. RIDERS & DETAILS (Includes Uniforms & Safeties) -->
       <div id="tabRiders" class="tab-pane">
         <div class="section-card" style="border-left:4px solid #34d399;">
-          <h3 style="margin-top:0;">Riders Management &amp; Complete Details</h3>
+          <h3 style="margin-top:0;">Riders &amp; Complete Details (Profile, Uniforms &amp; Safeties)</h3>
           <form id="riderForm">
             <div class="form-grid">
               <div><label for="rId">Rider ID</label><input id="rId" type="text" placeholder="e.g. R-101" required /></div>
@@ -107,20 +106,76 @@
           <div class="table-wrap">
             <table>
               <thead>
-                <tr><th>Rider ID</th><th>Name</th><th>Phone</th><th>Store</th><th>Bike #</th><th>Maint. Count</th><th>Total Advance</th><th>Status</th><th>Action</th></tr>
+                <tr>
+                  <th>Rider ID</th>
+                  <th>Name</th>
+                  <th>Phone</th>
+                  <th>Store</th>
+                  <th>Bike #</th>
+                  <th>Maint. Count</th>
+                  <th>Advance</th>
+                  <th>Uniforms</th>
+                  <th>Safeties</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
               </thead>
               <tbody id="tbRiders"></tbody>
             </table>
           </div>
 
-          <div class="rider-summary-box">
-            <h4 style="margin:0 0 10px;">Rider Individual Summary (Bike #, Maintenance Count, Advance, Orders)</h4>
+          <!-- RIDER FULL PROFILE VIEW -->
+          <div class="sub-panel">
+            <h4 style="margin:0 0 10px;">Rider Full Profile (Bike #, Maintenance, Advance, Orders, Uniforms &amp; Safeties)</h4>
             <div style="max-width:340px;">
               <label for="selectRiderDetail">Select Rider</label>
               <select id="selectRiderDetail" onchange="renderRiderSummary()"><option value="">-- Choose Rider --</option></select>
             </div>
             <div id="riderDetailText" style="font-size:14px;color:#e2e8f0;margin-top:6px;">
               Upar dropdown se koi rider select karein.
+            </div>
+          </div>
+
+          <!-- RIDER UNIFORMS (INSIDE RIDERS & DETAILS) -->
+          <div class="sub-panel">
+            <h4 style="margin:0 0 10px;">Rider Uniforms</h4>
+            <form id="uniForm">
+              <div class="form-grid">
+                <div><label for="uRid">Rider ID / Name</label><input id="uRid" type="text" placeholder="e.g. R-101 or Name" required /></div>
+                <div><label for="uItem">Uniform Item / Size</label><input id="uItem" type="text" placeholder="Shirt / Jacket (L)" required /></div>
+                <div><label for="uQty">Quantity</label><input id="uQty" type="number" min="1" value="1" /></div>
+              </div>
+              <button type="submit" class="btn-primary">Save Rider Uniform</button>
+              <span id="msgUni" class="toast"></span>
+            </form>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Rider</th><th>Item / Size</th><th>Qty</th><th>Action</th></tr></thead>
+                <tbody id="tbUni"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- RIDER SAFETIES (INSIDE RIDERS & DETAILS) -->
+          <div class="sub-panel">
+            <h4 style="margin:0 0 10px;">Rider Safeties</h4>
+            <form id="safeForm">
+              <div class="form-grid">
+                <div><label for="sRid">Rider ID / Name</label><input id="sRid" type="text" placeholder="e.g. R-101 or Name" required /></div>
+                <div><label for="sGear">Safety Gear</label><input id="sGear" type="text" placeholder="Helmet / Vest / Guard" required /></div>
+                <div>
+                  <label for="sCond">Condition</label>
+                  <select id="sCond"><option value="Issued">Issued</option><option value="Good">Good</option><option value="Replace Needed">Replace Needed</option></select>
+                </div>
+              </div>
+              <button type="submit" class="btn-primary">Save Rider Safety</button>
+              <span id="msgSafe" class="toast"></span>
+            </form>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Rider</th><th>Safety Gear</th><th>Condition</th><th>Action</th></tr></thead>
+                <tbody id="tbSafe"></tbody>
+              </table>
             </div>
           </div>
         </div>
@@ -270,51 +325,7 @@
         </div>
       </div>
 
-      <!-- 7. UNIFORMS -->
-      <div id="tabUniforms" class="tab-pane">
-        <div class="section-card" style="border-left:4px solid #a78bfa;">
-          <h3 style="margin-top:0;">Uniforms</h3>
-          <form id="uniForm">
-            <div class="form-grid">
-              <div><label for="uRid">Rider ID / Name</label><input id="uRid" type="text" placeholder="Rider ID or Name" required /></div>
-              <div><label for="uItem">Item / Size</label><input id="uItem" type="text" placeholder="Shirt / Jacket (L)" required /></div>
-              <div><label for="uQty">Quantity</label><input id="uQty" type="number" min="1" value="1" /></div>
-            </div>
-            <button type="submit" class="btn-primary">Add Uniform</button>
-            <span id="msgUni" class="toast"></span>
-          </form>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Rider</th><th>Item / Size</th><th>Qty</th><th>Action</th></tr></thead>
-              <tbody id="tbUni"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- 8. SAFETIES -->
-      <div id="tabSafeties" class="tab-pane">
-        <div class="section-card" style="border-left:4px solid #2dd4bf;">
-          <h3 style="margin-top:0;">Safeties</h3>
-          <form id="safeForm">
-            <div class="form-grid">
-              <div><label for="sRid">Rider ID / Name</label><input id="sRid" type="text" placeholder="Rider ID or Name" required /></div>
-              <div><label for="sGear">Safety Gear</label><input id="sGear" type="text" placeholder="Helmet / Vest / Guard" required /></div>
-              <div><label for="sCond">Condition</label><select id="sCond"><option value="Issued">Issued</option><option value="Good">Good</option><option value="Replace Needed">Replace Needed</option></select></div>
-            </div>
-            <button type="submit" class="btn-primary">Add Safety</button>
-            <span id="msgSafe" class="toast"></span>
-          </form>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Rider</th><th>Safety Gear</th><th>Condition</th><th>Action</th></tr></thead>
-              <tbody id="tbSafe"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- 9. RIDER STORE -->
+      <!-- 7. RIDER STORE -->
       <div id="tabStore" class="tab-pane">
         <div class="section-card" style="border-left:4px solid #fb7185;">
           <h3 style="margin-top:0;">Rider Store</h3>
@@ -337,7 +348,7 @@
       </div>
     </div>
 
-    <!-- RIGHT SIDEBAR MENU -->
+    <!-- RIGHT SIDEBAR MENU (Uniforms & Safeties removed from separate tabs; inside Riders & Details) -->
     <aside class="right-sidebar" id="rightNav">
       <div class="sidebar-head">Operations Menu</div>
       <button type="button" class="menu-item active" onclick="switchTab(this, 'tabDashboard')"><span class="badge-dot" style="background:#38bdf8;"></span>Dashboard</button>
@@ -346,14 +357,12 @@
       <button type="button" class="menu-item" onclick="switchTab(this, 'tabAdvance')"><span class="badge-dot" style="background:#f472b6;"></span>Advance &amp; Dates</button>
       <button type="button" class="menu-item" onclick="switchTab(this, 'tabIqama')"><span class="badge-dot" style="background:#60a5fa;"></span>ID &amp; Iqama</button>
       <button type="button" class="menu-item" onclick="switchTab(this, 'tabBikes')"><span class="badge-dot" style="background:#fbbf24;"></span>Bikes &amp; Maintenance</button>
-      <button type="button" class="menu-item" onclick="switchTab(this, 'tabUniforms')"><span class="badge-dot" style="background:#a78bfa;"></span>Uniforms</button>
-      <button type="button" class="menu-item" onclick="switchTab(this, 'tabSafeties')"><span class="badge-dot" style="background:#2dd4bf;"></span>Safeties</button>
       <button type="button" class="menu-item" onclick="switchTab(this, 'tabStore')"><span class="badge-dot" style="background:#fb7185;"></span>Rider Store</button>
     </aside>
   </div>
 
   <script>
-    var STORE_KEY = "anwan_ops_portal_v777";
+    var STORE_KEY = "anwan_ops_portal_v800";
 
     function getToday() {
       var d = new Date();
@@ -409,6 +418,13 @@
       return td;
     }
 
+    function matchesRider(val, riderId, riderName) {
+      var v = String(val || "").trim().toLowerCase();
+      var id = String(riderId || "").trim().toLowerCase();
+      var nm = String(riderName || "").trim().toLowerCase();
+      return (id && v === id) || (nm && v === nm);
+    }
+
     function getBikeMaintCount(bikeNum, riderId) {
       var b = String(bikeNum || "").trim().toLowerCase();
       var r = String(riderId || "").trim().toLowerCase();
@@ -419,14 +435,21 @@
     }
 
     function getRiderAdvance(riderId, riderName) {
-      var id = String(riderId || "").trim().toLowerCase();
-      var nm = String(riderName || "").trim().toLowerCase();
       return state.advances
-        .filter(function (a) {
-          return (id && String(a.riderId || "").trim().toLowerCase() === id) ||
-                 (nm && String(a.riderName || "").trim().toLowerCase() === nm);
-        })
+        .filter(function (a) { return matchesRider(a.riderId, riderId, riderName) || matchesRider(a.riderName, riderId, riderName); })
         .reduce(function (sum, a) { return sum + Number(a.amount || 0); }, 0);
+    }
+
+    function getRiderUniforms(riderId, riderName) {
+      var list = state.uniforms.filter(function (u) { return matchesRider(u.rider, riderId, riderName); });
+      if (!list.length) return "-";
+      return list.map(function (u) { return u.item + " (" + (u.qty || 1) + ")"; }).join(", ");
+    }
+
+    function getRiderSafeties(riderId, riderName) {
+      var list = state.safeties.filter(function (s) { return matchesRider(s.rider, riderId, riderName); });
+      if (!list.length) return "-";
+      return list.map(function (s) { return s.gear + " [" + s.cond + "]"; }).join(", ");
     }
 
     function renderRiderSummary() {
@@ -456,12 +479,13 @@
       var mCount = getBikeMaintCount(bikeNo, r.riderId);
       var advTotal = getRiderAdvance(r.riderId, r.name);
       var totalOrders = state.orders
-        .filter(function (o) { return String(o.riderId || "").trim().toLowerCase() === String(r.riderId || "").trim().toLowerCase(); })
+        .filter(function (o) { return matchesRider(o.riderId, r.riderId, r.name); })
         .reduce(function (s, o) { return s + Number(o.daily || 0) + Number(o.batch || 0) + Number(o.assoc || 0); }, 0);
       box.textContent =
         "Rider: " + (r.name || "-") + " (" + (r.riderId || "-") + ") | Phone: " + (r.phone || "-") +
-        " | Assigned Bike: " + bikeNo + " | Bike Maintenance: " + mCount + " dafa" +
-        " | Total Advance: " + advTotal + " SAR | Total Orders: " + totalOrders;
+        " | Bike: " + bikeNo + " | Maintenance: " + mCount + " dafa | Advance: " + advTotal + " SAR" +
+        " | Orders: " + totalOrders + " | Uniforms: " + getRiderUniforms(r.riderId, r.name) +
+        " | Safeties: " + getRiderSafeties(r.riderId, r.name);
     }
 
     function renderAll() {
@@ -475,8 +499,6 @@
       document.getElementById("kBikes").textContent = String(state.bikes.length);
       document.getElementById("kMaint").textContent = String(state.maint.length);
       document.getElementById("kIqama").textContent = String(state.iqamas.length);
-      document.getElementById("kUni").textContent = String(state.uniforms.length);
-      document.getElementById("kSafe").textContent = String(state.safeties.length);
       document.getElementById("kStore").textContent = state.store.reduce(function (s, i) { return s + Number(i.amount || 0); }, 0) + " SAR";
 
       var recentBody = document.getElementById("recentOrdersBody");
@@ -494,7 +516,18 @@
         var bObj = state.bikes.find(function (b) { return String(b.riderId || "").trim().toLowerCase() === String(r.riderId || "").trim().toLowerCase(); });
         var bikeNo = r.bike || (bObj ? bObj.number : "-");
         var tr = document.createElement("tr");
-        [r.riderId, r.name, r.phone, r.store, bikeNo, getBikeMaintCount(bikeNo, r.riderId) + " dafa", getRiderAdvance(r.riderId, r.name) + " SAR", r.status].forEach(function (v) { tr.appendChild(cell(v)); });
+        [
+          r.riderId,
+          r.name,
+          r.phone,
+          r.store,
+          bikeNo,
+          getBikeMaintCount(bikeNo, r.riderId) + " dafa",
+          getRiderAdvance(r.riderId, r.name) + " SAR",
+          getRiderUniforms(r.riderId, r.name),
+          getRiderSafeties(r.riderId, r.name),
+          r.status
+        ].forEach(function (v) { tr.appendChild(cell(v)); });
         tr.appendChild(deleteCell("riders", idx));
         tbR.appendChild(tr);
       });
