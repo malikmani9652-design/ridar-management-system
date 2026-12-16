@@ -507,778 +507,782 @@
   </div>
 
   <script>
-    const STATS_KEY = 'aat_rms_dashboard_v1';
-    const RIDERS_KEY = 'aat_rms_riders_v1';
-    const BIKES_KEY = 'aat_rms_bikes_v1';
-    const ORDERS_KEY = 'aat_rms_orders_v1';
-    const SESSION_KEY = 'aat_auth_session_10d_v1';
-    const TEN_DAYS_MS = 10 * 24 * 60 * 60 * 1000;
+    (function () {
+      const $ = (id) => document.getElementById(id);
 
-    const AUTH_USERS = {
-      'Super Admin': { user: 'anwanaltaqy', pass: 'Az4567Az' },
-      'Boss': { user: 'anwanaltaqy', pass: 'Az4567Az' }
-    };
+      const STATS_KEY = 'aat_rms_dashboard_v1';
+      const RIDERS_KEY = 'aat_rms_riders_v1';
+      const BIKES_KEY = 'aat_rms_bikes_v1';
+      const ORDERS_KEY = 'aat_rms_orders_v1';
+      const SESSION_KEY = 'aat_auth_session_10d_v1';
+      const TEN_DAYS_MS = 10 * 24 * 60 * 60 * 1000;
 
-    let tempIqamaData = '';
-    let tempLicenseData = '';
-    let tempMaintEntries = [];
-    let selectedRiderId = '';
-
-    const defaultStats = {
-      totalRiders: 0, activeRiders: 0, inactiveRiders: 0,
-      totalBikes: 0, workingBikes: 0, freeBikes: 0, bikeExpense: 0,
-      bikesManual: false,
-      todayOrders: 0, todayOrdersManual: false,
-      dailyPerf: 0, pendingAdv: 0
-    };
-
-    function todayISO() {
-      const d = new Date();
-      const off = d.getTimezoneOffset();
-      const local = new Date(d.getTime() - off * 60000);
-      return local.toISOString().slice(0, 10);
-    }
-
-    function getValidSession() {
-      try {
-        const s = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
-        if (!s || !s.expiresAt) return null;
-        if (Date.now() > Number(s.expiresAt)) {
-          localStorage.removeItem(SESSION_KEY);
-          return null;
-        }
-        return s;
-      } catch {
-        return null;
-      }
-    }
-
-    function openPortal(session) {
-      loginScreen.style.display = 'none';
-      mainContainer.style.display = 'block';
-      const activeRole = session.role || 'Super Admin';
-      roleBadge.textContent = activeRole;
-      const expDate = new Date(Number(session.expiresAt)).toLocaleDateString();
-      sessionInfo.textContent = `${activeRole} Portal — Session valid until ${expDate} (10-day period)`;
-      populateRiderDropdown();
-      refreshDashboard();
-      renderBikesTable('');
-      renderOrdersTable();
-    }
-
-    function showLoginScreen() {
-      mainContainer.style.display = 'none';
-      loginScreen.style.display = 'flex';
-    }
-
-    function attemptLogin() {
-      const selectedRole = loginRole.value;
-      const u = loginUser.value.trim().toLowerCase();
-      const p = loginPass.value.trim();
-      const creds = AUTH_USERS[selectedRole];
-      if (!u || !p) {
-        loginErr.textContent = 'Username aur password dono likhein!';
-        loginErr.style.display = 'block';
-        return;
-      }
-      if (creds && u === creds.user.toLowerCase() && p === creds.pass) {
-        loginErr.style.display = 'none';
-        const session = { role: selectedRole, user: u, expiresAt: Date.now() + TEN_DAYS_MS };
-        localStorage.setItem(SESSION_KEY, JSON.stringify(session));
-        loginPass.value = '';
-        openPortal(session);
-      } else {
-        loginErr.textContent = 'Ghalat username ya password!';
-        loginErr.style.display = 'block';
-      }
-    }
-
-    loginSubmitBtn.addEventListener('click', attemptLogin);
-    loginUser.addEventListener('keydown', function (e) { if (e.key === 'Enter') attemptLogin(); });
-    loginPass.addEventListener('keydown', function (e) { if (e.key === 'Enter') attemptLogin(); });
-
-    logoutBtn.addEventListener('click', function () {
-      localStorage.removeItem(SESSION_KEY);
-      showLoginScreen();
-    });
-
-    function loadStats() {
-      try { return { ...defaultStats, ...JSON.parse(localStorage.getItem(STATS_KEY) || '{}') }; }
-      catch { return { ...defaultStats }; }
-    }
-
-    function saveStats(s) {
-      localStorage.setItem(STATS_KEY, JSON.stringify(s));
-    }
-
-    function loadRiders() {
-      try { return JSON.parse(localStorage.getItem(RIDERS_KEY) || '[]'); }
-      catch { return []; }
-    }
-
-    function saveRiders(list) {
-      localStorage.setItem(RIDERS_KEY, JSON.stringify(list));
-    }
-
-    function loadBikes() {
-      try { return JSON.parse(localStorage.getItem(BIKES_KEY) || '[]'); }
-      catch { return []; }
-    }
-
-    function saveBikes(list) {
-      localStorage.setItem(BIKES_KEY, JSON.stringify(list));
-    }
-
-    function loadOrders() {
-      try { return JSON.parse(localStorage.getItem(ORDERS_KEY) || '[]'); }
-      catch { return []; }
-    }
-
-    function saveOrders(list) {
-      localStorage.setItem(ORDERS_KEY, JSON.stringify(list));
-    }
-
-    function getTodayOrdersTotal(orders) {
-      const t = todayISO();
-      return orders.filter(o => o.date === t).reduce((sum, o) => sum + (Number(o.count) || 0), 0);
-    }
-
-    function refreshDashboard() {
-      const s = loadStats();
-      const riders = loadRiders();
-      const bikes = loadBikes();
-      const orders = loadOrders();
-
-      const hasSavedRiders = riders.length > 0;
-      const totalR = hasSavedRiders ? riders.length : s.totalRiders;
-      const activeR = hasSavedRiders ? riders.filter(r => r.status === 'Active').length : s.activeRiders;
-      const inactiveR = hasSavedRiders ? riders.filter(r => r.status !== 'Active').length : s.inactiveRiders;
-
-      const hasSavedBikes = bikes.length > 0 && !s.bikesManual;
-      const totalB = hasSavedBikes ? bikes.length : s.totalBikes;
-      const workingB = hasSavedBikes ? bikes.filter(b => b.status === 'Working' || b.status === 'Assigned').length : s.workingBikes;
-      const freeB = hasSavedBikes ? bikes.filter(b => b.status === 'Free' || b.status === 'Available').length : s.freeBikes;
-      const expB = hasSavedBikes ? bikes.reduce((sum, b) => sum + (Number(b.expense) || 0), 0) : s.bikeExpense;
-
-      const autoToday = getTodayOrdersTotal(orders);
-      const todayO = s.todayOrdersManual ? s.todayOrders : (orders.length ? autoToday : s.todayOrders);
-
-      vTotalRiders.textContent = totalR;
-      vActiveRiders.textContent = activeR;
-      vInactiveRiders.textContent = inactiveR;
-      vTotalBikes.textContent = totalB;
-      vWorkingBikes.textContent = workingB;
-      vFreeBikes.textContent = freeB;
-      vBikeExpense.textContent = expB + ' SAR';
-      vTodayOrders.textContent = todayO;
-      vDailyPerf.textContent = s.dailyPerf + '%';
-      vPendingAdv.textContent = s.pendingAdv + ' SAR';
-
-      iTotalRiders.value = totalR;
-      iActiveRiders.value = activeR;
-      iInactiveRiders.value = inactiveR;
-      iTotalBikes.value = totalB;
-      iWorkingBikes.value = workingB;
-      iFreeBikes.value = freeB;
-      iBikeExpense.value = expB;
-      iTodayOrders.value = todayO;
-      iDailyPerf.value = s.dailyPerf;
-      iPendingAdv.value = s.pendingAdv;
-    }
-
-    function populateRiderDropdown() {
-      const riders = loadRiders();
-      const cur = oRiderSelect.value;
-      oRiderSelect.innerHTML = '<option value="">-- Select Rider --</option>' +
-        riders.map(r => `<option value="${r.id} - ${r.name}">${r.id} - ${r.name}${r.store ? ' (' + r.store + ')' : ''}</option>`).join('');
-      if (cur) oRiderSelect.value = cur;
-    }
-
-    function switchPage(page) {
-      dashPage.style.display = page === 'dash' ? 'block' : 'none';
-      ridersPage.style.display = page === 'riders' ? 'block' : 'none';
-      addRiderPage.style.display = page === 'add' ? 'block' : 'none';
-      bikesPage.style.display = page === 'bikes' ? 'block' : 'none';
-      ordersPage.style.display = page === 'orders' ? 'block' : 'none';
-      tabDash.classList.toggle('active', page === 'dash');
-      tabRiders.classList.toggle('active', page === 'riders');
-      tabAddRider.classList.toggle('active', page === 'add');
-      tabBikes.classList.toggle('active', page === 'bikes');
-      tabOrders.classList.toggle('active', page === 'orders');
-    }
-
-    function fileToBase64(fileInput, cb) {
-      const f = fileInput.files && fileInput.files[0];
-      if (!f) return cb(null);
-      const reader = new FileReader();
-      reader.onload = () => cb(reader.result);
-      reader.readAsDataURL(f);
-    }
-
-    function getSelectedGearItems(r) {
-      const g = r.gear || {};
-      const items = [];
-      if (g.helmet) items.push('Helmet');
-      if (g.tshirt) items.push('T-Shirt');
-      if (g.trouser) items.push('Trouser');
-      if (g.shoes) items.push('Safety Shoes (Paun)');
-      if (g.armJacket) items.push('Arm / Safety Jacket (Bazu)');
-      if (g.gloves) items.push('Safety Gloves');
-      return items;
-    }
-
-    function getRiderMaintLogs(r) {
-      const logs = Array.isArray(r.maintLogs) ? r.maintLogs.slice() : [];
-      const allBikes = loadBikes();
-      const bikeNum = (r.bike || '').trim().toLowerCase();
-      if (bikeNum) {
-        allBikes.forEach(b => {
-          if (b.status === 'Maintenance' && String(b.number).trim().toLowerCase() === bikeNum) {
-            logs.push({
-              date: todayISO(),
-              work: `Bike Maintenance (${b.company || 'Bike'}): ${b.note || 'Maintenance'}`,
-              cost: Number(b.expense) || 0
-            });
-          }
-        });
-      }
-      return logs;
-    }
-
-    function renderMaintFormList() {
-      if (!tempMaintEntries.length) {
-        riderMaintList.innerHTML = '<div style="font-size:12px;color:#94a3b8;">No maintenance entries added yet.</div>';
-        return;
-      }
-      riderMaintList.innerHTML = tempMaintEntries.map((m, idx) => `
-        <div class="maint-chip">
-          <span><strong>${m.date || '-'}</strong> — ${m.work || '-'} (<strong>${Number(m.cost) || 0} SAR</strong>)</span>
-          <button class="btn btn-danger btn-sm" type="button" onclick="removeMaintEntry(${idx})">Remove</button>
-        </div>
-      `).join('');
-    }
-
-    window.removeMaintEntry = function (idx) {
-      tempMaintEntries.splice(idx, 1);
-      renderMaintFormList();
-    };
-
-    addMaintEntryBtn.addEventListener('click', function () {
-      const work = mWork.value.trim();
-      const cost = Number(mCost.value) || 0;
-      const dt = mDate.value || todayISO();
-      if (!work && !cost) {
-        alert('Enter maintenance work or cost!');
-        return;
-      }
-      tempMaintEntries.push({ date: dt, work: work || 'Maintenance', cost });
-      mWork.value = '';
-      mCost.value = '';
-      renderMaintFormList();
-    });
-
-    function renderRidersTable(filterText) {
-      const riders = loadRiders();
-      const filtered = riders.filter(r =>
-        !filterText ||
-        String(r.id).toLowerCase().includes(filterText) ||
-        String(r.name).toLowerCase().includes(filterText) ||
-        String(r.store || '').toLowerCase().includes(filterText) ||
-        String(r.bike || '').toLowerCase().includes(filterText) ||
-        String(r.bikeCompany || '').toLowerCase().includes(filterText)
-      );
-
-      if (!filtered.length) {
-        ridersTableBody.innerHTML = '<tr><td colspan="8" style="color:#94a3b8;">No riders found.</td></tr>';
-        return;
-      }
-
-      ridersTableBody.innerHTML = filtered.map(r => `
-        <tr>
-          <td>${r.id}</td>
-          <td>${r.name}</td>
-          <td>${r.mobile}</td>
-          <td>${r.store || '-'}</td>
-          <td>${r.bike || '-'}</td>
-          <td>${r.bikeCompany || '-'}</td>
-          <td><span class="badge ${r.status === 'Active' ? 'badge-ok' : 'badge-bad'}">${r.status}</span></td>
-          <td>
-            <div class="btn-row">
-              <button class="btn btn-secondary btn-sm" type="button" onclick="openProfile('${r.id}')">Detail</button>
-              <button class="btn btn-amber btn-sm" type="button" onclick="startEditRider('${r.id}')">Edit</button>
-              <button class="btn btn-secondary btn-sm" type="button" onclick="toggleRiderStatus('${r.id}')">${r.status === 'Active' ? 'Inactive' : 'Active'}</button>
-            </div>
-          </td>
-        </tr>
-      `).join('');
-    }
-
-    window.openProfile = function (id) {
-      const r = loadRiders().find(x => x.id === id);
-      if (!r) return;
-      selectedRiderId = id;
-      const g = r.gear || {};
-      const itemsList = getSelectedGearItems(r);
-      const maintLogs = getRiderMaintLogs(r);
-      const totalMaintCost = maintLogs.reduce((sum, x) => sum + (Number(x.cost) || 0), 0);
-
-      const orders = loadOrders();
-      const riderOrders = orders.filter(o => {
-        const txt = String(o.rider || '').toLowerCase();
-        return txt.includes(String(r.id).toLowerCase()) || txt.includes(String(r.name).toLowerCase());
-      });
-      const totalRiderOrders = riderOrders.reduce((sum, o) => sum + (Number(o.count) || 0), 0);
-
-      profTitle.textContent = `${r.name} (${r.id}) — Rider Detail & Month-End Report`;
-      profDetails.innerHTML = `
-        <div><label>Mobile</label><div>${r.mobile || '-'}</div></div>
-        <div><label>Iqama No.</label><div>${r.iqama || '-'} (Exp: ${r.iqamaExp || '-'})</div></div>
-        <div><label>License No.</label><div>${r.license || '-'} (Exp: ${r.licenseExp || '-'})</div></div>
-        <div><label>Store</label><div>${r.store || '-'}</div></div>
-        <div><label>Bike Number</label><div>${r.bike || '-'}</div></div>
-        <div><label>Bike Company</label><div>${r.bikeCompany || '-'}</div></div>
-        <div><label>Joining / Salary</label><div>${r.joining || '-'} / ${r.salary || 0} SAR</div></div>
-        <div><label>Status / Remarks</label><div>${r.status} — ${r.remarks || '-'}</div></div>
-      `;
-
-      profGear.innerHTML = `
-        <div><strong>Uniform & Safety Issued:</strong> ${itemsList.length ? itemsList.join(', ') : 'None clicked/issued'}</div>
-        <div><strong>First Issued Date:</strong> ${g.firstDate || '-'}</div>
-        <div><strong>Dubara Li (Re-Issued Item):</strong> ${g.reissueItem || '-'}</div>
-        <div><strong>Dubara Kab Li (Re-Issue Date):</strong> ${g.reissueDate || '-'}</div>
-        <div><strong>Uniform Notes:</strong> ${g.notes || '-'}</div>
-      `;
-
-      const maintHtml = maintLogs.length
-        ? maintLogs.map(m => `<li>${m.date || '-'} — ${m.work || '-'} (<strong>${Number(m.cost) || 0} SAR</strong>)</li>`).join('')
-        : '<li>No bike maintenance recorded for this rider.</li>';
-
-      profMonthEnd.innerHTML = `
-        <div style="margin-bottom:6px;"><strong>Month-End Summary (${r.name})</strong></div>
-        <div><strong>Total Orders Completed:</strong> ${totalRiderOrders}</div>
-        <div><strong>Total Bike Maintenance Cost:</strong> ${totalMaintCost} SAR</div>
-        <div style="margin-top:6px;"><strong>Bike Maintenance Details:</strong></div>
-        <ul style="margin-left:18px;margin-top:4px;">${maintHtml}</ul>
-      `;
-
-      profDocs.innerHTML = `
-        <div>
-          <label>Iqama Photo</label>
-          ${r.iqamaPhoto ? `<img class="doc-img" src="${r.iqamaPhoto}" alt="Iqama" />` : '<div style="color:#94a3b8;">No photo</div>'}
-        </div>
-        <div>
-          <label>Driving License Photo</label>
-          ${r.licensePhoto ? `<img class="doc-img" src="${r.licensePhoto}" alt="License" />` : '<div style="color:#94a3b8;">No photo</div>'}
-        </div>
-      `;
-      profileBox.style.display = 'block';
-    };
-
-    window.startEditRider = function (id) {
-      const r = loadRiders().find(x => x.id === id);
-      if (!r) return;
-      const g = r.gear || {};
-      editingOriginalId.value = r.id;
-      riderFormTitle.textContent = `Edit Rider — ${r.id}`;
-      rId.value = r.id;
-      rName.value = r.name;
-      rMobile.value = r.mobile;
-      rIqama.value = r.iqama || '';
-      rIqamaExp.value = r.iqamaExp || '';
-      rLicense.value = r.license || '';
-      rLicenseExp.value = r.licenseExp || '';
-      rStore.value = r.store || '';
-      rBike.value = r.bike || '';
-      rBikeCompany.value = r.bikeCompany || '';
-      rJoining.value = r.joining || '';
-      rSalary.value = r.salary || '';
-      rStatus.value = r.status || 'Active';
-      rRemarks.value = r.remarks || '';
-      gHelmet.checked = !!g.helmet;
-      gTshirt.checked = !!g.tshirt;
-      gTrouser.checked = !!g.trouser;
-      gShoes.checked = !!g.shoes;
-      gArmJacket.checked = !!g.armJacket;
-      gGloves.checked = !!g.gloves;
-      rGearFirstDate.value = g.firstDate || '';
-      rGearReissueDate.value = g.reissueDate || '';
-      rGearReissueItem.value = g.reissueItem || '';
-      rGearNotes.value = g.notes || '';
-      tempMaintEntries = Array.isArray(r.maintLogs) ? r.maintLogs.slice() : [];
-      mDate.value = todayISO();
-      renderMaintFormList();
-      tempIqamaData = r.iqamaPhoto || '';
-      tempLicenseData = r.licensePhoto || '';
-      switchPage('add');
-    };
-
-    window.toggleRiderStatus = function (id) {
-      const riders = loadRiders();
-      const idx = riders.findIndex(x => x.id === id);
-      if (idx === -1) return;
-      riders[idx].status = riders[idx].status === 'Active' ? 'Inactive' : 'Active';
-      saveRiders(riders);
-      refreshDashboard();
-      renderRidersTable(searchRiderInput.value.trim().toLowerCase());
-      if (selectedRiderId === id && profileBox.style.display === 'block') openProfile(id);
-    };
-
-    function resetRiderForm() {
-      riderForm.reset();
-      editingOriginalId.value = '';
-      riderFormTitle.textContent = 'Add New Rider';
-      tempIqamaData = '';
-      tempLicenseData = '';
-      tempMaintEntries = [];
-      mDate.value = todayISO();
-      renderMaintFormList();
-    }
-
-    rIqamaPhoto.addEventListener('change', () => fileToBase64(rIqamaPhoto, d => { if (d) tempIqamaData = d; }));
-    rLicensePhoto.addEventListener('change', () => fileToBase64(rLicensePhoto, d => { if (d) tempLicenseData = d; }));
-
-    riderForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      const riders = loadRiders();
-      const origId = editingOriginalId.value.trim();
-      const newId = rId.value.trim();
-
-      if (!origId && riders.some(x => x.id.toLowerCase() === newId.toLowerCase())) {
-        alert('Rider ID already exists!');
-        return;
-      }
-
-      const pendingWork = mWork.value.trim();
-      const pendingCost = Number(mCost.value) || 0;
-      if (pendingWork || pendingCost) {
-        tempMaintEntries.push({
-          date: mDate.value || todayISO(),
-          work: pendingWork || 'Maintenance',
-          cost: pendingCost
-        });
-      }
-
-      const record = {
-        id: newId,
-        name: rName.value.trim(),
-        mobile: rMobile.value.trim(),
-        iqama: rIqama.value.trim(),
-        iqamaExp: rIqamaExp.value,
-        license: rLicense.value.trim(),
-        licenseExp: rLicenseExp.value,
-        store: rStore.value.trim(),
-        bike: rBike.value.trim(),
-        bikeCompany: rBikeCompany.value.trim(),
-        joining: rJoining.value,
-        salary: Number(rSalary.value) || 0,
-        status: rStatus.value,
-        remarks: rRemarks.value.trim(),
-        gear: {
-          helmet: gHelmet.checked,
-          tshirt: gTshirt.checked,
-          trouser: gTrouser.checked,
-          shoes: gShoes.checked,
-          armJacket: gArmJacket.checked,
-          gloves: gGloves.checked,
-          firstDate: rGearFirstDate.value,
-          reissueDate: rGearReissueDate.value,
-          reissueItem: rGearReissueItem.value.trim(),
-          notes: rGearNotes.value.trim()
-        },
-        maintLogs: tempMaintEntries.slice(),
-        iqamaPhoto: tempIqamaData,
-        licensePhoto: tempLicenseData
+      const AUTH_USERS = {
+        'Super Admin': { user: 'anwanaltaqy', pass: 'Az4567Az' },
+        'Boss': { user: 'anwanaltaqy', pass: 'Az4567Az' }
       };
 
-      if (origId) {
-        const idx = riders.findIndex(x => x.id === origId);
-        if (idx !== -1) riders[idx] = record;
-      } else {
-        riders.push(record);
+      let tempIqamaData = '';
+      let tempLicenseData = '';
+      let tempMaintEntries = [];
+      let selectedRiderId = '';
+
+      const defaultStats = {
+        totalRiders: 0, activeRiders: 0, inactiveRiders: 0,
+        totalBikes: 0, workingBikes: 0, freeBikes: 0, bikeExpense: 0,
+        bikesManual: false,
+        todayOrders: 0, todayOrdersManual: false,
+        dailyPerf: 0, pendingAdv: 0
+      };
+
+      function todayISO() {
+        const d = new Date();
+        const off = d.getTimezoneOffset();
+        const local = new Date(d.getTime() - off * 60000);
+        return local.toISOString().slice(0, 10);
       }
 
-      saveRiders(riders);
-      resetRiderForm();
-      populateRiderDropdown();
-      refreshDashboard();
-      renderRidersTable('');
-      switchPage('riders');
-      openProfile(newId);
-      alert('Rider saved! Uniform & details added to Rider Detail.');
-    });
-
-    function renderBikesTable(filterText) {
-      const bikes = loadBikes();
-      const filtered = bikes.filter(b =>
-        !filterText ||
-        String(b.number).toLowerCase().includes(filterText) ||
-        String(b.company || '').toLowerCase().includes(filterText) ||
-        String(b.status || '').toLowerCase().includes(filterText) ||
-        String(b.rider || '').toLowerCase().includes(filterText) ||
-        String(b.note || '').toLowerCase().includes(filterText)
-      );
-
-      if (!filtered.length) {
-        bikesTableBody.innerHTML = '<tr><td colspan="7" style="color:#94a3b8;">No bikes added yet.</td></tr>';
-        return;
+      function getValidSession() {
+        try {
+          const s = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+          if (!s || !s.expiresAt) return null;
+          if (Date.now() > Number(s.expiresAt)) {
+            localStorage.removeItem(SESSION_KEY);
+            return null;
+          }
+          return s;
+        } catch {
+          return null;
+        }
       }
 
-      bikesTableBody.innerHTML = filtered.map(b => {
-        const badgeClass = b.status === 'Maintenance' ? 'badge-warn' : 'badge-ok';
-        return `
+      function openPortal(session) {
+        $('loginScreen').style.display = 'none';
+        $('mainContainer').style.display = 'block';
+        const activeRole = session.role || 'Super Admin';
+        $('roleBadge').textContent = activeRole;
+        const expDate = new Date(Number(session.expiresAt)).toLocaleDateString();
+        $('sessionInfo').textContent = `${activeRole} Portal — Session valid until ${expDate} (10-day period)`;
+        populateRiderDropdown();
+        refreshDashboard();
+        renderBikesTable('');
+        renderOrdersTable();
+      }
+
+      function showLoginScreen() {
+        $('mainContainer').style.display = 'none';
+        $('loginScreen').style.display = 'flex';
+      }
+
+      function attemptLogin() {
+        const selectedRole = $('loginRole').value;
+        const u = $('loginUser').value.trim().toLowerCase();
+        const p = $('loginPass').value.trim();
+        const creds = AUTH_USERS[selectedRole];
+        if (!u || !p) {
+          $('loginErr').textContent = 'Username aur password dono likhein!';
+          $('loginErr').style.display = 'block';
+          return;
+        }
+        if (creds && u === creds.user.toLowerCase() && p === creds.pass) {
+          $('loginErr').style.display = 'none';
+          const session = { role: selectedRole, user: u, expiresAt: Date.now() + TEN_DAYS_MS };
+          localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+          $('loginPass').value = '';
+          openPortal(session);
+        } else {
+          $('loginErr').textContent = 'Ghalat username ya password!';
+          $('loginErr').style.display = 'block';
+        }
+      }
+
+      $('loginSubmitBtn').addEventListener('click', attemptLogin);
+      $('loginUser').addEventListener('keydown', function (e) { if (e.key === 'Enter') attemptLogin(); });
+      $('loginPass').addEventListener('keydown', function (e) { if (e.key === 'Enter') attemptLogin(); });
+
+      $('logoutBtn').addEventListener('click', function () {
+        localStorage.removeItem(SESSION_KEY);
+        showLoginScreen();
+      });
+
+      function loadStats() {
+        try { return { ...defaultStats, ...JSON.parse(localStorage.getItem(STATS_KEY) || '{}') }; }
+        catch { return { ...defaultStats }; }
+      }
+
+      function saveStats(s) {
+        localStorage.setItem(STATS_KEY, JSON.stringify(s));
+      }
+
+      function loadRiders() {
+        try { return JSON.parse(localStorage.getItem(RIDERS_KEY) || '[]'); }
+        catch { return []; }
+      }
+
+      function saveRiders(list) {
+        localStorage.setItem(RIDERS_KEY, JSON.stringify(list));
+      }
+
+      function loadBikes() {
+        try { return JSON.parse(localStorage.getItem(BIKES_KEY) || '[]'); }
+        catch { return []; }
+      }
+
+      function saveBikes(list) {
+        localStorage.setItem(BIKES_KEY, JSON.stringify(list));
+      }
+
+      function loadOrders() {
+        try { return JSON.parse(localStorage.getItem(ORDERS_KEY) || '[]'); }
+        catch { return []; }
+      }
+
+      function saveOrders(list) {
+        localStorage.setItem(ORDERS_KEY, JSON.stringify(list));
+      }
+
+      function getTodayOrdersTotal(orders) {
+        const t = todayISO();
+        return orders.filter(o => o.date === t).reduce((sum, o) => sum + (Number(o.count) || 0), 0);
+      }
+
+      function refreshDashboard() {
+        const s = loadStats();
+        const riders = loadRiders();
+        const bikes = loadBikes();
+        const orders = loadOrders();
+
+        const hasSavedRiders = riders.length > 0;
+        const totalR = hasSavedRiders ? riders.length : s.totalRiders;
+        const activeR = hasSavedRiders ? riders.filter(r => r.status === 'Active').length : s.activeRiders;
+        const inactiveR = hasSavedRiders ? riders.filter(r => r.status !== 'Active').length : s.inactiveRiders;
+
+        const hasSavedBikes = bikes.length > 0 && !s.bikesManual;
+        const totalB = hasSavedBikes ? bikes.length : s.totalBikes;
+        const workingB = hasSavedBikes ? bikes.filter(b => b.status === 'Working' || b.status === 'Assigned').length : s.workingBikes;
+        const freeB = hasSavedBikes ? bikes.filter(b => b.status === 'Free' || b.status === 'Available').length : s.freeBikes;
+        const expB = hasSavedBikes ? bikes.reduce((sum, b) => sum + (Number(b.expense) || 0), 0) : s.bikeExpense;
+
+        const autoToday = getTodayOrdersTotal(orders);
+        const todayO = s.todayOrdersManual ? s.todayOrders : (orders.length ? autoToday : s.todayOrders);
+
+        $('vTotalRiders').textContent = totalR;
+        $('vActiveRiders').textContent = activeR;
+        $('vInactiveRiders').textContent = inactiveR;
+        $('vTotalBikes').textContent = totalB;
+        $('vWorkingBikes').textContent = workingB;
+        $('vFreeBikes').textContent = freeB;
+        $('vBikeExpense').textContent = expB + ' SAR';
+        $('vTodayOrders').textContent = todayO;
+        $('vDailyPerf').textContent = s.dailyPerf + '%';
+        $('vPendingAdv').textContent = s.pendingAdv + ' SAR';
+
+        $('iTotalRiders').value = totalR;
+        $('iActiveRiders').value = activeR;
+        $('iInactiveRiders').value = inactiveR;
+        $('iTotalBikes').value = totalB;
+        $('iWorkingBikes').value = workingB;
+        $('iFreeBikes').value = freeB;
+        $('iBikeExpense').value = expB;
+        $('iTodayOrders').value = todayO;
+        $('iDailyPerf').value = s.dailyPerf;
+        $('iPendingAdv').value = s.pendingAdv;
+      }
+
+      function populateRiderDropdown() {
+        const riders = loadRiders();
+        const cur = $('oRiderSelect').value;
+        $('oRiderSelect').innerHTML = '<option value="">-- Select Rider --</option>' +
+          riders.map(r => `<option value="${r.id} - ${r.name}">${r.id} - ${r.name}${r.store ? ' (' + r.store + ')' : ''}</option>`).join('');
+        if (cur) $('oRiderSelect').value = cur;
+      }
+
+      function switchPage(page) {
+        $('dashPage').style.display = page === 'dash' ? 'block' : 'none';
+        $('ridersPage').style.display = page === 'riders' ? 'block' : 'none';
+        $('addRiderPage').style.display = page === 'add' ? 'block' : 'none';
+        $('bikesPage').style.display = page === 'bikes' ? 'block' : 'none';
+        $('ordersPage').style.display = page === 'orders' ? 'block' : 'none';
+        $('tabDash').classList.toggle('active', page === 'dash');
+        $('tabRiders').classList.toggle('active', page === 'riders');
+        $('tabAddRider').classList.toggle('active', page === 'add');
+        $('tabBikes').classList.toggle('active', page === 'bikes');
+        $('tabOrders').classList.toggle('active', page === 'orders');
+      }
+
+      function fileToBase64(fileInput, cb) {
+        const f = fileInput.files && fileInput.files[0];
+        if (!f) return cb(null);
+        const reader = new FileReader();
+        reader.onload = () => cb(reader.result);
+        reader.readAsDataURL(f);
+      }
+
+      function getSelectedGearItems(r) {
+        const g = r.gear || {};
+        const items = [];
+        if (g.helmet) items.push('Helmet');
+        if (g.tshirt) items.push('T-Shirt');
+        if (g.trouser) items.push('Trouser');
+        if (g.shoes) items.push('Safety Shoes (Paun)');
+        if (g.armJacket) items.push('Arm / Safety Jacket (Bazu)');
+        if (g.gloves) items.push('Safety Gloves');
+        return items;
+      }
+
+      function getRiderMaintLogs(r) {
+        const logs = Array.isArray(r.maintLogs) ? r.maintLogs.slice() : [];
+        const allBikes = loadBikes();
+        const bikeNum = (r.bike || '').trim().toLowerCase();
+        if (bikeNum) {
+          allBikes.forEach(b => {
+            if (b.status === 'Maintenance' && String(b.number).trim().toLowerCase() === bikeNum) {
+              logs.push({
+                date: todayISO(),
+                work: `Bike Maintenance (${b.company || 'Bike'}): ${b.note || 'Maintenance'}`,
+                cost: Number(b.expense) || 0
+              });
+            }
+          });
+        }
+        return logs;
+      }
+
+      function renderMaintFormList() {
+        if (!tempMaintEntries.length) {
+          $('riderMaintList').innerHTML = '<div style="font-size:12px;color:#94a3b8;">No maintenance entries added yet.</div>';
+          return;
+        }
+        $('riderMaintList').innerHTML = tempMaintEntries.map((m, idx) => `
+          <div class="maint-chip">
+            <span><strong>${m.date || '-'}</strong> — ${m.work || '-'} (<strong>${Number(m.cost) || 0} SAR</strong>)</span>
+            <button class="btn btn-danger btn-sm" type="button" onclick="removeMaintEntry(${idx})">Remove</button>
+          </div>
+        `).join('');
+      }
+
+      window.removeMaintEntry = function (idx) {
+        tempMaintEntries.splice(idx, 1);
+        renderMaintFormList();
+      };
+
+      $('addMaintEntryBtn').addEventListener('click', function () {
+        const work = $('mWork').value.trim();
+        const cost = Number($('mCost').value) || 0;
+        const dt = $('mDate').value || todayISO();
+        if (!work && !cost) {
+          alert('Enter maintenance work or cost!');
+          return;
+        }
+        tempMaintEntries.push({ date: dt, work: work || 'Maintenance', cost });
+        $('mWork').value = '';
+        $('mCost').value = '';
+        renderMaintFormList();
+      });
+
+      function renderRidersTable(filterText) {
+        const riders = loadRiders();
+        const filtered = riders.filter(r =>
+          !filterText ||
+          String(r.id).toLowerCase().includes(filterText) ||
+          String(r.name).toLowerCase().includes(filterText) ||
+          String(r.store || '').toLowerCase().includes(filterText) ||
+          String(r.bike || '').toLowerCase().includes(filterText) ||
+          String(r.bikeCompany || '').toLowerCase().includes(filterText)
+        );
+
+        if (!filtered.length) {
+          $('ridersTableBody').innerHTML = '<tr><td colspan="8" style="color:#94a3b8;">No riders found.</td></tr>';
+          return;
+        }
+
+        $('ridersTableBody').innerHTML = filtered.map(r => `
           <tr>
-            <td><strong>${b.number}</strong></td>
-            <td>${b.company || '-'}</td>
-            <td><span class="badge ${badgeClass}">${b.status}</span></td>
-            <td>${b.rider || '-'}</td>
-            <td><strong>${Number(b.expense) || 0} SAR</strong></td>
-            <td>${b.note || '-'}</td>
+            <td>${r.id}</td>
+            <td>${r.name}</td>
+            <td>${r.mobile}</td>
+            <td>${r.store || '-'}</td>
+            <td>${r.bike || '-'}</td>
+            <td>${r.bikeCompany || '-'}</td>
+            <td><span class="badge ${r.status === 'Active' ? 'badge-ok' : 'badge-bad'}">${r.status}</span></td>
             <td>
               <div class="btn-row">
-                <button class="btn btn-amber btn-sm" type="button" onclick="startEditBike('${b.number}')">Edit</button>
-                <button class="btn btn-secondary btn-sm" type="button" onclick="cycleBikeStatus('${b.number}')">Change Status</button>
-                <button class="btn btn-danger btn-sm" type="button" onclick="deleteBike('${b.number}')">Delete</button>
+                <button class="btn btn-secondary btn-sm" type="button" onclick="openProfile('${r.id}')">Detail</button>
+                <button class="btn btn-amber btn-sm" type="button" onclick="startEditRider('${r.id}')">Edit</button>
+                <button class="btn btn-secondary btn-sm" type="button" onclick="toggleRiderStatus('${r.id}')">${r.status === 'Active' ? 'Inactive' : 'Active'}</button>
               </div>
             </td>
           </tr>
+        `).join('');
+      }
+
+      window.openProfile = function (id) {
+        const r = loadRiders().find(x => x.id === id);
+        if (!r) return;
+        selectedRiderId = id;
+        const g = r.gear || {};
+        const itemsList = getSelectedGearItems(r);
+        const maintLogs = getRiderMaintLogs(r);
+        const totalMaintCost = maintLogs.reduce((sum, x) => sum + (Number(x.cost) || 0), 0);
+
+        const orders = loadOrders();
+        const riderOrders = orders.filter(o => {
+          const txt = String(o.rider || '').toLowerCase();
+          return txt.includes(String(r.id).toLowerCase()) || txt.includes(String(r.name).toLowerCase());
+        });
+        const totalRiderOrders = riderOrders.reduce((sum, o) => sum + (Number(o.count) || 0), 0);
+
+        $('profTitle').textContent = `${r.name} (${r.id}) — Rider Detail & Month-End Report`;
+        $('profDetails').innerHTML = `
+          <div><label>Mobile</label><div>${r.mobile || '-'}</div></div>
+          <div><label>Iqama No.</label><div>${r.iqama || '-'} (Exp: ${r.iqamaExp || '-'})</div></div>
+          <div><label>License No.</label><div>${r.license || '-'} (Exp: ${r.licenseExp || '-'})</div></div>
+          <div><label>Store</label><div>${r.store || '-'}</div></div>
+          <div><label>Bike Number</label><div>${r.bike || '-'}</div></div>
+          <div><label>Bike Company</label><div>${r.bikeCompany || '-'}</div></div>
+          <div><label>Joining / Salary</label><div>${r.joining || '-'} / ${r.salary || 0} SAR</div></div>
+          <div><label>Status / Remarks</label><div>${r.status} — ${r.remarks || '-'}</div></div>
         `;
-      }).join('');
-    }
 
-    function resetBikeForm() {
-      bikeForm.reset();
-      editingBikeOrig.value = '';
-      bikeFormTitle.textContent = 'Add / Update Bike & Company Expense';
-    }
+        $('profGear').innerHTML = `
+          <div><strong>Uniform & Safety Issued:</strong> ${itemsList.length ? itemsList.join(', ') : 'None clicked/issued'}</div>
+          <div><strong>First Issued Date:</strong> ${g.firstDate || '-'}</div>
+          <div><strong>Dubara Li (Re-Issued Item):</strong> ${g.reissueItem || '-'}</div>
+          <div><strong>Dubara Kab Li (Re-Issue Date):</strong> ${g.reissueDate || '-'}</div>
+          <div><strong>Uniform Notes:</strong> ${g.notes || '-'}</div>
+        `;
 
-    window.startEditBike = function (num) {
-      const b = loadBikes().find(x => x.number === num);
-      if (!b) return;
-      editingBikeOrig.value = b.number;
-      bikeFormTitle.textContent = `Edit Bike — ${b.number}`;
-      bNumber.value = b.number;
-      bCompany.value = b.company || '';
-      bStatus.value = b.status || 'Free';
-      bRider.value = b.rider || '';
-      bExpense.value = b.expense || '';
-      bNote.value = b.note || '';
-    };
+        const maintHtml = maintLogs.length
+          ? maintLogs.map(m => `<li>${m.date || '-'} — ${m.work || '-'} (<strong>${Number(m.cost) || 0} SAR</strong>)</li>`).join('')
+          : '<li>No bike maintenance recorded for this rider.</li>';
 
-    window.cycleBikeStatus = function (num) {
-      const order = ['Working', 'Free', 'Maintenance'];
-      const bikes = loadBikes();
-      const idx = bikes.findIndex(x => x.number === num);
-      if (idx === -1) return;
-      const cur = bikes[idx].status === 'Assigned' ? 'Working' : (bikes[idx].status === 'Available' ? 'Free' : bikes[idx].status);
-      const nextIdx = (order.indexOf(cur) + 1) % order.length;
-      bikes[idx].status = order[nextIdx];
-      saveBikes(bikes);
+        $('profMonthEnd').innerHTML = `
+          <div style="margin-bottom:6px;"><strong>Month-End Summary (${r.name})</strong></div>
+          <div><strong>Total Orders Completed:</strong> ${totalRiderOrders}</div>
+          <div><strong>Total Bike Maintenance Cost:</strong> ${totalMaintCost} SAR</div>
+          <div style="margin-top:6px;"><strong>Bike Maintenance Details:</strong></div>
+          <ul style="margin-left:18px;margin-top:4px;">${maintHtml}</ul>
+        `;
 
-      const s = loadStats();
-      s.bikesManual = false;
-      saveStats(s);
-
-      refreshDashboard();
-      renderBikesTable(searchBikeInput.value.trim().toLowerCase());
-    };
-
-    window.deleteBike = function (num) {
-      const next = loadBikes().filter(x => x.number !== num);
-      saveBikes(next);
-      const s = loadStats();
-      s.bikesManual = false;
-      saveStats(s);
-      refreshDashboard();
-      renderBikesTable(searchBikeInput.value.trim().toLowerCase());
-    };
-
-    bikeForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      const bikes = loadBikes();
-      const origNum = editingBikeOrig.value.trim();
-      const newNum = bNumber.value.trim();
-
-      if (!origNum && bikes.some(x => x.number.toLowerCase() === newNum.toLowerCase())) {
-        alert('Bike number already exists!');
-        return;
-      }
-
-      const item = {
-        number: newNum,
-        company: bCompany.value.trim(),
-        status: bStatus.value,
-        rider: bRider.value.trim(),
-        expense: Number(bExpense.value) || 0,
-        note: bNote.value.trim()
+        $('profDocs').innerHTML = `
+          <div>
+            <label>Iqama Photo</label>
+            ${r.iqamaPhoto ? `<img class="doc-img" src="${r.iqamaPhoto}" alt="Iqama" />` : '<div style="color:#94a3b8;">No photo</div>'}
+          </div>
+          <div>
+            <label>Driving License Photo</label>
+            ${r.licensePhoto ? `<img class="doc-img" src="${r.licensePhoto}" alt="License" />` : '<div style="color:#94a3b8;">No photo</div>'}
+          </div>
+        `;
+        $('profileBox').style.display = 'block';
       };
 
-      if (origNum) {
-        const idx = bikes.findIndex(x => x.number === origNum);
-        if (idx !== -1) bikes[idx] = item;
+      window.startEditRider = function (id) {
+        const r = loadRiders().find(x => x.id === id);
+        if (!r) return;
+        const g = r.gear || {};
+        $('editingOriginalId').value = r.id;
+        $('riderFormTitle').textContent = `Edit Rider — ${r.id}`;
+        $('rId').value = r.id;
+        $('rName').value = r.name;
+        $('rMobile').value = r.mobile;
+        $('rIqama').value = r.iqama || '';
+        $('rIqamaExp').value = r.iqamaExp || '';
+        $('rLicense').value = r.license || '';
+        $('rLicenseExp').value = r.licenseExp || '';
+        $('rStore').value = r.store || '';
+        $('rBike').value = r.bike || '';
+        $('rBikeCompany').value = r.bikeCompany || '';
+        $('rJoining').value = r.joining || '';
+        $('rSalary').value = r.salary || '';
+        $('rStatus').value = r.status || 'Active';
+        $('rRemarks').value = r.remarks || '';
+        $('gHelmet').checked = !!g.helmet;
+        $('gTshirt').checked = !!g.tshirt;
+        $('gTrouser').checked = !!g.trouser;
+        $('gShoes').checked = !!g.shoes;
+        $('gArmJacket').checked = !!g.armJacket;
+        $('gGloves').checked = !!g.gloves;
+        $('rGearFirstDate').value = g.firstDate || '';
+        $('rGearReissueDate').value = g.reissueDate || '';
+        $('rGearReissueItem').value = g.reissueItem || '';
+        $('rGearNotes').value = g.notes || '';
+        tempMaintEntries = Array.isArray(r.maintLogs) ? r.maintLogs.slice() : [];
+        $('mDate').value = todayISO();
+        renderMaintFormList();
+        tempIqamaData = r.iqamaPhoto || '';
+        tempLicenseData = r.licensePhoto || '';
+        switchPage('add');
+      };
+
+      window.toggleRiderStatus = function (id) {
+        const riders = loadRiders();
+        const idx = riders.findIndex(x => x.id === id);
+        if (idx === -1) return;
+        riders[idx].status = riders[idx].status === 'Active' ? 'Inactive' : 'Active';
+        saveRiders(riders);
+        refreshDashboard();
+        renderRidersTable($('searchRiderInput').value.trim().toLowerCase());
+        if (selectedRiderId === id && $('profileBox').style.display === 'block') openProfile(id);
+      };
+
+      function resetRiderForm() {
+        $('riderForm').reset();
+        $('editingOriginalId').value = '';
+        $('riderFormTitle').textContent = 'Add New Rider';
+        tempIqamaData = '';
+        tempLicenseData = '';
+        tempMaintEntries = [];
+        $('mDate').value = todayISO();
+        renderMaintFormList();
+      }
+
+      $('rIqamaPhoto').addEventListener('change', () => fileToBase64($('rIqamaPhoto'), d => { if (d) tempIqamaData = d; }));
+      $('rLicensePhoto').addEventListener('change', () => fileToBase64($('rLicensePhoto'), d => { if (d) tempLicenseData = d; }));
+
+      $('riderForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const riders = loadRiders();
+        const origId = $('editingOriginalId').value.trim();
+        const newId = $('rId').value.trim();
+
+        if (!origId && riders.some(x => x.id.toLowerCase() === newId.toLowerCase())) {
+          alert('Rider ID already exists!');
+          return;
+        }
+
+        const pendingWork = $('mWork').value.trim();
+        const pendingCost = Number($('mCost').value) || 0;
+        if (pendingWork || pendingCost) {
+          tempMaintEntries.push({
+            date: $('mDate').value || todayISO(),
+            work: pendingWork || 'Maintenance',
+            cost: pendingCost
+          });
+        }
+
+        const record = {
+          id: newId,
+          name: $('rName').value.trim(),
+          mobile: $('rMobile').value.trim(),
+          iqama: $('rIqama').value.trim(),
+          iqamaExp: $('rIqamaExp').value,
+          license: $('rLicense').value.trim(),
+          licenseExp: $('rLicenseExp').value,
+          store: $('rStore').value.trim(),
+          bike: $('rBike').value.trim(),
+          bikeCompany: $('rBikeCompany').value.trim(),
+          joining: $('rJoining').value,
+          salary: Number($('rSalary').value) || 0,
+          status: $('rStatus').value,
+          remarks: $('rRemarks').value.trim(),
+          gear: {
+            helmet: $('gHelmet').checked,
+            tshirt: $('gTshirt').checked,
+            trouser: $('gTrouser').checked,
+            shoes: $('gShoes').checked,
+            armJacket: $('gArmJacket').checked,
+            gloves: $('gGloves').checked,
+            firstDate: $('rGearFirstDate').value,
+            reissueDate: $('rGearReissueDate').value,
+            reissueItem: $('rGearReissueItem').value.trim(),
+            notes: $('rGearNotes').value.trim()
+          },
+          maintLogs: tempMaintEntries.slice(),
+          iqamaPhoto: tempIqamaData,
+          licensePhoto: tempLicenseData
+        };
+
+        if (origId) {
+          const idx = riders.findIndex(x => x.id === origId);
+          if (idx !== -1) riders[idx] = record;
+        } else {
+          riders.push(record);
+        }
+
+        saveRiders(riders);
+        resetRiderForm();
+        populateRiderDropdown();
+        refreshDashboard();
+        renderRidersTable('');
+        switchPage('riders');
+        openProfile(newId);
+        alert('Rider saved! Uniform & details added to Rider Detail.');
+      });
+
+      function renderBikesTable(filterText) {
+        const bikes = loadBikes();
+        const filtered = bikes.filter(b =>
+          !filterText ||
+          String(b.number).toLowerCase().includes(filterText) ||
+          String(b.company || '').toLowerCase().includes(filterText) ||
+          String(b.status || '').toLowerCase().includes(filterText) ||
+          String(b.rider || '').toLowerCase().includes(filterText) ||
+          String(b.note || '').toLowerCase().includes(filterText)
+        );
+
+        if (!filtered.length) {
+          $('bikesTableBody').innerHTML = '<tr><td colspan="7" style="color:#94a3b8;">No bikes added yet.</td></tr>';
+          return;
+        }
+
+        $('bikesTableBody').innerHTML = filtered.map(b => {
+          const badgeClass = b.status === 'Maintenance' ? 'badge-warn' : 'badge-ok';
+          return `
+            <tr>
+              <td><strong>${b.number}</strong></td>
+              <td>${b.company || '-'}</td>
+              <td><span class="badge ${badgeClass}">${b.status}</span></td>
+              <td>${b.rider || '-'}</td>
+              <td><strong>${Number(b.expense) || 0} SAR</strong></td>
+              <td>${b.note || '-'}</td>
+              <td>
+                <div class="btn-row">
+                  <button class="btn btn-amber btn-sm" type="button" onclick="startEditBike('${b.number}')">Edit</button>
+                  <button class="btn btn-secondary btn-sm" type="button" onclick="cycleBikeStatus('${b.number}')">Change Status</button>
+                  <button class="btn btn-danger btn-sm" type="button" onclick="deleteBike('${b.number}')">Delete</button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function resetBikeForm() {
+        $('bikeForm').reset();
+        $('editingBikeOrig').value = '';
+        $('bikeFormTitle').textContent = 'Add / Update Bike & Company Expense';
+      }
+
+      window.startEditBike = function (num) {
+        const b = loadBikes().find(x => x.number === num);
+        if (!b) return;
+        $('editingBikeOrig').value = b.number;
+        $('bikeFormTitle').textContent = `Edit Bike — ${b.number}`;
+        $('bNumber').value = b.number;
+        $('bCompany').value = b.company || '';
+        $('bStatus').value = b.status || 'Free';
+        $('bRider').value = b.rider || '';
+        $('bExpense').value = b.expense || '';
+        $('bNote').value = b.note || '';
+      };
+
+      window.cycleBikeStatus = function (num) {
+        const order = ['Working', 'Free', 'Maintenance'];
+        const bikes = loadBikes();
+        const idx = bikes.findIndex(x => x.number === num);
+        if (idx === -1) return;
+        const cur = bikes[idx].status === 'Assigned' ? 'Working' : (bikes[idx].status === 'Available' ? 'Free' : bikes[idx].status);
+        const nextIdx = (order.indexOf(cur) + 1) % order.length;
+        bikes[idx].status = order[nextIdx];
+        saveBikes(bikes);
+
+        const s = loadStats();
+        s.bikesManual = false;
+        saveStats(s);
+
+        refreshDashboard();
+        renderBikesTable($('searchBikeInput').value.trim().toLowerCase());
+      };
+
+      window.deleteBike = function (num) {
+        const next = loadBikes().filter(x => x.number !== num);
+        saveBikes(next);
+        const s = loadStats();
+        s.bikesManual = false;
+        saveStats(s);
+        refreshDashboard();
+        renderBikesTable($('searchBikeInput').value.trim().toLowerCase());
+      };
+
+      $('bikeForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const bikes = loadBikes();
+        const origNum = $('editingBikeOrig').value.trim();
+        const newNum = $('bNumber').value.trim();
+
+        if (!origNum && bikes.some(x => x.number.toLowerCase() === newNum.toLowerCase())) {
+          alert('Bike number already exists!');
+          return;
+        }
+
+        const item = {
+          number: newNum,
+          company: $('bCompany').value.trim(),
+          status: $('bStatus').value,
+          rider: $('bRider').value.trim(),
+          expense: Number($('bExpense').value) || 0,
+          note: $('bNote').value.trim()
+        };
+
+        if (origNum) {
+          const idx = bikes.findIndex(x => x.number === origNum);
+          if (idx !== -1) bikes[idx] = item;
+        } else {
+          bikes.push(item);
+        }
+
+        saveBikes(bikes);
+        const s = loadStats();
+        s.bikesManual = false;
+        saveStats(s);
+
+        resetBikeForm();
+        refreshDashboard();
+        renderBikesTable($('searchBikeInput').value.trim().toLowerCase());
+        alert('Bike saved!');
+      });
+
+      function renderBatchSummary(orders) {
+        const map = new Map();
+        orders.forEach(o => {
+          const key = (o.batch || 'General / Unassigned').trim();
+          const prev = map.get(key) || { countEntries: 0, totalOrders: 0 };
+          prev.countEntries += 1;
+          prev.totalOrders += Number(o.count) || 0;
+          map.set(key, prev);
+        });
+
+        if (!map.size) {
+          $('batchSummaryBody').innerHTML = '<tr><td colspan="3" style="color:#94a3b8;">No batch orders recorded yet.</td></tr>';
+          return;
+        }
+
+        $('batchSummaryBody').innerHTML = Array.from(map.entries()).map(([batchName, info]) => `
+          <tr>
+            <td><strong>${batchName}</strong></td>
+            <td>${info.countEntries}</td>
+            <td><strong>${info.totalOrders}</strong></td>
+          </tr>
+        `).join('');
+      }
+
+      function renderOrdersTable() {
+        const orders = loadOrders();
+        renderBatchSummary(orders);
+
+        const dFilter = $('filterOrderDate').value;
+        const rFilter = $('filterOrderRider').value.trim().toLowerCase();
+
+        const filtered = orders.filter(o => {
+          const matchDate = !dFilter || o.date === dFilter;
+          const matchText = !rFilter ||
+            String(o.rider).toLowerCase().includes(rFilter) ||
+            String(o.batch || '').toLowerCase().includes(rFilter);
+          return matchDate && matchText;
+        });
+
+        const totalFiltered = filtered.reduce((sum, o) => sum + (Number(o.count) || 0), 0);
+        $('filteredTotalBar').textContent = `Filtered Total Orders: ${totalFiltered}`;
+
+        if (!filtered.length) {
+          $('ordersTableBody').innerHTML = '<tr><td colspan="5" style="color:#94a3b8;">No order records found.</td></tr>';
+          return;
+        }
+
+        $('ordersTableBody').innerHTML = filtered.slice().reverse().map(o => `
+          <tr>
+            <td>${o.date}</td>
+            <td>${o.rider}</td>
+            <td>${o.batch || 'General / Unassigned'}</td>
+            <td><strong>${o.count}</strong></td>
+            <td><button class="btn btn-danger btn-sm" type="button" onclick="deleteOrder('${o.id}')">Delete</button></td>
+          </tr>
+        `).join('');
+      }
+
+      window.deleteOrder = function (id) {
+        const next = loadOrders().filter(o => o.id !== id);
+        saveOrders(next);
+        refreshDashboard();
+        renderOrdersTable();
+      };
+
+      $('orderForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const riderVal = ($('oRiderManual').value.trim() || $('oRiderSelect').value.trim());
+        if (!riderVal) {
+          alert('Please select or enter a rider!');
+          return;
+        }
+        const orders = loadOrders();
+        orders.push({
+          id: 'ord_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          date: $('oDate').value || todayISO(),
+          rider: riderVal,
+          batch: $('oBatch').value.trim() || 'General / Unassigned',
+          count: Number($('oCount').value) || 0
+        });
+        saveOrders(orders);
+
+        const s = loadStats();
+        s.todayOrdersManual = false;
+        saveStats(s);
+
+        $('oCount').value = '';
+        $('oRiderManual').value = '';
+        refreshDashboard();
+        renderOrdersTable();
+      });
+
+      $('tabDash').addEventListener('click', () => { refreshDashboard(); switchPage('dash'); });
+      $('tabRiders').addEventListener('click', () => { renderRidersTable($('searchRiderInput').value.trim().toLowerCase()); switchPage('riders'); });
+      $('tabAddRider').addEventListener('click', () => { resetRiderForm(); switchPage('add'); });
+      $('tabBikes').addEventListener('click', () => { resetBikeForm(); renderBikesTable($('searchBikeInput').value.trim().toLowerCase()); switchPage('bikes'); });
+      $('tabOrders').addEventListener('click', () => {
+        populateRiderDropdown();
+        if (!$('oDate').value) $('oDate').value = todayISO();
+        renderOrdersTable();
+        switchPage('orders');
+      });
+
+      $('saveStatsBtn').addEventListener('click', function () {
+        const updated = {
+          totalRiders: Number($('iTotalRiders').value) || 0,
+          activeRiders: Number($('iActiveRiders').value) || 0,
+          inactiveRiders: Number($('iInactiveRiders').value) || 0,
+          totalBikes: Number($('iTotalBikes').value) || 0,
+          workingBikes: Number($('iWorkingBikes').value) || 0,
+          freeBikes: Number($('iFreeBikes').value) || 0,
+          bikeExpense: Number($('iBikeExpense').value) || 0,
+          bikesManual: true,
+          todayOrders: Number($('iTodayOrders').value) || 0,
+          todayOrdersManual: true,
+          dailyPerf: Number($('iDailyPerf').value) || 0,
+          pendingAdv: Number($('iPendingAdv').value) || 0
+        };
+        saveStats(updated);
+        refreshDashboard();
+        alert('Dashboard saved!');
+      });
+
+      $('resetBikeBtn').addEventListener('click', resetBikeForm);
+      $('searchBikeInput').addEventListener('input', () => renderBikesTable($('searchBikeInput').value.trim().toLowerCase()));
+      $('clearBikeSearchBtn').addEventListener('click', () => { $('searchBikeInput').value = ''; renderBikesTable(''); });
+
+      $('cancelEditBtn').addEventListener('click', resetRiderForm);
+      $('searchRiderInput').addEventListener('input', () => renderRidersTable($('searchRiderInput').value.trim().toLowerCase()));
+      $('clearSearchBtn').addEventListener('click', () => { $('searchRiderInput').value = ''; renderRidersTable(''); });
+      $('editSelectedBtn').addEventListener('click', () => { if (selectedRiderId) startEditRider(selectedRiderId); });
+      $('toggleStatusSelectedBtn').addEventListener('click', () => { if (selectedRiderId) toggleRiderStatus(selectedRiderId); });
+      $('closeProfileBtn').addEventListener('click', () => { $('profileBox').style.display = 'none'; });
+
+      $('filterOrderDate').addEventListener('change', renderOrdersTable);
+      $('filterOrderRider').addEventListener('input', renderOrdersTable);
+      $('todayOrdersBtn').addEventListener('click', () => { $('filterOrderDate').value = todayISO(); renderOrdersTable(); });
+      $('allOrdersBtn').addEventListener('click', () => { $('filterOrderDate').value = ''; $('filterOrderRider').value = ''; renderOrdersTable(); });
+
+      $('oDate').value = todayISO();
+      $('mDate').value = todayISO();
+      renderMaintFormList();
+
+      const activeSession = getValidSession();
+      if (activeSession) {
+        openPortal(activeSession);
       } else {
-        bikes.push(item);
+        showLoginScreen();
       }
-
-      saveBikes(bikes);
-      const s = loadStats();
-      s.bikesManual = false;
-      saveStats(s);
-
-      resetBikeForm();
-      refreshDashboard();
-      renderBikesTable(searchBikeInput.value.trim().toLowerCase());
-      alert('Bike saved!');
-    });
-
-    function renderBatchSummary(orders) {
-      const map = new Map();
-      orders.forEach(o => {
-        const key = (o.batch || 'General / Unassigned').trim();
-        const prev = map.get(key) || { countEntries: 0, totalOrders: 0 };
-        prev.countEntries += 1;
-        prev.totalOrders += Number(o.count) || 0;
-        map.set(key, prev);
-      });
-
-      if (!map.size) {
-        batchSummaryBody.innerHTML = '<tr><td colspan="3" style="color:#94a3b8;">No batch orders recorded yet.</td></tr>';
-        return;
-      }
-
-      batchSummaryBody.innerHTML = Array.from(map.entries()).map(([batchName, info]) => `
-        <tr>
-          <td><strong>${batchName}</strong></td>
-          <td>${info.countEntries}</td>
-          <td><strong>${info.totalOrders}</strong></td>
-        </tr>
-      `).join('');
-    }
-
-    function renderOrdersTable() {
-      const orders = loadOrders();
-      renderBatchSummary(orders);
-
-      const dFilter = filterOrderDate.value;
-      const rFilter = filterOrderRider.value.trim().toLowerCase();
-
-      const filtered = orders.filter(o => {
-        const matchDate = !dFilter || o.date === dFilter;
-        const matchText = !rFilter ||
-          String(o.rider).toLowerCase().includes(rFilter) ||
-          String(o.batch || '').toLowerCase().includes(rFilter);
-        return matchDate && matchText;
-      });
-
-      const totalFiltered = filtered.reduce((sum, o) => sum + (Number(o.count) || 0), 0);
-      filteredTotalBar.textContent = `Filtered Total Orders: ${totalFiltered}`;
-
-      if (!filtered.length) {
-        ordersTableBody.innerHTML = '<tr><td colspan="5" style="color:#94a3b8;">No order records found.</td></tr>';
-        return;
-      }
-
-      ordersTableBody.innerHTML = filtered.slice().reverse().map(o => `
-        <tr>
-          <td>${o.date}</td>
-          <td>${o.rider}</td>
-          <td>${o.batch || 'General / Unassigned'}</td>
-          <td><strong>${o.count}</strong></td>
-          <td><button class="btn btn-danger btn-sm" type="button" onclick="deleteOrder('${o.id}')">Delete</button></td>
-        </tr>
-      `).join('');
-    }
-
-    window.deleteOrder = function (id) {
-      const next = loadOrders().filter(o => o.id !== id);
-      saveOrders(next);
-      refreshDashboard();
-      renderOrdersTable();
-    };
-
-    orderForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      const riderVal = (oRiderManual.value.trim() || oRiderSelect.value.trim());
-      if (!riderVal) {
-        alert('Please select or enter a rider!');
-        return;
-      }
-      const orders = loadOrders();
-      orders.push({
-        id: 'ord_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-        date: oDate.value || todayISO(),
-        rider: riderVal,
-        batch: oBatch.value.trim() || 'General / Unassigned',
-        count: Number(oCount.value) || 0
-      });
-      saveOrders(orders);
-
-      const s = loadStats();
-      s.todayOrdersManual = false;
-      saveStats(s);
-
-      oCount.value = '';
-      oRiderManual.value = '';
-      refreshDashboard();
-      renderOrdersTable();
-    });
-
-    tabDash.addEventListener('click', () => { refreshDashboard(); switchPage('dash'); });
-    tabRiders.addEventListener('click', () => { renderRidersTable(searchRiderInput.value.trim().toLowerCase()); switchPage('riders'); });
-    tabAddRider.addEventListener('click', () => { resetRiderForm(); switchPage('add'); });
-    tabBikes.addEventListener('click', () => { resetBikeForm(); renderBikesTable(searchBikeInput.value.trim().toLowerCase()); switchPage('bikes'); });
-    tabOrders.addEventListener('click', () => {
-      populateRiderDropdown();
-      if (!oDate.value) oDate.value = todayISO();
-      renderOrdersTable();
-      switchPage('orders');
-    });
-
-    saveStatsBtn.addEventListener('click', function () {
-      const updated = {
-        totalRiders: Number(iTotalRiders.value) || 0,
-        activeRiders: Number(iActiveRiders.value) || 0,
-        inactiveRiders: Number(iInactiveRiders.value) || 0,
-        totalBikes: Number(iTotalBikes.value) || 0,
-        workingBikes: Number(iWorkingBikes.value) || 0,
-        freeBikes: Number(iFreeBikes.value) || 0,
-        bikeExpense: Number(iBikeExpense.value) || 0,
-        bikesManual: true,
-        todayOrders: Number(iTodayOrders.value) || 0,
-        todayOrdersManual: true,
-        dailyPerf: Number(iDailyPerf.value) || 0,
-        pendingAdv: Number(iPendingAdv.value) || 0
-      };
-      saveStats(updated);
-      refreshDashboard();
-      alert('Dashboard saved!');
-    });
-
-    resetBikeBtn.addEventListener('click', resetBikeForm);
-    searchBikeInput.addEventListener('input', () => renderBikesTable(searchBikeInput.value.trim().toLowerCase()));
-    clearBikeSearchBtn.addEventListener('click', () => { searchBikeInput.value = ''; renderBikesTable(''); });
-
-    cancelEditBtn.addEventListener('click', resetRiderForm);
-    searchRiderInput.addEventListener('input', () => renderRidersTable(searchRiderInput.value.trim().toLowerCase()));
-    clearSearchBtn.addEventListener('click', () => { searchRiderInput.value = ''; renderRidersTable(''); });
-    editSelectedBtn.addEventListener('click', () => { if (selectedRiderId) startEditRider(selectedRiderId); });
-    toggleStatusSelectedBtn.addEventListener('click', () => { if (selectedRiderId) toggleRiderStatus(selectedRiderId); });
-    closeProfileBtn.addEventListener('click', () => { profileBox.style.display = 'none'; });
-
-    filterOrderDate.addEventListener('change', renderOrdersTable);
-    filterOrderRider.addEventListener('input', renderOrdersTable);
-    todayOrdersBtn.addEventListener('click', () => { filterOrderDate.value = todayISO(); renderOrdersTable(); });
-    allOrdersBtn.addEventListener('click', () => { filterOrderDate.value = ''; filterOrderRider.value = ''; renderOrdersTable(); });
-
-    oDate.value = todayISO();
-    mDate.value = todayISO();
-    renderMaintFormList();
-
-    const activeSession = getValidSession();
-    if (activeSession) {
-      openPortal(activeSession);
-    } else {
-      showLoginScreen();
-    }
+    })();
   </script>
 </body>
 </html>
