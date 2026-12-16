@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Anwan Al Taqy Logistics — Operations Dashboard</title>
+  <title>Anwan Al Taqy Logistics — Easy Dashboard</title>
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; font-family: Arial, sans-serif; background: #0f172a; color: #f8fafc; }
     header { background: #1e293b; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-bottom: 1px solid #334155; }
-    .login-wrap { max-width: 390px; margin: 50px auto; background: #1e293b; padding: 22px; border-radius: 10px; border: 1px solid #334155; }
-    .app-wrap { max-width: 1080px; margin: 20px auto; padding: 0 16px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 18px; }
-    .card, .panel { background: #1e293b; padding: 16px; border-radius: 10px; border: 1px solid #334155; margin-bottom: 16px; }
+    .login-box { max-width: 380px; margin: 50px auto; background: #1e293b; padding: 22px; border-radius: 10px; border: 1px solid #334155; }
+    .wrap { max-width: 1100px; margin: 20px auto; padding: 0 16px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .card, .box { background: #1e293b; padding: 16px; border-radius: 10px; border: 1px solid #334155; margin-bottom: 16px; }
     .card small { color: #94a3b8; display: block; margin-bottom: 6px; }
     .card strong { font-size: 20px; }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 10px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
     label { display: block; font-size: 13px; color: #cbd5e1; margin-bottom: 4px; }
     input, select { width: 100%; padding: 9px 10px; margin-bottom: 10px; border-radius: 6px; border: 1px solid #475569; background: #0f172a; color: #fff; }
     button { background: #2563eb; color: #fff; border: none; padding: 10px 14px; border-radius: 6px; cursor: pointer; font-weight: 600; }
@@ -22,65 +22,80 @@
     table { width: 100%; border-collapse: collapse; margin-top: 10px; }
     th, td { border-bottom: 1px solid #334155; padding: 9px; text-align: left; font-size: 14px; }
     .hidden { display: none; }
-    .err { color: #f87171; font-size: 13px; min-height: 18px; }
+    .err { color: #f87171; font-size: 13px; }
   </style>
 </head>
 <body>
   <header>
-    <div><strong>ANWAN AL TAQY LOGISTICS</strong> — Operations Portal</div>
+    <div><strong>ANWAN AL TAQY LOGISTICS</strong> — Easy Portal</div>
     <div id="topBar" class="hidden">
-      <span id="userLabel"></span>
+      <span id="userText"></span>
       <button id="logoutBtn" class="sec" type="button">Logout</button>
     </div>
   </header>
 
-  <div id="loginBox" class="login-wrap">
-    <h3>Portal Login</h3>
+  <div id="loginScreen" class="login-box">
+    <h3>Login</h3>
     <form id="loginForm">
-      <label for="roleInput">Role</label>
-      <select id="roleInput">
+      <label for="roleSel">Role</label>
+      <select id="roleSel">
         <option value="Super Admin">Super Admin</option>
         <option value="Boss">Boss</option>
       </select>
 
-      <label for="userInput">Username</label>
-      <input id="userInput" type="text" placeholder="anwanaltaqy" required />
+      <label for="userInp">Username</label>
+      <input id="userInp" type="text" placeholder="anwanaltaqy" required />
 
-      <label for="passInput">Password</label>
-      <input id="passInput" type="password" placeholder="Password" required />
+      <label for="passInp">Password</label>
+      <input id="passInp" type="password" placeholder="Password" required />
 
       <button type="submit" style="width:100%;">Login</button>
     </form>
-    <p id="errText" class="err"></p>
+    <p id="errMsg" class="err"></p>
   </div>
 
-  <div id="appBox" class="app-wrap hidden">
-    <div class="grid">
-      <div class="card"><small>Total Riders</small><strong id="statTotal">0</strong></div>
-      <div class="card"><small>Active Riders</small><strong id="statActive">0</strong></div>
-      <div class="card"><small>Today's Orders</small><strong id="statOrders">0</strong></div>
-      <div class="card"><small>Pending Advance</small><strong id="statAdvance">0 SAR</strong></div>
+  <div id="dashScreen" class="wrap hidden">
+    <div class="cards">
+      <div class="card"><small>Total Riders</small><strong id="cTotalRiders">0</strong></div>
+      <div class="card"><small>Active Riders</small><strong id="cActiveRiders">0</strong></div>
+      <div class="card"><small>Total Bikes</small><strong id="cTotalBikes">0</strong></div>
+      <div class="card"><small>Working Bikes</small><strong id="cWorkingBikes">0</strong></div>
+      <div class="card"><small>Free Bikes</small><strong id="cFreeBikes">0</strong></div>
+      <div class="card"><small>Today's Orders</small><strong id="cOrders">0</strong></div>
+      <div class="card"><small>Pending Advance</small><strong id="cAdvance">0 SAR</strong></div>
     </div>
 
-    <div class="panel">
-      <h3>Quick Dashboard Numbers (Saved in Browser)</h3>
-      <div class="form-grid">
+    <div class="box">
+      <h3>Quick Numbers & Bikes (Saved in Browser)</h3>
+      <div class="grid-2">
         <div>
-          <label for="inOrders">Today's Orders</label>
-          <input id="inOrders" type="number" placeholder="0" />
+          <label for="nTotalBikes">Total Bikes</label>
+          <input id="nTotalBikes" type="number" placeholder="0" />
         </div>
         <div>
-          <label for="inAdvance">Pending Advance (SAR)</label>
-          <input id="inAdvance" type="number" placeholder="0" />
+          <label for="nWorkingBikes">Working Bikes</label>
+          <input id="nWorkingBikes" type="number" placeholder="0" />
+        </div>
+        <div>
+          <label for="nFreeBikes">Free Bikes</label>
+          <input id="nFreeBikes" type="number" placeholder="0" />
+        </div>
+        <div>
+          <label for="nOrders">Today's Orders</label>
+          <input id="nOrders" type="number" placeholder="0" />
+        </div>
+        <div>
+          <label for="nAdvance">Pending Advance (SAR)</label>
+          <input id="nAdvance" type="number" placeholder="0" />
         </div>
       </div>
-      <button id="saveStatsBtn" type="button">Save Dashboard</button>
+      <button id="saveNumbersBtn" type="button">Save Dashboard</button>
     </div>
 
-    <div class="panel">
+    <div class="box">
       <h3>Add New Rider</h3>
-      <form id="riderForm">
-        <div class="form-grid">
+      <form id="addRiderForm">
+        <div class="grid-2">
           <div>
             <label for="rName">Rider Name</label>
             <input id="rName" type="text" placeholder="Rider Name" required />
@@ -88,6 +103,10 @@
           <div>
             <label for="rPhone">Phone Number</label>
             <input id="rPhone" type="text" placeholder="Phone Number" required />
+          </div>
+          <div>
+            <label for="rBike">Bike Number</label>
+            <input id="rBike" type="text" placeholder="Bike #" />
           </div>
           <div>
             <label for="rStatus">Status</label>
@@ -101,131 +120,125 @@
       </form>
     </div>
 
-    <div class="panel">
+    <div class="box">
       <h3>Riders List</h3>
       <table>
         <thead>
-          <tr><th>Name</th><th>Phone</th><th>Status</th></tr>
+          <tr><th>Name</th><th>Phone</th><th>Bike</th><th>Status</th></tr>
         </thead>
-        <tbody id="ridersBody"></tbody>
+        <tbody id="riderRows"></tbody>
       </table>
     </div>
   </div>
 
   <script>
     (function () {
-      const RIDERS_KEY = "aal_v1_riders";
-      const STATS_KEY = "aal_v1_stats";
-      const SESSION_KEY = "aal_v1_session";
+      const K_RIDERS = "aal_easy_riders";
+      const K_STATS = "aal_easy_stats";
+      const K_USER = "aal_easy_user";
 
-      function safeRead(key, fallback) {
-        try {
-          const raw = localStorage.getItem(key);
-          return raw ? JSON.parse(raw) : fallback;
-        } catch (_) {
-          return fallback;
-        }
-      }
+      const read = (k, d) => {
+        try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (_) { return d; }
+      };
+      const write = (k, v) => {
+        try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {}
+      };
 
-      function safeWrite(key, value) {
-        try {
-          localStorage.setItem(key, JSON.stringify(value));
-        } catch (_) {}
-      }
+      let riders = read(K_RIDERS, []);
+      let stats = read(K_STATS, {
+        totalBikes: 0, workingBikes: 0, freeBikes: 0, todaysOrders: 0, pendingAdvance: 0
+      });
 
-      let riders = safeRead(RIDERS_KEY, []);
-      let stats = safeRead(STATS_KEY, { todaysOrders: 0, pendingAdvance: 0 });
-
-      const loginBox = document.getElementById("loginBox");
-      const appBox = document.getElementById("appBox");
+      const loginScreen = document.getElementById("loginScreen");
+      const dashScreen = document.getElementById("dashScreen");
       const topBar = document.getElementById("topBar");
-      const userLabel = document.getElementById("userLabel");
-      const errText = document.getElementById("errText");
+      const userText = document.getElementById("userText");
+      const errMsg = document.getElementById("errMsg");
 
-      function render() {
-        document.getElementById("statTotal").textContent = riders.length;
-        document.getElementById("statActive").textContent = riders.filter(r => r.status === "Active").length;
-        document.getElementById("statOrders").textContent = Number(stats.todaysOrders || 0);
-        document.getElementById("statAdvance").textContent = `${Number(stats.pendingAdvance || 0)} SAR`;
+      function draw() {
+        document.getElementById("cTotalRiders").textContent = riders.length;
+        document.getElementById("cActiveRiders").textContent = riders.filter(r => r.status === "Active").length;
+        document.getElementById("cTotalBikes").textContent = Number(stats.totalBikes || 0);
+        document.getElementById("cWorkingBikes").textContent = Number(stats.workingBikes || 0);
+        document.getElementById("cFreeBikes").textContent = Number(stats.freeBikes || 0);
+        document.getElementById("cOrders").textContent = Number(stats.todaysOrders || 0);
+        document.getElementById("cAdvance").textContent = `${Number(stats.pendingAdvance || 0)} SAR`;
 
-        const tbody = document.getElementById("ridersBody");
+        const tbody = document.getElementById("riderRows");
         tbody.innerHTML = "";
         riders.forEach(r => {
           const tr = document.createElement("tr");
-          const tdName = document.createElement("td");
-          const tdPhone = document.createElement("td");
-          const tdStatus = document.createElement("td");
-          tdName.textContent = r.name || "";
-          tdPhone.textContent = r.phone || "";
-          tdStatus.textContent = r.status || "Active";
-          tr.appendChild(tdName);
-          tr.appendChild(tdPhone);
-          tr.appendChild(tdStatus);
+          tr.innerHTML = `<td>${r.name}</td><td>${r.phone}</td><td>${r.bike || "-"}</td><td>${r.status}</td>`;
           tbody.appendChild(tr);
         });
       }
 
-      function openApp(session) {
-        loginBox.classList.add("hidden");
-        appBox.classList.remove("hidden");
+      function enter(sess) {
+        loginScreen.classList.add("hidden");
+        dashScreen.classList.remove("hidden");
         topBar.classList.remove("hidden");
-        userLabel.textContent = `${session.role} (${session.user}) `;
-        document.getElementById("inOrders").value = stats.todaysOrders || "";
-        document.getElementById("inAdvance").value = stats.pendingAdvance || "";
-        render();
+        userText.textContent = `${sess.role} (${sess.user}) `;
+
+        document.getElementById("nTotalBikes").value = stats.totalBikes || "";
+        document.getElementById("nWorkingBikes").value = stats.workingBikes || "";
+        document.getElementById("nFreeBikes").value = stats.freeBikes || "";
+        document.getElementById("nOrders").value = stats.todaysOrders || "";
+        document.getElementById("nAdvance").value = stats.pendingAdvance || "";
+        draw();
       }
 
       document.getElementById("loginForm").addEventListener("submit", function (e) {
         e.preventDefault();
-        errText.textContent = "";
-        const role = document.getElementById("roleInput").value;
-        const user = document.getElementById("userInput").value.trim().toLowerCase();
-        const pass = document.getElementById("passInput").value;
+        errMsg.textContent = "";
+        const role = document.getElementById("roleSel").value;
+        const u = document.getElementById("userInp").value.trim().toLowerCase();
+        const p = document.getElementById("passInp").value;
 
-        if (user === "anwanaltaqy" && pass === "Az4567Az") {
-          const session = { user: "anwanaltaqy", role: role, loggedInAt: Date.now() };
-          safeWrite(SESSION_KEY, session);
-          openApp(session);
+        if (u === "anwanaltaqy" && p === "Az4567Az") {
+          const sess = { user: "anwanaltaqy", role: role };
+          write(K_USER, sess);
+          enter(sess);
         } else {
-          errText.textContent = "Username ya password galat hai.";
+          errMsg.textContent = "Username ya password galat hai.";
         }
       });
 
       document.getElementById("logoutBtn").addEventListener("click", function () {
-        try { localStorage.removeItem(SESSION_KEY); } catch (_) {}
-        appBox.classList.add("hidden");
+        try { localStorage.removeItem(K_USER); } catch (_) {}
+        dashScreen.classList.add("hidden");
         topBar.classList.add("hidden");
-        loginBox.classList.remove("hidden");
+        loginScreen.classList.remove("hidden");
       });
 
-      document.getElementById("saveStatsBtn").addEventListener("click", function () {
+      document.getElementById("saveNumbersBtn").addEventListener("click", function () {
         stats = {
-          todaysOrders: Number(document.getElementById("inOrders").value || 0),
-          pendingAdvance: Number(document.getElementById("inAdvance").value || 0)
+          totalBikes: Number(document.getElementById("nTotalBikes").value || 0),
+          workingBikes: Number(document.getElementById("nWorkingBikes").value || 0),
+          freeBikes: Number(document.getElementById("nFreeBikes").value || 0),
+          todaysOrders: Number(document.getElementById("nOrders").value || 0),
+          pendingAdvance: Number(document.getElementById("nAdvance").value || 0)
         };
-        safeWrite(STATS_KEY, stats);
-        render();
+        write(K_STATS, stats);
+        draw();
         alert("Saved!");
       });
 
-      document.getElementById("riderForm").addEventListener("submit", function (e) {
+      document.getElementById("addRiderForm").addEventListener("submit", function (e) {
         e.preventDefault();
-        const name = document.getElementById("rName").value.trim();
-        const phone = document.getElementById("rPhone").value.trim();
-        const status = document.getElementById("rStatus").value;
-        if (!name || !phone) return;
-
-        riders.unshift({ name: name, phone: phone, status: status });
-        safeWrite(RIDERS_KEY, riders);
+        riders.unshift({
+          name: document.getElementById("rName").value.trim(),
+          phone: document.getElementById("rPhone").value.trim(),
+          bike: document.getElementById("rBike").value.trim(),
+          status: document.getElementById("rStatus").value
+        });
+        write(K_RIDERS, riders);
         e.target.reset();
-        render();
+        draw();
         alert("Rider added!");
       });
 
-      const existing = safeRead(SESSION_KEY, null);
-      if (existing && existing.user === "anwanaltaqy") {
-        openApp(existing);
-      }
+      const saved = read(K_USER, null);
+      if (saved && saved.user === "anwanaltaqy") enter(saved);
     })();
   </script>
 </body>
