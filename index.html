@@ -30,14 +30,21 @@
     .form-grid label { display: block; font-size: 12px; color: #cbd5e1; margin-bottom: 4px; }
     input, select, textarea { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 14px; }
 
+    .gear-box { background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 12px; margin-bottom: 12px; }
+    .gear-box h4 { font-size: 13px; color: #cbd5e1; margin-bottom: 10px; }
+    .gear-checks { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 12px; }
+    .gear-check { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; cursor: pointer; }
+    .gear-check input[type="checkbox"] { width: auto; cursor: pointer; }
+
     .btn-save { background: #16a34a; color: #fff; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: bold; }
     .btn-save:hover { background: #15803d; }
     .btn-sec { background: #334155; color: #fff; border: none; padding: 7px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; }
     .btn-warn { background: #d97706; color: #fff; border: none; padding: 7px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; }
+    .btn-del { background: #991b1b; color: #fff; border: none; padding: 7px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; }
     .actions { display: flex; gap: 6px; flex-wrap: wrap; }
 
     .search-row { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
-    .search-row input { flex: 1; min-width: 220px; }
+    .search-row input, .search-row select { flex: 1; min-width: 170px; }
 
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
@@ -49,6 +56,7 @@
 
     .profile-box { display: none; border: 1px solid #475569; background: #0f172a; padding: 16px; border-radius: 10px; margin-top: 16px; }
     .doc-preview { max-width: 160px; max-height: 120px; border-radius: 6px; border: 1px solid #475569; margin-top: 6px; display: block; }
+    .gear-summary { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 12px; margin-top: 10px; font-size: 13px; line-height: 1.6; }
   </style>
 </head>
 <body>
@@ -64,6 +72,7 @@
       <button id="tabDash" class="nav-btn active" type="button">Dashboard</button>
       <button id="tabRiders" class="nav-btn" type="button">Riders</button>
       <button id="tabAddRider" class="nav-btn" type="button">Add New Rider</button>
+      <button id="tabOrders" class="nav-btn" type="button">Daily Orders</button>
     </div>
 
     <div id="dashPage">
@@ -88,7 +97,7 @@
           <div><label>Total Bikes</label><input id="iTotalBikes" type="number" min="0" /></div>
           <div><label>Available Bikes</label><input id="iAvailBikes" type="number" min="0" /></div>
           <div><label>Maintenance Bikes</label><input id="iMaintBikes" type="number" min="0" /></div>
-          <div><label>Today's Orders</label><input id="iTodayOrders" type="number" min="0" /></div>
+          <div><label>Today's Orders (Manual Override)</label><input id="iTodayOrders" type="number" min="0" /></div>
           <div><label>Daily Performance (%)</label><input id="iDailyPerf" type="number" min="0" max="100" /></div>
           <div><label>Pending Advance (SAR)</label><input id="iPendingAdv" type="number" min="0" /></div>
         </div>
@@ -123,6 +132,7 @@
         <div id="profileBox" class="profile-box">
           <h3 id="profTitle">Rider Profile</h3>
           <div id="profDetails" class="form-grid"></div>
+          <div id="profGear" class="gear-summary"></div>
           <div id="profDocs" class="form-grid"></div>
           <div class="actions" style="margin-top:12px;">
             <button id="editSelectedBtn" class="btn-warn" type="button">Edit Rider</button>
@@ -160,6 +170,25 @@
             <div><label>Iqama Photo Upload</label><input id="rIqamaPhoto" type="file" accept="image/*" /></div>
             <div><label>Driving License Photo Upload</label><input id="rLicensePhoto" type="file" accept="image/*" /></div>
           </div>
+
+          <div class="gear-box">
+            <h4>Uniform & Safety Gear (First Issue & Re-Issue Tracking)</h4>
+            <div class="gear-checks">
+              <label class="gear-check"><input id="gHelmet" type="checkbox" /> Helmet</label>
+              <label class="gear-check"><input id="gTshirt" type="checkbox" /> T-Shirt</label>
+              <label class="gear-check"><input id="gTrouser" type="checkbox" /> Trouser</label>
+              <label class="gear-check"><input id="gShoes" type="checkbox" /> Safety Shoes (Paun)</label>
+              <label class="gear-check"><input id="gArmJacket" type="checkbox" /> Arm / Safety Jacket (Bazu)</label>
+              <label class="gear-check"><input id="gGloves" type="checkbox" /> Safety Gloves</label>
+            </div>
+            <div class="form-grid" style="margin-bottom:0;">
+              <div><label>First Issued Date</label><input id="rGearFirstDate" type="date" /></div>
+              <div><label>Re-Issued Date (Dubara Kab Li)</label><input id="rGearReissueDate" type="date" /></div>
+              <div><label>Re-Issued Item (Kya Dubara Li)</label><input id="rGearReissueItem" type="text" placeholder="e.g. Helmet, Shoes, Gloves..." /></div>
+              <div><label>Uniform / Re-Issue Notes</label><input id="rGearNotes" type="text" placeholder="e.g. Old shoes worn out, new helmet given..." /></div>
+            </div>
+          </div>
+
           <div style="margin-bottom:12px;">
             <label style="display:block;font-size:12px;color:#cbd5e1;margin-bottom:4px;">Remarks</label>
             <textarea id="rRemarks" rows="2"></textarea>
@@ -171,11 +200,74 @@
         </form>
       </div>
     </div>
+
+    <div id="ordersPage" style="display:none;">
+      <div class="panel">
+        <h3>Fast Daily Order Entry (WhatsApp Screenshot Entry)</h3>
+        <form id="orderForm">
+          <div class="form-grid">
+            <div><label>Date *</label><input id="oDate" type="date" required /></div>
+            <div>
+              <label>Rider *</label>
+              <select id="oRiderSelect" required>
+                <option value="">-- Select or type below --</option>
+              </select>
+            </div>
+            <div><label>Rider ID / Name (If not in list)</label><input id="oRiderManual" type="text" placeholder="e.g. R-101 Ali" /></div>
+            <div><label>Batch / Associated Group</label><input id="oBatch" type="text" placeholder="e.g. Batch A / Store 1" /></div>
+            <div><label>Orders Count *</label><input id="oCount" type="number" min="0" placeholder="Enter orders" required /></div>
+          </div>
+          <button type="submit" class="btn-save">Save Order</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h3>Batch & Associated Orders Summary (Total Orders)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Batch / Associated Group</th>
+                <th>Entries</th>
+                <th>Total Orders</th>
+              </tr>
+            </thead>
+            <tbody id="batchSummaryBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Check Orders by Rider & Date</h3>
+        <div class="search-row">
+          <input id="filterOrderDate" type="date" />
+          <input id="filterOrderRider" type="text" placeholder="Filter by Rider ID, Name, or Batch..." />
+          <button id="todayOrdersBtn" class="btn-sec" type="button">Today</button>
+          <button id="allOrdersBtn" class="btn-sec" type="button">Show All</button>
+        </div>
+        <div id="filteredTotalBar" style="margin-bottom:10px;font-size:13px;color:#86efac;font-weight:bold;">Filtered Total Orders: 0</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Rider</th>
+                <th>Batch / Associated</th>
+                <th>Orders</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script>
     const STATS_KEY = 'aat_rms_dashboard_v1';
     const RIDERS_KEY = 'aat_rms_riders_v1';
+    const ORDERS_KEY = 'aat_rms_orders_v1';
     let tempIqamaData = '';
     let tempLicenseData = '';
     let selectedRiderId = '';
@@ -183,12 +275,23 @@
     const defaultStats = {
       totalRiders: 0, activeRiders: 0, inactiveRiders: 0,
       totalBikes: 0, availBikes: 0, maintBikes: 0,
-      todayOrders: 0, dailyPerf: 0, pendingAdv: 0
+      todayOrders: 0, todayOrdersManual: false, dailyPerf: 0, pendingAdv: 0
     };
+
+    function todayISO() {
+      const d = new Date();
+      const off = d.getTimezoneOffset();
+      const local = new Date(d.getTime() - off * 60000);
+      return local.toISOString().slice(0, 10);
+    }
 
     function loadStats() {
       try { return { ...defaultStats, ...JSON.parse(localStorage.getItem(STATS_KEY) || '{}') }; }
       catch { return { ...defaultStats }; }
+    }
+
+    function saveStats(s) {
+      localStorage.setItem(STATS_KEY, JSON.stringify(s));
     }
 
     function loadRiders() {
@@ -200,14 +303,31 @@
       localStorage.setItem(RIDERS_KEY, JSON.stringify(list));
     }
 
+    function loadOrders() {
+      try { return JSON.parse(localStorage.getItem(ORDERS_KEY) || '[]'); }
+      catch { return []; }
+    }
+
+    function saveOrders(list) {
+      localStorage.setItem(ORDERS_KEY, JSON.stringify(list));
+    }
+
+    function getTodayOrdersTotal(orders) {
+      const t = todayISO();
+      return orders.filter(o => o.date === t).reduce((sum, o) => sum + (Number(o.count) || 0), 0);
+    }
+
     function refreshDashboard() {
       const s = loadStats();
       const riders = loadRiders();
+      const orders = loadOrders();
       const hasSavedRiders = riders.length > 0;
 
       const totalR = hasSavedRiders ? riders.length : s.totalRiders;
       const activeR = hasSavedRiders ? riders.filter(r => r.status === 'Active').length : s.activeRiders;
       const inactiveR = hasSavedRiders ? riders.filter(r => r.status !== 'Active').length : s.inactiveRiders;
+      const autoToday = getTodayOrdersTotal(orders);
+      const todayO = s.todayOrdersManual ? s.todayOrders : (orders.length ? autoToday : s.todayOrders);
 
       vTotalRiders.textContent = totalR;
       vActiveRiders.textContent = activeR;
@@ -215,7 +335,7 @@
       vTotalBikes.textContent = s.totalBikes;
       vAvailBikes.textContent = s.availBikes;
       vMaintBikes.textContent = s.maintBikes;
-      vTodayOrders.textContent = s.todayOrders;
+      vTodayOrders.textContent = todayO;
       vDailyPerf.textContent = s.dailyPerf + '%';
       vPendingAdv.textContent = s.pendingAdv + ' SAR';
 
@@ -225,18 +345,28 @@
       iTotalBikes.value = s.totalBikes;
       iAvailBikes.value = s.availBikes;
       iMaintBikes.value = s.maintBikes;
-      iTodayOrders.value = s.todayOrders;
+      iTodayOrders.value = todayO;
       iDailyPerf.value = s.dailyPerf;
       iPendingAdv.value = s.pendingAdv;
+    }
+
+    function populateRiderDropdown() {
+      const riders = loadRiders();
+      const cur = oRiderSelect.value;
+      oRiderSelect.innerHTML = '<option value="">-- Select Rider --</option>' +
+        riders.map(r => `<option value="${r.id} - ${r.name}">${r.id} - ${r.name}${r.store ? ' (' + r.store + ')' : ''}</option>`).join('');
+      if (cur) oRiderSelect.value = cur;
     }
 
     function switchPage(page) {
       dashPage.style.display = page === 'dash' ? 'block' : 'none';
       ridersPage.style.display = page === 'riders' ? 'block' : 'none';
       addRiderPage.style.display = page === 'add' ? 'block' : 'none';
+      ordersPage.style.display = page === 'orders' ? 'block' : 'none';
       tabDash.classList.toggle('active', page === 'dash');
       tabRiders.classList.toggle('active', page === 'riders');
       tabAddRider.classList.toggle('active', page === 'add');
+      tabOrders.classList.toggle('active', page === 'orders');
     }
 
     function fileToBase64(fileInput, cb) {
@@ -245,6 +375,18 @@
       const reader = new FileReader();
       reader.onload = () => cb(reader.result);
       reader.readAsDataURL(f);
+    }
+
+    function getSelectedGearItems(r) {
+      const g = r.gear || {};
+      const items = [];
+      if (g.helmet) items.push('Helmet');
+      if (g.tshirt) items.push('T-Shirt');
+      if (g.trouser) items.push('Trouser');
+      if (g.shoes) items.push('Safety Shoes (Paun)');
+      if (g.armJacket) items.push('Arm / Safety Jacket (Bazu)');
+      if (g.gloves) items.push('Safety Gloves');
+      return items;
     }
 
     function renderRidersTable(filterText) {
@@ -285,6 +427,9 @@
       const r = loadRiders().find(x => x.id === id);
       if (!r) return;
       selectedRiderId = id;
+      const g = r.gear || {};
+      const itemsList = getSelectedGearItems(r);
+
       profTitle.textContent = `${r.name} (${r.id})`;
       profDetails.innerHTML = `
         <div><label>Mobile</label><div>${r.mobile || '-'}</div></div>
@@ -294,6 +439,15 @@
         <div><label>Joining / Salary</label><div>${r.joining || '-'} / ${r.salary || 0} SAR</div></div>
         <div><label>Status / Remarks</label><div>${r.status} — ${r.remarks || '-'}</div></div>
       `;
+
+      profGear.innerHTML = `
+        <div><strong>Uniform & Safety Issued:</strong> ${itemsList.length ? itemsList.join(', ') : 'None recorded'}</div>
+        <div><strong>First Issued Date:</strong> ${g.firstDate || '-'}</div>
+        <div><strong>Dubara Li (Re-Issued Item):</strong> ${g.reissueItem || '-'}</div>
+        <div><strong>Dubara Kab Li (Re-Issue Date):</strong> ${g.reissueDate || '-'}</div>
+        <div><strong>Notes:</strong> ${g.notes || '-'}</div>
+      `;
+
       profDocs.innerHTML = `
         <div>
           <label>Iqama Photo</label>
@@ -310,6 +464,7 @@
     window.startEditRider = function (id) {
       const r = loadRiders().find(x => x.id === id);
       if (!r) return;
+      const g = r.gear || {};
       editingOriginalId.value = r.id;
       riderFormTitle.textContent = `Edit Rider — ${r.id}`;
       rId.value = r.id;
@@ -325,6 +480,16 @@
       rSalary.value = r.salary || '';
       rStatus.value = r.status || 'Active';
       rRemarks.value = r.remarks || '';
+      gHelmet.checked = !!g.helmet;
+      gTshirt.checked = !!g.tshirt;
+      gTrouser.checked = !!g.trouser;
+      gShoes.checked = !!g.shoes;
+      gArmJacket.checked = !!g.armJacket;
+      gGloves.checked = !!g.gloves;
+      rGearFirstDate.value = g.firstDate || '';
+      rGearReissueDate.value = g.reissueDate || '';
+      rGearReissueItem.value = g.reissueItem || '';
+      rGearNotes.value = g.notes || '';
       tempIqamaData = r.iqamaPhoto || '';
       tempLicenseData = r.licensePhoto || '';
       switchPage('add');
@@ -377,6 +542,18 @@
         salary: Number(rSalary.value) || 0,
         status: rStatus.value,
         remarks: rRemarks.value.trim(),
+        gear: {
+          helmet: gHelmet.checked,
+          tshirt: gTshirt.checked,
+          trouser: gTrouser.checked,
+          shoes: gShoes.checked,
+          armJacket: gArmJacket.checked,
+          gloves: gGloves.checked,
+          firstDate: rGearFirstDate.value,
+          reissueDate: rGearReissueDate.value,
+          reissueItem: rGearReissueItem.value.trim(),
+          notes: rGearNotes.value.trim()
+        },
         iqamaPhoto: tempIqamaData,
         licensePhoto: tempLicenseData
       };
@@ -390,15 +567,114 @@
 
       saveRiders(riders);
       resetRiderForm();
+      populateRiderDropdown();
       refreshDashboard();
       renderRidersTable('');
       switchPage('riders');
       alert('Rider saved!');
     });
 
+    function renderBatchSummary(orders) {
+      const map = new Map();
+      orders.forEach(o => {
+        const key = (o.batch || 'General / Unassigned').trim();
+        const prev = map.get(key) || { countEntries: 0, totalOrders: 0 };
+        prev.countEntries += 1;
+        prev.totalOrders += Number(o.count) || 0;
+        map.set(key, prev);
+      });
+
+      if (!map.size) {
+        batchSummaryBody.innerHTML = '<tr><td colspan="3" style="color:#94a3b8;">No batch orders recorded yet.</td></tr>';
+        return;
+      }
+
+      batchSummaryBody.innerHTML = Array.from(map.entries()).map(([batchName, info]) => `
+        <tr>
+          <td><strong>${batchName}</strong></td>
+          <td>${info.countEntries}</td>
+          <td><strong>${info.totalOrders}</strong></td>
+        </tr>
+      `).join('');
+    }
+
+    function renderOrdersTable() {
+      const orders = loadOrders();
+      renderBatchSummary(orders);
+
+      const dFilter = filterOrderDate.value;
+      const rFilter = filterOrderRider.value.trim().toLowerCase();
+
+      const filtered = orders.filter(o => {
+        const matchDate = !dFilter || o.date === dFilter;
+        const matchText = !rFilter ||
+          String(o.rider).toLowerCase().includes(rFilter) ||
+          String(o.batch || '').toLowerCase().includes(rFilter);
+        return matchDate && matchText;
+      });
+
+      const totalFiltered = filtered.reduce((sum, o) => sum + (Number(o.count) || 0), 0);
+      filteredTotalBar.textContent = `Filtered Total Orders: ${totalFiltered}`;
+
+      if (!filtered.length) {
+        ordersTableBody.innerHTML = '<tr><td colspan="5" style="color:#94a3b8;">No order records found.</td></tr>';
+        return;
+      }
+
+      ordersTableBody.innerHTML = filtered.slice().reverse().map(o => `
+        <tr>
+          <td>${o.date}</td>
+          <td>${o.rider}</td>
+          <td>${o.batch || 'General / Unassigned'}</td>
+          <td><strong>${o.count}</strong></td>
+          <td><button class="btn-del" type="button" onclick="deleteOrder('${o.id}')">Delete</button></td>
+        </tr>
+      `).join('');
+    }
+
+    window.deleteOrder = function (id) {
+      const next = loadOrders().filter(o => o.id !== id);
+      saveOrders(next);
+      refreshDashboard();
+      renderOrdersTable();
+    };
+
+    orderForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const riderVal = (oRiderManual.value.trim() || oRiderSelect.value.trim());
+      if (!riderVal) {
+        alert('Please select or enter a rider!');
+        return;
+      }
+      const orders = loadOrders();
+      orders.push({
+        id: 'ord_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        date: oDate.value || todayISO(),
+        rider: riderVal,
+        batch: oBatch.value.trim() || 'General / Unassigned',
+        count: Number(oCount.value) || 0
+      });
+      saveOrders(orders);
+
+      const s = loadStats();
+      s.todayOrdersManual = false;
+      saveStats(s);
+
+      oCount.value = '';
+      oRiderManual.value = '';
+      refreshDashboard();
+      renderOrdersTable();
+    });
+
     tabDash.addEventListener('click', () => { refreshDashboard(); switchPage('dash'); });
     tabRiders.addEventListener('click', () => { renderRidersTable(searchRiderInput.value.trim().toLowerCase()); switchPage('riders'); });
     tabAddRider.addEventListener('click', () => { resetRiderForm(); switchPage('add'); });
+    tabOrders.addEventListener('click', () => {
+      populateRiderDropdown();
+      if (!oDate.value) oDate.value = todayISO();
+      renderOrdersTable();
+      switchPage('orders');
+    });
 
     saveStatsBtn.addEventListener('click', function () {
       const updated = {
@@ -409,10 +685,11 @@
         availBikes: Number(iAvailBikes.value) || 0,
         maintBikes: Number(iMaintBikes.value) || 0,
         todayOrders: Number(iTodayOrders.value) || 0,
+        todayOrdersManual: true,
         dailyPerf: Number(iDailyPerf.value) || 0,
         pendingAdv: Number(iPendingAdv.value) || 0
       };
-      localStorage.setItem(STATS_KEY, JSON.stringify(updated));
+      saveStats(updated);
       refreshDashboard();
       alert('Dashboard saved!');
     });
@@ -424,7 +701,15 @@
     toggleStatusSelectedBtn.addEventListener('click', () => { if (selectedRiderId) toggleRiderStatus(selectedRiderId); });
     closeProfileBtn.addEventListener('click', () => { profileBox.style.display = 'none'; });
 
+    filterOrderDate.addEventListener('change', renderOrdersTable);
+    filterOrderRider.addEventListener('input', renderOrdersTable);
+    todayOrdersBtn.addEventListener('click', () => { filterOrderDate.value = todayISO(); renderOrdersTable(); });
+    allOrdersBtn.addEventListener('click', () => { filterOrderDate.value = ''; filterOrderRider.value = ''; renderOrdersTable(); });
+
+    oDate.value = todayISO();
+    populateRiderDropdown();
     refreshDashboard();
+    renderOrdersTable();
   </script>
 </body>
 </html>
