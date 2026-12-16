@@ -28,29 +28,53 @@
       border: 1px solid #334155;
     }
 
+    /* Main Content on Left/Center + All Sections Menu on Right Side */
     .layout {
       display: flex;
-      min-height: calc(100vh - 54px);
+      align-items: flex-start;
+      gap: 16px;
+      max-width: 1360px;
+      margin: 16px auto;
+      padding: 0 16px;
     }
 
-    aside.sidebar {
-      width: 235px;
+    main.main-view {
+      flex: 1;
+      min-width: 0;
+    }
+
+    aside.right-panel {
+      width: 245px;
       flex-shrink: 0;
       background: #162032;
-      border-right: 1px solid #334155;
+      border: 1px solid #334155;
+      border-radius: 10px;
       padding: 12px 10px;
       display: flex;
       flex-direction: column;
       gap: 6px;
+      position: sticky;
+      top: 14px;
     }
 
-    aside.sidebar button {
+    .right-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #94a3b8;
+      padding: 2px 8px 6px;
+      font-weight: 700;
+      border-bottom: 1px solid #334155;
+      margin-bottom: 2px;
+    }
+
+    aside.right-panel button {
       width: 100%;
       text-align: left;
-      background: transparent;
-      color: #cbd5e1;
-      border: 1px solid transparent;
-      padding: 10px 12px;
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      padding: 9px 11px;
       border-radius: 8px;
       cursor: pointer;
       font-weight: 600;
@@ -60,18 +84,18 @@
       gap: 8px;
     }
 
-    aside.sidebar button:hover {
-      background: #1e293b;
+    aside.right-panel button:hover {
+      background: #273549;
       color: #ffffff;
     }
 
-    aside.sidebar button.active {
-      background: rgba(37, 99, 235, 0.22);
+    aside.right-panel button.active {
+      background: rgba(37, 99, 235, 0.28);
       color: #93c5fd;
-      border-color: rgba(96, 165, 250, 0.45);
+      border-color: #60a5fa;
     }
 
-    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
     .c-dash { background: #38bdf8; }
     .c-rider { background: #34d399; }
     .c-ord { background: #f59e0b; }
@@ -82,16 +106,9 @@
     .c-safe { background: #2dd4bf; }
     .c-store { background: #fb7185; }
 
-    main.desktop-view {
-      flex: 1;
-      padding: 20px;
-      max-width: 1260px;
-      width: 100%;
-    }
-
     .cards {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
       gap: 10px;
       margin-bottom: 16px;
     }
@@ -182,16 +199,12 @@
     .err { color: #f87171; font-size: 13px; min-height: 18px; }
     .tag { font-size: 12px; color: #94a3b8; margin-left: 8px; }
 
-    @media (max-width: 760px) {
+    @media (max-width: 860px) {
       .layout { flex-direction: column; }
-      aside.sidebar {
+      aside.right-panel {
         width: 100%;
-        flex-direction: row;
-        overflow-x: auto;
-        border-right: none;
-        border-bottom: 1px solid #334155;
+        position: static;
       }
-      aside.sidebar button { width: auto; white-space: nowrap; }
     }
   </style>
 </head>
@@ -199,7 +212,7 @@
   <header>
     <div>
       <strong>ANWAN AL TAQY LOGISTICS</strong> — Operations Portal
-      <span id="syncTag" class="tag">(Working Build)</span>
+      <span id="syncTag" class="tag">(Right Panel Active)</span>
     </div>
     <div id="topBar" class="hidden">
       <span id="userLabel"></span>
@@ -228,39 +241,28 @@
   </div>
 
   <div id="appScreen" class="layout hidden">
-    <aside class="sidebar" id="sideMenu">
-      <button type="button" class="active" data-page="pageDashboard"><span class="dot c-dash"></span>Dashboard</button>
-      <button type="button" data-page="pageRiders"><span class="dot c-rider"></span>Riders & Details</button>
-      <button type="button" data-page="pageOrders"><span class="dot c-ord"></span>Orders (Daily/Batch/Assoc)</button>
-      <button type="button" data-page="pageAdvance"><span class="dot c-adv"></span>Advance & Dates</button>
-      <button type="button" data-page="pageIdIqama"><span class="dot c-iqama"></span>ID & Iqama</button>
-      <button type="button" data-page="pageBikes"><span class="dot c-bike"></span>Bikes & Maintenance</button>
-      <button type="button" data-page="pageUniforms"><span class="dot c-uni"></span>Uniforms</button>
-      <button type="button" data-page="pageSafeties"><span class="dot c-safe"></span>Safeties</button>
-      <button type="button" data-page="pageStore"><span class="dot c-store"></span>Rider Store</button>
-    </aside>
+    <main class="main-view">
+      <!-- Top Summary Cards Always Visible Above Active Section -->
+      <div class="cards">
+        <div class="card t-rider"><small>Total Riders</small><strong id="kRiders">0</strong></div>
+        <div class="card t-ord"><small>Today's Total Orders</small><strong id="kTodayTotalOrders">0</strong></div>
+        <div class="card t-ord"><small>Today's Batch Orders</small><strong id="kTodayBatch">0</strong></div>
+        <div class="card t-ord"><small>Today's Associate Orders</small><strong id="kTodayAssoc">0</strong></div>
+        <div class="card t-adv"><small>Total Advance Given</small><strong id="kAdvanceTotal">0 SAR</strong></div>
+        <div class="card t-bike"><small>Total Bikes</small><strong id="kBikes">0</strong></div>
+        <div class="card t-bike"><small>Bike Maintenances</small><strong id="kMaintCount">0</strong></div>
+        <div class="card t-iqama"><small>ID & Iqama Saved</small><strong id="kIqama">0</strong></div>
+        <div class="card t-uni"><small>Uniforms</small><strong id="kUniforms">0</strong></div>
+        <div class="card t-safe"><small>Safeties</small><strong id="kSafeties">0</strong></div>
+        <div class="card t-store"><small>Store Total (SAR)</small><strong id="kStore">0 SAR</strong></div>
+      </div>
 
-    <main class="desktop-view">
       <!-- 1. Dashboard -->
       <section id="pageDashboard" class="page-panel">
-        <div class="cards">
-          <div class="card t-rider"><small>Total Riders</small><strong id="kRiders">0</strong></div>
-          <div class="card t-ord"><small>Today's Total Orders</small><strong id="kTodayTotalOrders">0</strong></div>
-          <div class="card t-ord"><small>Today's Batch Orders</small><strong id="kTodayBatch">0</strong></div>
-          <div class="card t-ord"><small>Today's Associate Orders</small><strong id="kTodayAssoc">0</strong></div>
-          <div class="card t-adv"><small>Total Advance Given</small><strong id="kAdvanceTotal">0 SAR</strong></div>
-          <div class="card t-bike"><small>Total Bikes</small><strong id="kBikes">0</strong></div>
-          <div class="card t-bike"><small>Bike Maintenances</small><strong id="kMaintCount">0</strong></div>
-          <div class="card t-iqama"><small>ID & Iqama Saved</small><strong id="kIqama">0</strong></div>
-          <div class="card t-uni"><small>Uniforms</small><strong id="kUniforms">0</strong></div>
-          <div class="card t-safe"><small>Safeties</small><strong id="kSafeties">0</strong></div>
-          <div class="card t-store"><small>Store Total (SAR)</small><strong id="kStore">0 SAR</strong></div>
-        </div>
-
         <div class="panel" style="border-left:4px solid #38bdf8;">
-          <h3>Operations Summary</h3>
-          <p style="color:#94a3b8;margin:0;font-size:14px;">
-            Left sidebar se kisi bhi section par click karein: <strong>Orders (Daily/Batch/Assoc)</strong> mein date aur rider ke hisaab se orders add/dekhein, <strong>Advance & Dates</strong> mein date aur amount save karein, aur <strong>Riders & Details</strong> mein rider ki bike number aur maintenance count dekhein.
+          <h3>Dashboard Overview</h3>
+          <p style="color:#cbd5e1;margin:0;font-size:14px;">
+            Right side panel mein saare sections samne nazar aa rahe hain. Jis par click karoge, wahi section yahin samne khul jaye ga.
           </p>
         </div>
       </section>
@@ -561,12 +563,26 @@
         </div>
       </section>
     </main>
+
+    <!-- Right Side Panel: Sab Sections Samne Dikhein -->
+    <aside class="right-panel" id="rightMenu">
+      <div class="right-title">All Sections (Right Side)</div>
+      <button type="button" class="active" data-page="pageDashboard"><span class="dot c-dash"></span>Dashboard</button>
+      <button type="button" data-page="pageRiders"><span class="dot c-rider"></span>Riders & Details</button>
+      <button type="button" data-page="pageOrders"><span class="dot c-ord"></span>Orders (Daily/Batch/Assoc)</button>
+      <button type="button" data-page="pageAdvance"><span class="dot c-adv"></span>Advance & Dates</button>
+      <button type="button" data-page="pageIdIqama"><span class="dot c-iqama"></span>ID & Iqama</button>
+      <button type="button" data-page="pageBikes"><span class="dot c-bike"></span>Bikes & Maintenance</button>
+      <button type="button" data-page="pageUniforms"><span class="dot c-uni"></span>Uniforms</button>
+      <button type="button" data-page="pageSafeties"><span class="dot c-safe"></span>Safeties</button>
+      <button type="button" data-page="pageStore"><span class="dot c-store"></span>Rider Store</button>
+    </aside>
   </div>
 
   <script>
     (function () {
-      const DATA_KEY = "aal_working_build_data_v2";
-      const AUTH_KEY = "aal_working_build_auth_v2";
+      const DATA_KEY = "aal_right_panel_data_v1";
+      const AUTH_KEY = "aal_right_panel_auth_v1";
 
       function todayIso() {
         const d = new Date();
@@ -688,134 +704,4 @@
         if (!r) return;
 
         const bikeObj = data.bikes.find(
-          b => (b.riderId || "").trim().toLowerCase() === (r.riderId || "").trim().toLowerCase() ||
-               (r.bikeNum && (b.number || "").trim().toLowerCase() === r.bikeNum.trim().toLowerCase())
-        );
-        const bikeNumber = r.bikeNum || (bikeObj ? bikeObj.number : "Not Assigned");
-        const maintCount = getBikeMaintCount(bikeNumber, r.riderId);
-        const advTotal = getRiderAdvanceTotal(r.riderId, r.name);
-        const riderOrderRows = data.orders.filter(
-          o => (o.riderId || "").trim().toLowerCase() === (r.riderId || "").trim().toLowerCase()
-        );
-        const riderOrdersSum = riderOrderRows.reduce(
-          (s, o) => s + Number(o.daily || 0) + Number(o.batch || 0) + Number(o.assoc || 0),
-          0
-        );
-
-        box.innerHTML =
-          `<div><strong>Rider:</strong> ${r.name} (${r.riderId}) | <strong>Phone:</strong> ${r.phone} | <strong>Status:</strong> ${r.status}</div>` +
-          `<div style="margin-top:6px;"><strong>Bike Number:</strong> ${bikeNumber} | <strong>Bike Maintenance Karwai:</strong> ${maintCount} dafa</div>` +
-          `<div style="margin-top:6px;"><strong>Total Advance Liya:</strong> ${advTotal} SAR | <strong>Total Orders Recorded:</strong> ${riderOrdersSum}</div>`;
-      }
-
-      function render() {
-        const today = todayIso();
-        const todayOrdersList = data.orders.filter(o => o.date === today);
-        const todayBatch = todayOrdersList.reduce((s, o) => s + Number(o.batch || 0), 0);
-        const todayAssoc = todayOrdersList.reduce((s, o) => s + Number(o.assoc || 0), 0);
-        const todayTotal = todayOrdersList.reduce(
-          (s, o) => s + Number(o.daily || 0) + Number(o.batch || 0) + Number(o.assoc || 0),
-          0
-        );
-
-        const advSum = data.advances.reduce((s, a) => s + Number(a.amount || 0), 0);
-        const storeSum = data.store.reduce((s, item) => s + Number(item.amount || 0), 0);
-
-        document.getElementById("kRiders").textContent = data.riders.length;
-        document.getElementById("kTodayTotalOrders").textContent = todayTotal;
-        document.getElementById("kTodayBatch").textContent = todayBatch;
-        document.getElementById("kTodayAssoc").textContent = todayAssoc;
-        document.getElementById("kAdvanceTotal").textContent = `${advSum} SAR`;
-        document.getElementById("kBikes").textContent = data.bikes.length;
-        document.getElementById("kMaintCount").textContent = data.maintenances.length;
-        document.getElementById("kIqama").textContent = data.iqamas.length;
-        document.getElementById("kUniforms").textContent = data.uniforms.length;
-        document.getElementById("kSafeties").textContent = data.safeties.length;
-        document.getElementById("kStore").textContent = `${storeSum} SAR`;
-
-        const tbR = document.getElementById("tbRiders");
-        tbR.innerHTML = "";
-        data.riders.forEach((r, idx) => {
-          const bikeObj = data.bikes.find(
-            b => (b.riderId || "").trim().toLowerCase() === (r.riderId || "").trim().toLowerCase()
-          );
-          const bikeNo = r.bikeNum || (bikeObj ? bikeObj.number : "-");
-          const mCount = getBikeMaintCount(bikeNo, r.riderId);
-          const aSum = getRiderAdvanceTotal(r.riderId, r.name);
-
-          const row = document.createElement("tr");
-          row.appendChild(td(r.riderId));
-          row.appendChild(td(r.name));
-          row.appendChild(td(r.phone));
-          row.appendChild(td(r.store));
-          row.appendChild(td(bikeNo));
-          row.appendChild(td(`${mCount} dafa`));
-          row.appendChild(td(`${aSum} SAR`));
-          row.appendChild(td(r.status));
-          row.appendChild(delTd("riders", idx));
-          tbR.appendChild(row);
-        });
-
-        const fRider = (document.getElementById("fOrderRider")?.value || "").trim().toLowerCase();
-        const fDate = document.getElementById("fOrderDate")?.value || "";
-        const tbO = document.getElementById("tbOrders");
-        tbO.innerHTML = "";
-        data.orders.forEach((o, idx) => {
-          const matchesRider =
-            !fRider ||
-            (o.riderId || "").toLowerCase().includes(fRider) ||
-            (o.riderName || "").toLowerCase().includes(fRider);
-          const matchesDate = !fDate || o.date === fDate;
-          if (!matchesRider || !matchesDate) return;
-
-          const dVal = Number(o.daily || 0);
-          const bVal = Number(o.batch || 0);
-          const aVal = Number(o.assoc || 0);
-
-          const row = document.createElement("tr");
-          row.appendChild(td(o.date));
-          row.appendChild(td(o.riderId));
-          row.appendChild(td(o.riderName));
-          row.appendChild(td(dVal));
-          row.appendChild(td(bVal));
-          row.appendChild(td(aVal));
-          row.appendChild(td(dVal + bVal + aVal));
-          row.appendChild(delTd("orders", idx));
-          tbO.appendChild(row);
-        });
-
-        const tbA = document.getElementById("tbAdvance");
-        tbA.innerHTML = "";
-        data.advances.forEach((a, idx) => {
-          const row = document.createElement("tr");
-          row.appendChild(td(a.date));
-          row.appendChild(td(a.riderId));
-          row.appendChild(td(a.riderName));
-          row.appendChild(td(`${Number(a.amount || 0)} SAR`));
-          row.appendChild(td(a.note));
-          row.appendChild(delTd("advances", idx));
-          tbA.appendChild(row);
-        });
-
-        const tbIq = document.getElementById("tbIqama");
-        tbIq.innerHTML = "";
-        data.iqamas.forEach((q, idx) => {
-          const row = document.createElement("tr");
-          row.appendChild(td(q.riderId));
-          row.appendChild(td(q.name));
-          row.appendChild(td(q.idNo));
-          row.appendChild(td(q.iqamaNo));
-          row.appendChild(td(q.expiry));
-          row.appendChild(td(q.license));
-          row.appendChild(delTd("iqamas", idx));
-          tbIq.appendChild(row);
-        });
-
-        const tbB = document.getElementById("tbBikes");
-        tbB.innerHTML = "";
-        data.bikes.forEach((b, idx) => {
-          const mCount = getBikeMaintCount(b.number, b.riderId);
-          const row = document.createElement("tr");
-          row.appendChild(td(b.number));
-          row.appendChild(td(b.model));
-          row.appendChild(td(b
+          b => (b.riderId || "").
