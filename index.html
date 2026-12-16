@@ -1,43 +1,634 @@
-<div id="bikesAddonBox" style="max-width:1080px;margin:16px auto;padding:16px;background:#1e293b;color:#f8fafc;border:1px solid #334155;border-radius:10px;font-family:Arial,sans-serif;">
-  <h3 style="margin-top:0;">Bikes (Step 1)</h3>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-    <input id="stepBikeNum" type="text" placeholder="Bike Number" style="padding:8px;border-radius:6px;border:1px solid #475569;background:#0f172a;color:#fff;" />
-    <input id="stepBikeRider" type="text" placeholder="Rider Name" style="padding:8px;border-radius:6px;border:1px solid #475569;background:#0f172a;color:#fff;" />
-    <button id="stepAddBikeBtn" type="button" style="padding:8px 14px;border:none;border-radius:6px;background:#2563eb;color:#fff;font-weight:600;cursor:pointer;">Add Bike</button>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anwan Al Taqy Logistics — Operations Dashboard</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, sans-serif; background: #0f172a; color: #f8fafc; }
+
+    header {
+      background: #1e293b;
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1px solid #334155;
+    }
+
+    .login-box {
+      max-width: 390px;
+      margin: 55px auto;
+      background: #1e293b;
+      padding: 22px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+    }
+
+    /* Left Sidebar + Desktop Content Layout */
+    .layout {
+      display: flex;
+      min-height: calc(100vh - 54px);
+    }
+
+    aside.sidebar {
+      width: 230px;
+      flex-shrink: 0;
+      background: #162032;
+      border-right: 1px solid #334155;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    aside.sidebar button {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      color: #cbd5e1;
+      border: 1px solid transparent;
+      padding: 10px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    aside.sidebar button:hover {
+      background: #1e293b;
+      color: #ffffff;
+    }
+
+    aside.sidebar button.active {
+      background: rgba(37, 99, 235, 0.22);
+      color: #93c5fd;
+      border-color: rgba(96, 165, 250, 0.45);
+    }
+
+    /* Soft colour accents per module */
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .c-dash { background: #38bdf8; }
+    .c-rider { background: #34d399; }
+    .c-bike { background: #fbbf24; }
+    .c-uni { background: #a78bfa; }
+    .c-safe { background: #2dd4bf; }
+    .c-store { background: #fb7185; }
+
+    main.desktop-view {
+      flex: 1;
+      padding: 20px;
+      max-width: 1200px;
+      width: 100%;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .card, .panel {
+      background: #1e293b;
+      padding: 16px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      margin-bottom: 16px;
+    }
+
+    .card.t-dash { border-top: 3px solid #38bdf8; }
+    .card.t-rider { border-top: 3px solid #34d399; }
+    .card.t-bike { border-top: 3px solid #fbbf24; }
+    .card.t-uni { border-top: 3px solid #a78bfa; }
+    .card.t-safe { border-top: 3px solid #2dd4bf; }
+    .card.t-store { border-top: 3px solid #fb7185; }
+
+    .card small { color: #94a3b8; display: block; margin-bottom: 5px; }
+    .card strong { font-size: 19px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 10px; }
+    label { display: block; font-size: 13px; color: #cbd5e1; margin-bottom: 4px; }
+    input, select {
+      width: 100%;
+      padding: 9px 10px;
+      margin-bottom: 10px;
+      border-radius: 6px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #fff;
+    }
+
+    button.btn {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    button.sec {
+      background: #475569;
+      color: #fff;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    button.del {
+      background: #dc2626;
+      color: #fff;
+      border: none;
+      padding: 5px 9px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th, td { border-bottom: 1px solid #334155; padding: 8px; text-align: left; font-size: 13px; }
+    .hidden { display: none; }
+    .err { color: #f87171; font-size: 13px; min-height: 18px; }
+    .tag { font-size: 12px; color: #94a3b8; margin-left: 8px; }
+
+    @media (max-width: 760px) {
+      .layout { flex-direction: column; }
+      aside.sidebar {
+        width: 100%;
+        flex-direction: row;
+        overflow-x: auto;
+        border-right: none;
+        border-bottom: 1px solid #334155;
+      }
+      aside.sidebar button { width: auto; white-space: nowrap; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <strong>ANWAN AL TAQY LOGISTICS</strong> — Operations Portal
+      <span id="syncTag" class="tag">(Local Mode)</span>
+    </div>
+    <div id="topBar" class="hidden">
+      <span id="userLabel"></span>
+      <button id="logoutBtn" class="sec" type="button">Logout</button>
+    </div>
+  </header>
+
+  <div id="loginScreen" class="login-box">
+    <h3>Portal Login</h3>
+    <form id="loginForm">
+      <label for="roleSel">Role</label>
+      <select id="roleSel">
+        <option value="Super Admin">Super Admin</option>
+        <option value="Boss">Boss</option>
+      </select>
+
+      <label for="userInp">Username</label>
+      <input id="userInp" type="text" placeholder="anwanaltaqy" required />
+
+      <label for="passInp">Password</label>
+      <input id="passInp" type="password" placeholder="Password" required />
+
+      <button type="submit" class="btn" style="width:100%;">Login</button>
+    </form>
+    <p id="errMsg" class="err"></p>
   </div>
-  <ul id="stepBikeList" style="margin:0;padding-left:18px;"></ul>
-</div>
 
-<script>
-  (function () {
-    const key = "aal_step1_bikes";
-    let list = [];
-    try { list = JSON.parse(localStorage.getItem(key) || "[]"); } catch (_) {}
+  <div id="appScreen" class="layout hidden">
+    <aside class="sidebar" id="sideMenu">
+      <button type="button" class="active" data-page="pageDashboard"><span class="dot c-dash"></span>Dashboard</button>
+      <button type="button" data-page="pageRiders"><span class="dot c-rider"></span>Riders, ID & Iqama</button>
+      <button type="button" data-page="pageBikes"><span class="dot c-bike"></span>Bikes</button>
+      <button type="button" data-page="pageUniforms"><span class="dot c-uni"></span>Uniforms</button>
+      <button type="button" data-page="pageSafeties"><span class="dot c-safe"></span>Safeties</button>
+      <button type="button" data-page="pageStore"><span class="dot c-store"></span>Rider Store</button>
+    </aside>
 
-    function drawBikes() {
-      const ul = document.getElementById("stepBikeList");
-      if (!ul) return;
-      ul.innerHTML = "";
-      list.forEach((b) => {
-        const li = document.createElement("li");
-        li.textContent = `${b.num} — ${b.rider || "Unassigned"}`;
-        ul.appendChild(li);
+    <main class="desktop-view">
+      <!-- 1. Dashboard -->
+      <section id="pageDashboard" class="page-panel">
+        <div class="cards">
+          <div class="card t-rider"><small>Total Riders</small><strong id="kRiders">0</strong></div>
+          <div class="card t-rider"><small>Active Riders</small><strong id="kActive">0</strong></div>
+          <div class="card t-bike"><small>Total Bikes</small><strong id="kBikes">0</strong></div>
+          <div class="card t-rider"><small>Iqama Saved</small><strong id="kIqama">0</strong></div>
+          <div class="card t-uni"><small>Uniforms</small><strong id="kUniforms">0</strong></div>
+          <div class="card t-safe"><small>Safeties</small><strong id="kSafeties">0</strong></div>
+          <div class="card t-store"><small>Store Total (SAR)</small><strong id="kStore">0 SAR</strong></div>
+          <div class="card t-dash"><small>Today's Orders</small><strong id="kOrders">0</strong></div>
+          <div class="card t-dash"><small>Pending Advance</small><strong id="kAdvance">0 SAR</strong></div>
+        </div>
+
+        <div class="panel" style="border-left:4px solid #38bdf8;">
+          <h3>Quick Dashboard Numbers</h3>
+          <div class="grid-3">
+            <div>
+              <label for="dOrders">Today's Orders</label>
+              <input id="dOrders" type="number" placeholder="0" />
+            </div>
+            <div>
+              <label for="dAdvance">Pending Advance (SAR)</label>
+              <input id="dAdvance" type="number" placeholder="0" />
+            </div>
+          </div>
+          <button id="saveDashBtn" class="btn" type="button">Save Dashboard</button>
+        </div>
+      </section>
+
+      <!-- 2. Riders, ID & Iqama -->
+      <section id="pageRiders" class="page-panel hidden">
+        <div class="panel" style="border-left:4px solid #34d399;">
+          <h3>Riders, ID & Iqama</h3>
+          <form id="riderForm">
+            <div class="grid-3">
+              <div><label>Rider Name</label><input id="rName" type="text" placeholder="Rider Name" required /></div>
+              <div><label>Phone Number</label><input id="rPhone" type="text" placeholder="Phone Number" required /></div>
+              <div><label>ID Number</label><input id="rId" type="text" placeholder="ID Number" /></div>
+              <div><label>Iqama Number</label><input id="rIqama" type="text" placeholder="Iqama Number" /></div>
+              <div><label>Iqama Expiry</label><input id="rExpiry" type="date" /></div>
+              <div>
+                <label>Status</label>
+                <select id="rStatus"><option value="Active">Active</option><option value="Inactive">Inactive</option></select>
+              </div>
+            </div>
+            <button type="submit" class="btn">Add Rider</button>
+          </form>
+
+          <table>
+            <thead>
+              <tr><th>Name</th><th>Phone</th><th>ID</th><th>Iqama</th><th>Expiry</th><th>Status</th><th>Action</th></tr>
+            </thead>
+            <tbody id="tbRiders"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 3. Bikes -->
+      <section id="pageBikes" class="page-panel hidden">
+        <div class="panel" style="border-left:4px solid #fbbf24;">
+          <h3>Bikes</h3>
+          <form id="bikeForm">
+            <div class="grid-3">
+              <div><label>Bike Number</label><input id="bNum" type="text" placeholder="Bike Number" required /></div>
+              <div><label>Rider Name</label><input id="bRider" type="text" placeholder="Assigned Rider" /></div>
+              <div>
+                <label>Status</label>
+                <select id="bStatus"><option value="Working">Working</option><option value="Free">Free</option><option value="Maintenance">Maintenance</option></select>
+              </div>
+              <div><label>Expense (SAR)</label><input id="bExp" type="number" placeholder="0" /></div>
+            </div>
+            <button type="submit" class="btn">Add Bike</button>
+          </form>
+
+          <table>
+            <thead>
+              <tr><th>Bike #</th><th>Rider</th><th>Status</th><th>Expense (SAR)</th><th>Action</th></tr>
+            </thead>
+            <tbody id="tbBikes"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 4. Uniforms -->
+      <section id="pageUniforms" class="page-panel hidden">
+        <div class="panel" style="border-left:4px solid #a78bfa;">
+          <h3>Uniforms</h3>
+          <form id="uniformForm">
+            <div class="grid-3">
+              <div><label>Rider Name</label><input id="uRider" type="text" placeholder="Rider Name" required /></div>
+              <div><label>Uniform Item / Size</label><input id="uItem" type="text" placeholder="Shirt / Jacket (L)" required /></div>
+              <div><label>Quantity</label><input id="uQty" type="number" value="1" min="1" /></div>
+            </div>
+            <button type="submit" class="btn">Add Uniform</button>
+          </form>
+
+          <table>
+            <thead>
+              <tr><th>Rider</th><th>Item / Size</th><th>Qty</th><th>Action</th></tr>
+            </thead>
+            <tbody id="tbUniforms"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 5. Safeties -->
+      <section id="pageSafeties" class="page-panel hidden">
+        <div class="panel" style="border-left:4px solid #2dd4bf;">
+          <h3>Safeties</h3>
+          <form id="safetyForm">
+            <div class="grid-3">
+              <div><label>Rider Name</label><input id="sRider" type="text" placeholder="Rider Name" required /></div>
+              <div><label>Safety Gear</label><input id="sGear" type="text" placeholder="Helmet / Vest / Guard" required /></div>
+              <div>
+                <label>Condition</label>
+                <select id="sCond"><option value="Issued">Issued</option><option value="Good">Good</option><option value="Replace Needed">Replace Needed</option></select>
+              </div>
+            </div>
+            <button type="submit" class="btn">Add Safety</button>
+          </form>
+
+          <table>
+            <thead>
+              <tr><th>Rider</th><th>Safety Gear</th><th>Condition</th><th>Action</th></tr>
+            </thead>
+            <tbody id="tbSafeties"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 6. Rider Store -->
+      <section id="pageStore" class="page-panel hidden">
+        <div class="panel" style="border-left:4px solid #fb7185;">
+          <h3>Rider Store</h3>
+          <form id="storeForm">
+            <div class="grid-3">
+              <div><label>Rider Name</label><input id="stRider" type="text" placeholder="Rider Name" required /></div>
+              <div><label>Item</label><input id="stItem" type="text" placeholder="Store Item" required /></div>
+              <div><label>Amount (SAR)</label><input id="stAmt" type="number" placeholder="0" required /></div>
+            </div>
+            <button type="submit" class="btn">Add Store Entry</button>
+          </form>
+
+          <table>
+            <thead>
+              <tr><th>Rider</th><th>Item</th><th>Amount (SAR)</th><th>Action</th></tr>
+            </thead>
+            <tbody id="tbStore"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const DATA_KEY = "aal_side_desktop_data_v1";
+      const AUTH_KEY = "aal_side_desktop_auth_v1";
+
+      function readJson(k, fb) {
+        try {
+          const raw = localStorage.getItem(k);
+          return raw ? JSON.parse(raw) : fb;
+        } catch (_) {
+          return fb;
+        }
+      }
+
+      function writeJson(k, v) {
+        try {
+          localStorage.setItem(k, JSON.stringify(v));
+        } catch (_) {}
+      }
+
+      const baseData = {
+        orders: 0,
+        advance: 0,
+        riders: [],
+        bikes: [],
+        uniforms: [],
+        safeties: [],
+        store: []
+      };
+
+      let data = Object.assign({}, baseData, readJson(DATA_KEY, {}));
+
+      const loginScreen = document.getElementById("loginScreen");
+      const appScreen = document.getElementById("appScreen");
+      const topBar = document.getElementById("topBar");
+      const userLabel = document.getElementById("userLabel");
+      const errMsg = document.getElementById("errMsg");
+
+      function td(val) {
+        const cell = document.createElement("td");
+        cell.textContent = val == null || val === "" ? "-" : String(val);
+        return cell;
+      }
+
+      function delTd(listKey, idx) {
+        const cell = document.createElement("td");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "del";
+        btn.textContent = "Delete";
+        btn.addEventListener("click", function () {
+          data[listKey].splice(idx, 1);
+          writeJson(DATA_KEY, data);
+          render();
+        });
+        cell.appendChild(btn);
+        return cell;
+      }
+
+      function render() {
+        const activeRiders = data.riders.filter(r => r.status === "Active").length;
+        const iqamaTotal = data.riders.filter(r => r.iqama || r.idNo).length;
+        const storeSum = data.store.reduce((acc, item) => acc + Number(item.amount || 0), 0);
+
+        document.getElementById("kRiders").textContent = data.riders.length;
+        document.getElementById("kActive").textContent = activeRiders;
+        document.getElementById("kBikes").textContent = data.bikes.length;
+        document.getElementById("kIqama").textContent = iqamaTotal;
+        document.getElementById("kUniforms").textContent = data.uniforms.length;
+        document.getElementById("kSafeties").textContent = data.safeties.length;
+        document.getElementById("kStore").textContent = `${storeSum} SAR`;
+        document.getElementById("kOrders").textContent = Number(data.orders || 0);
+        document.getElementById("kAdvance").textContent = `${Number(data.advance || 0)} SAR`;
+
+        const tbR = document.getElementById("tbRiders");
+        tbR.innerHTML = "";
+        data.riders.forEach((r, idx) => {
+          const row = document.createElement("tr");
+          row.appendChild(td(r.name));
+          row.appendChild(td(r.phone));
+          row.appendChild(td(r.idNo));
+          row.appendChild(td(r.iqama));
+          row.appendChild(td(r.expiry));
+          row.appendChild(td(r.status));
+          row.appendChild(delTd("riders", idx));
+          tbR.appendChild(row);
+        });
+
+        const tbB = document.getElementById("tbBikes");
+        tbB.innerHTML = "";
+        data.bikes.forEach((b, idx) => {
+          const row = document.createElement("tr");
+          row.appendChild(td(b.number));
+          row.appendChild(td(b.rider));
+          row.appendChild(td(b.status));
+          row.appendChild(td(`${Number(b.expense || 0)} SAR`));
+          row.appendChild(delTd("bikes", idx));
+          tbB.appendChild(row);
+        });
+
+        const tbU = document.getElementById("tbUniforms");
+        tbU.innerHTML = "";
+        data.uniforms.forEach((u, idx) => {
+          const row = document.createElement("tr");
+          row.appendChild(td(u.rider));
+          row.appendChild(td(u.item));
+          row.appendChild(td(u.qty));
+          row.appendChild(delTd("uniforms", idx));
+          tbU.appendChild(row);
+        });
+
+        const tbSf = document.getElementById("tbSafeties");
+        tbSf.innerHTML = "";
+        data.safeties.forEach((s, idx) => {
+          const row = document.createElement("tr");
+          row.appendChild(td(s.rider));
+          row.appendChild(td(s.gear));
+          row.appendChild(td(s.cond));
+          row.appendChild(delTd("safeties", idx));
+          tbSf.appendChild(row);
+        });
+
+        const tbSt = document.getElementById("tbStore");
+        tbSt.innerHTML = "";
+        data.store.forEach((st, idx) => {
+          const row = document.createElement("tr");
+          row.appendChild(td(st.rider));
+          row.appendChild(td(st.item));
+          row.appendChild(td(`${Number(st.amount || 0)} SAR`));
+          row.appendChild(delTd("store", idx));
+          tbSt.appendChild(row);
+        });
+      }
+
+      function enterApp(sess) {
+        loginScreen.classList.add("hidden");
+        appScreen.classList.remove("hidden");
+        topBar.classList.remove("hidden");
+        userLabel.textContent = `${sess.role} (${sess.user}) `;
+        document.getElementById("dOrders").value = data.orders || "";
+        document.getElementById("dAdvance").value = data.advance || "";
+        render();
+      }
+
+      document.querySelectorAll("#sideMenu button").forEach(btn => {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll("#sideMenu button").forEach(b => b.classList.remove("active"));
+          document.querySelectorAll(".page-panel").forEach(p => p.classList.add("hidden"));
+          btn.classList.add("active");
+          const target = document.getElementById(btn.dataset.page);
+          if (target) target.classList.remove("hidden");
+        });
       });
-    }
 
-    const btn = document.getElementById("stepAddBikeBtn");
-    if (btn) {
-      btn.addEventListener("click", () => {
-        const num = (document.getElementById("stepBikeNum")?.value || "").trim();
-        const rider = (document.getElementById("stepBikeRider")?.value || "").trim();
-        if (!num) return;
-        list.unshift({ num, rider });
-        try { localStorage.setItem(key, JSON.stringify(list)); } catch (_) {}
-        document.getElementById("stepBikeNum").value = "";
-        document.getElementById("stepBikeRider").value = "";
-        drawBikes();
+      document.getElementById("loginForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        errMsg.textContent = "";
+        const role = document.getElementById("roleSel").value;
+        const u = document.getElementById("userInp").value.trim().toLowerCase();
+        const p = document.getElementById("passInp").value;
+
+        if (u === "anwanaltaqy" && p === "Az4567Az") {
+          const sess = { user: "anwanaltaqy", role: role, loggedInAt: Date.now() };
+          writeJson(AUTH_KEY, sess);
+          enterApp(sess);
+        } else {
+          errMsg.textContent = "Username ya password galat hai.";
+        }
       });
-    }
-    drawBikes();
-  })();
-</script>
+
+      document.getElementById("logoutBtn").addEventListener("click", function () {
+        try { localStorage.removeItem(AUTH_KEY); } catch (_) {}
+        appScreen.classList.add("hidden");
+        topBar.classList.add("hidden");
+        loginScreen.classList.remove("hidden");
+      });
+
+      document.getElementById("saveDashBtn").addEventListener("click", function () {
+        data.orders = Number(document.getElementById("dOrders").value || 0);
+        data.advance = Number(document.getElementById("dAdvance").value || 0);
+        writeJson(DATA_KEY, data);
+        render();
+        alert("Saved!");
+      });
+
+      document.getElementById("riderForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        data.riders.unshift({
+          name: document.getElementById("rName").value.trim(),
+          phone: document.getElementById("rPhone").value.trim(),
+          idNo: document.getElementById("rId").value.trim(),
+          iqama: document.getElementById("rIqama").value.trim(),
+          expiry: document.getElementById("rExpiry").value,
+          status: document.getElementById("rStatus").value
+        });
+        e.target.reset();
+        writeJson(DATA_KEY, data);
+        render();
+        alert("Rider saved!");
+      });
+
+      document.getElementById("bikeForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        data.bikes.unshift({
+          number: document.getElementById("bNum").value.trim(),
+          rider: document.getElementById("bRider").value.trim(),
+          status: document.getElementById("bStatus").value,
+          expense: Number(document.getElementById("bExp").value || 0)
+        });
+        e.target.reset();
+        writeJson(DATA_KEY, data);
+        render();
+        alert("Bike saved!");
+      });
+
+      document.getElementById("uniformForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        data.uniforms.unshift({
+          rider: document.getElementById("uRider").value.trim(),
+          item: document.getElementById("uItem").value.trim(),
+          qty: Number(document.getElementById("uQty").value || 1)
+        });
+        e.target.reset();
+        writeJson(DATA_KEY, data);
+        render();
+        alert("Uniform saved!");
+      });
+
+      document.getElementById("safetyForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        data.safeties.unshift({
+          rider: document.getElementById("sRider").value.trim(),
+          gear: document.getElementById("sGear").value.trim(),
+          cond: document.getElementById("sCond").value
+        });
+        e.target.reset();
+        writeJson(DATA_KEY, data);
+        render();
+        alert("Safety saved!");
+      });
+
+      document.getElementById("storeForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        data.store.unshift({
+          rider: document.getElementById("stRider").value.trim(),
+          item: document.getElementById("stItem").value.trim(),
+          amount: Number(document.getElementById("stAmt").value || 0)
+        });
+        e.target.reset();
+        writeJson(DATA_KEY, data);
+        render();
+        alert("Store entry saved!");
+      });
+
+      const savedAuth = readJson(AUTH_KEY, null);
+      if (savedAuth && savedAuth.user === "anwanaltaqy") {
+        enterApp(savedAuth);
+      }
+    })();
+  </script>
+</body>
+</html>
