@@ -15,42 +15,20 @@
       --primary: #16a34a;
       --primary-hover: #15803d;
       --warn: #d97706;
-      --danger: #dc2626;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Arial, sans-serif; }
     body { background: var(--bg); color: var(--text); min-height: 100vh; }
 
-    /* Login */
-    .login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 18px; }
-    .login-card { width: 100%; max-width: 410px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 30px; box-shadow: 0 20px 45px rgba(0,0,0,0.45); }
-    .brand { text-align: center; padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
-    .brand h1 { font-size: 20px; letter-spacing: 0.6px; color: #fff; }
-    .brand p { color: var(--muted); font-size: 13px; margin-top: 4px; }
-    .welcome { text-align: center; margin-bottom: 20px; }
-    .welcome h2 { font-size: 18px; margin-bottom: 4px; }
-    .welcome p { color: var(--muted); font-size: 13px; }
-    .field { margin-bottom: 14px; }
-    .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
-    select, input, textarea { width: 100%; padding: 11px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 14px; }
-    select:focus, input:focus, textarea:focus { outline: none; border-color: var(--primary); }
-    .btn-login { width: 100%; padding: 12px; border: none; border-radius: 8px; background: var(--primary); color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; }
-    .btn-login:hover { background: var(--primary-hover); }
-    .footer-note { text-align: center; color: var(--muted); font-size: 12px; margin-top: 16px; }
-
-    /* App Shell */
-    .app { display: none; max-width: 1240px; margin: 0 auto; padding: 16px; }
+    .app { max-width: 1240px; margin: 0 auto; padding: 16px; }
     .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--border); padding: 14px 18px; border-radius: 12px; margin-bottom: 14px; }
     .topbar-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
     .topbar h2 { font-size: 17px; }
     .role-pill { background: rgba(22, 163, 74, 0.16); color: #4ade80; border: 1px solid rgba(22, 163, 74, 0.35); padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
-    .btn-out { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 13px; }
-    .btn-out:hover { background: #334155; }
 
     .nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
     .nav-btn { background: var(--surface); color: var(--muted); border: 1px solid var(--border); padding: 9px 15px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600; }
     .nav-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    /* Cards & Panels */
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 12px; margin-bottom: 18px; }
     .stat { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--primary); padding: 16px; border-radius: 10px; }
     .stat .label { color: var(--muted); font-size: 12px; margin-bottom: 6px; }
@@ -60,7 +38,9 @@
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 12px; }
     .form-grid label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
 
-    /* Buttons & Badges */
+    select, input, textarea { width: 100%; padding: 11px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 14px; }
+    select:focus, input:focus, textarea:focus { outline: none; border-color: var(--primary); }
+
     .btn-save { background: var(--primary); color: #fff; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 13px; }
     .btn-save:hover { background: var(--primary-hover); }
     .btn-sec { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); padding: 7px 12px; border-radius: 7px; cursor: pointer; font-size: 12px; font-weight: 600; }
@@ -70,7 +50,6 @@
     .badge-inactive { background: rgba(220, 38, 38, 0.16); color: #f87171; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; }
     .badge-maint { background: rgba(217, 119, 6, 0.18); color: #fbbf24; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; }
 
-    /* Search & Table */
     .search-row { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
     .search-row input { flex: 1; min-width: 220px; }
     .table-wrap { overflow-x: auto; }
@@ -78,49 +57,17 @@
     th, td { padding: 11px 10px; border-bottom: 1px solid var(--border); text-align: left; }
     th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.4px; }
 
-    /* Profile */
     .profile-box { display: none; border: 1px solid var(--border); background: var(--bg); padding: 16px; border-radius: 10px; margin-top: 16px; }
     .doc-preview { max-width: 170px; max-height: 125px; border-radius: 8px; border: 1px solid var(--border); margin-top: 6px; display: block; }
   </style>
 </head>
 <body>
-  <div id="loginView" class="login-wrap">
-    <form id="loginForm" class="login-card">
-      <div class="brand">
-        <h1>ANWAN AL TAQY LOGISTICS</h1>
-        <p>Rider & Fleet Management System</p>
-      </div>
-      <div class="welcome">
-        <h2>Welcome Back</h2>
-        <p>Sign in to access your operations portal</p>
-      </div>
-      <div class="field">
-        <label>Account Role</label>
-        <select id="roleSelect">
-          <option value="Boss">Boss</option>
-          <option value="Super Admin">Super Admin</option>
-        </select>
-      </div>
-      <div class="field">
-        <label>Username</label>
-        <input id="usernameInput" type="text" placeholder="Enter username" required />
-      </div>
-      <div class="field">
-        <label>Password</label>
-        <input id="passwordInput" type="password" placeholder="Enter password" required />
-      </div>
-      <button type="submit" class="btn-login">Login</button>
-      <div class="footer-note">Anwan Al Taqy Logistics — Secure Portal</div>
-    </form>
-  </div>
-
   <div id="appView" class="app">
     <div class="topbar">
       <div class="topbar-left">
         <h2>ANWAN AL TAQY LOGISTICS</h2>
-        <span id="roleBadge" class="role-pill">Boss</span>
+        <span class="role-pill">Boss / Admin</span>
       </div>
-      <button id="logoutBtn" class="btn-out" type="button">Logout</button>
     </div>
 
     <div class="nav">
@@ -291,9 +238,7 @@
     let tempLicenseData = '';
     let selectedRiderId = '';
 
-    const defaultStats = {
-      todayOrders: 0, dailyPerf: 0, pendingAdv: 0
-    };
+    const defaultStats = { todayOrders: 0, dailyPerf: 0, pendingAdv: 0 };
 
     function loadStats() {
       try { return { ...defaultStats, ...JSON.parse(localStorage.getItem(STATS_KEY) || '{}') }; }
@@ -323,19 +268,14 @@
       const riders = loadRiders();
       const bikes = loadBikes();
 
-      const activeCount = riders.filter(r => r.status === 'Active').length;
-      const inactiveCount = riders.filter(r => r.status !== 'Active').length;
-
-      const totalBikesCount = bikes.length;
-      const maintBikesCount = bikes.filter(b => b.status === 'Maintenance').length;
-      const availBikesCount = bikes.filter(b => b.status === 'Available').length;
-
       vTotalRiders.textContent = riders.length;
-      vActiveRiders.textContent = activeCount;
-      vInactiveRiders.textContent = inactiveCount;
-      vTotalBikes.textContent = totalBikesCount;
-      vAvailBikes.textContent = availBikesCount;
-      vMaintBikes.textContent = maintBikesCount;
+      vActiveRiders.textContent = riders.filter(r => r.status === 'Active').length;
+      vInactiveRiders.textContent = riders.filter(r => r.status !== 'Active').length;
+
+      vTotalBikes.textContent = bikes.length;
+      vAvailBikes.textContent = bikes.filter(b => b.status === 'Available').length;
+      vMaintBikes.textContent = bikes.filter(b => b.status === 'Maintenance').length;
+
       vTodayOrders.textContent = s.todayOrders;
       vDailyPerf.textContent = s.dailyPerf + '%';
       vPendingAdv.textContent = s.pendingAdv + ' SAR';
@@ -357,13 +297,6 @@
       tabRiders.classList.toggle('active', page === 'riders');
       tabAddRider.classList.toggle('active', page === 'add');
       tabBikes.classList.toggle('active', page === 'bikes');
-    }
-
-    function showApp(role) {
-      roleBadge.textContent = role;
-      loginView.style.display = 'none';
-      appView.style.display = 'block';
-      refreshAll();
     }
 
     function fileToBase64(fileInput, cb) {
@@ -593,4 +526,61 @@
       const origNum = editingBikeOrig.value.trim();
       const newNum = bNumber.value.trim();
 
-      if (!
+      if (!origNum && bikes.some(x => x.number.toLowerCase() === newNum.toLowerCase())) {
+        alert('Bike number already exists!');
+        return;
+      }
+
+      const item = {
+        number: newNum,
+        model: bModel.value.trim(),
+        riderId: bRiderId.value.trim(),
+        status: bStatus.value,
+        maintNote: bMaintNote.value.trim(),
+        maintCost: Number(bMaintCost.value) || 0
+      };
+
+      if (origNum) {
+        const idx = bikes.findIndex(x => x.number === origNum);
+        if (idx !== -1) bikes[idx] = item;
+      } else {
+        bikes.push(item);
+      }
+
+      saveBikes(bikes);
+      resetBikeForm();
+      refreshAll();
+      alert('Bike saved!');
+    });
+
+    resetBikeBtn.addEventListener('click', resetBikeForm);
+    searchBikeInput.addEventListener('input', () => renderBikesTable(searchBikeInput.value.trim().toLowerCase()));
+    clearBikeSearchBtn.addEventListener('click', () => { searchBikeInput.value = ''; renderBikesTable(''); });
+
+    cancelEditBtn.addEventListener('click', resetRiderForm);
+    searchRiderInput.addEventListener('input', () => renderRidersTable(searchRiderInput.value.trim().toLowerCase()));
+    clearSearchBtn.addEventListener('click', () => { searchRiderInput.value = ''; renderRidersTable(''); });
+    editSelectedBtn.addEventListener('click', () => { if (selectedRiderId) startEditRider(selectedRiderId); });
+    toggleStatusSelectedBtn.addEventListener('click', () => { if (selectedRiderId) toggleRiderStatus(selectedRiderId); });
+    closeProfileBtn.addEventListener('click', () => { profileBox.style.display = 'none'; });
+
+    tabDash.addEventListener('click', () => switchPage('dash'));
+    tabRiders.addEventListener('click', () => switchPage('riders'));
+    tabAddRider.addEventListener('click', () => { resetRiderForm(); switchPage('add'); });
+    tabBikes.addEventListener('click', () => { resetBikeForm(); switchPage('bikes'); });
+
+    saveStatsBtn.addEventListener('click', function () {
+      const updated = {
+        todayOrders: Number(iTodayOrders.value) || 0,
+        dailyPerf: Number(iDailyPerf.value) || 0,
+        pendingAdv: Number(iPendingAdv.value) || 0
+      };
+      localStorage.setItem(STATS_KEY, JSON.stringify(updated));
+      refreshAll();
+      alert('Dashboard saved!');
+    });
+
+    refreshAll();
+  </script>
+</body>
+</html>
