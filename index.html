@@ -3,61 +3,179 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Anwan Al Taqy Logistics — Dashboard</title>
+  <title>Anwan Al Taqy Logistics — Operations Dashboard</title>
   <style>
-    body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background: #f8fafc; color: #0f172a; }
-    .box { max-width: 720px; margin: auto; background: #fff; padding: 20px; border-radius: 8px; border: 1px solid #e2e8f0; }
-    input, select, button { padding: 8px 10px; margin: 6px 0; }
+    body { font-family: Arial, sans-serif; margin: 0; background: #0f172a; color: #f8fafc; }
+    header { background: #1e293b; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .box { max-width: 390px; margin: 50px auto; background: #1e293b; padding: 22px; border-radius: 10px; }
+    .wrap { max-width: 1050px; margin: 20px auto; padding: 0 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .card, .panel { background: #1e293b; padding: 16px; border-radius: 10px; margin-bottom: 16px; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+    input, select { width: 100%; padding: 9px 10px; margin-bottom: 10px; border-radius: 6px; border: 1px solid #475569; background: #0f172a; color: #fff; box-sizing: border-box; }
+    button { background: #2563eb; color: #fff; border: none; padding: 10px 14px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+    button.sec { background: #475569; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th, td { border-bottom: 1px solid #334155; padding: 8px; text-align: left; font-size: 14px; }
+    .hidden { display: none; }
+    .err { color: #f87171; font-size: 13px; }
   </style>
 </head>
 <body>
-  <div class="box">
-    <h2>ANWAN AL TAQY LOGISTICS — Safe Mode</h2>
-    <p id="statusText">Dashboard loaded safely.</p>
-    <div id="appArea">
-      <p><strong>Total Riders:</strong> <span id="rCount">0</span></p>
-      <input id="rName" type="text" placeholder="Rider Name" />
-      <button id="addBtn" type="button">Add Rider</button>
-      <ul id="rList"></ul>
+  <header>
+    <div><strong>ANWAN AL TAQY LOGISTICS</strong> — Operations Portal</div>
+    <div id="topBar" class="hidden">
+      <span id="sessionInfo"></span>
+      <button id="logoutBtn" class="sec" type="button">Logout</button>
+    </div>
+  </header>
+
+  <div id="loginBox" class="box">
+    <h3>Portal Login</h3>
+    <form id="loginForm">
+      <label>Role</label>
+      <select id="roleSelect">
+        <option value="Super Admin">Super Admin</option>
+        <option value="Boss">Boss</option>
+      </select>
+
+      <label>Username</label>
+      <input id="userInput" type="text" placeholder="anwanaltaqy" required />
+
+      <label>Password</label>
+      <input id="passInput" type="password" placeholder="Password" required />
+
+      <button type="submit" style="width:100%;">Login</button>
+    </form>
+    <p id="errMsg" class="err"></p>
+  </div>
+
+  <div id="mainApp" class="wrap hidden">
+    <div class="grid">
+      <div class="card"><small>Total Riders</small><strong id="sTotal">0</strong></div>
+      <div class="card"><small>Active Riders</small><strong id="sActive">0</strong></div>
+      <div class="card"><small>Today's Orders</small><strong id="sOrders">0</strong></div>
+      <div class="card"><small>Pending Advance</small><strong id="sAdvance">0 SAR</strong></div>
+    </div>
+
+    <div class="panel">
+      <h3>Quick Dashboard Numbers (Saved in Browser)</h3>
+      <div class="form-grid">
+        <input id="inOrders" type="number" placeholder="Today's Orders" />
+        <input id="inAdvance" type="number" placeholder="Pending Advance (SAR)" />
+      </div>
+      <button id="saveStatsBtn" type="button">Save Dashboard</button>
+    </div>
+
+    <div class="panel">
+      <h3>Add New Rider</h3>
+      <form id="riderForm">
+        <div class="form-grid">
+          <input id="rName" type="text" placeholder="Rider Name" required />
+          <input id="rPhone" type="text" placeholder="Phone Number" required />
+          <select id="rStatus">
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+          </select>
+        </div>
+        <button type="submit">Add Rider</button>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h3>Riders List</h3>
+      <table>
+        <thead><tr><th>Name</th><th>Phone</th><th>Status</th></tr></thead>
+        <tbody id="ridersBody"></tbody>
+      </table>
     </div>
   </div>
 
   <script>
-    window.addEventListener("error", (e) => {
-      const el = document.getElementById("statusText");
-      if (el) el.textContent = "Error caught: " + (e.message || "Script error");
-    });
+    (function () {
+      const loginBox = document.getElementById("loginBox");
+      const mainApp = document.getElementById("mainApp");
+      const topBar = document.getElementById("topBar");
+      const sessionInfo = document.getElementById("sessionInfo");
+      const errMsg = document.getElementById("errMsg");
 
-    try {
-      const key = "aal_safe_riders";
-      const riders = JSON.parse(localStorage.getItem(key) || "[]");
-      const listEl = document.getElementById("rList");
-      const countEl = document.getElementById("rCount");
+      let riders = JSON.parse(localStorage.getItem("aal_riders") || "[]");
+      let stats = JSON.parse(localStorage.getItem("aal_stats") || "{}");
 
-      function render() {
-        countEl.textContent = riders.length;
-        listEl.innerHTML = "";
-        riders.forEach((name) => {
-          const li = document.createElement("li");
-          li.textContent = name;
-          listEl.appendChild(li);
+      function renderAll() {
+        document.getElementById("sTotal").textContent = riders.length;
+        document.getElementById("sActive").textContent = riders.filter(r => r.status === "Active").length;
+        document.getElementById("sOrders").textContent = stats.todaysOrders ?? 0;
+        document.getElementById("sAdvance").textContent = `${stats.pendingAdvance ?? 0} SAR`;
+
+        const tbody = document.getElementById("ridersBody");
+        tbody.innerHTML = "";
+        riders.forEach(r => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `<td>${r.name}</td><td>${r.phone}</td><td>${r.status}</td>`;
+          tbody.appendChild(tr);
         });
       }
 
-      document.getElementById("addBtn").addEventListener("click", () => {
-        const input = document.getElementById("rName");
-        const val = input.value.trim();
-        if (!val) return;
-        riders.unshift(val);
-        localStorage.setItem(key, JSON.stringify(riders));
-        input.value = "";
-        render();
+      function showApp(session) {
+        loginBox.classList.add("hidden");
+        mainApp.classList.remove("hidden");
+        topBar.classList.remove("hidden");
+        sessionInfo.textContent = `${session.role} (${session.user}) `;
+        renderAll();
+      }
+
+      document.getElementById("loginForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        errMsg.textContent = "";
+        const role = document.getElementById("roleSelect").value;
+        const user = document.getElementById("userInput").value.trim().toLowerCase();
+        const pass = document.getElementById("passInput").value;
+
+        if (user === "anwanaltaqy" && pass === "Az4567Az") {
+          const session = { user: "anwanaltaqy", role: role, ts: Date.now() };
+          localStorage.setItem("aal_session", JSON.stringify(session));
+          showApp(session);
+        } else {
+          errMsg.textContent = "Username ya password galat hai.";
+        }
       });
 
-      render();
-    } catch (err) {
-      document.getElementById("statusText").textContent = "Init error: " + err.message;
-    }
+      document.getElementById("logoutBtn").addEventListener("click", function () {
+        localStorage.removeItem("aal_session");
+        mainApp.classList.add("hidden");
+        topBar.classList.add("hidden");
+        loginBox.classList.remove("hidden");
+      });
+
+      document.getElementById("saveStatsBtn").addEventListener("click", function () {
+        stats = {
+          todaysOrders: Number(document.getElementById("inOrders").value || 0),
+          pendingAdvance: Number(document.getElementById("inAdvance").value || 0)
+        };
+        localStorage.setItem("aal_stats", JSON.stringify(stats));
+        renderAll();
+        alert("Saved!");
+      });
+
+      document.getElementById("riderForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        riders.unshift({
+          name: document.getElementById("rName").value.trim(),
+          phone: document.getElementById("rPhone").value.trim(),
+          status: document.getElementById("rStatus").value
+        });
+        localStorage.setItem("aal_riders", JSON.stringify(riders));
+        e.target.reset();
+        renderAll();
+        alert("Rider added!");
+      });
+
+      const saved = JSON.parse(localStorage.getItem("aal_session") || "null");
+      if (saved && saved.user === "anwanaltaqy") {
+        showApp(saved);
+      }
+    })();
   </script>
 </body>
 </html>
