@@ -169,6 +169,13 @@
       margin-top: 14px;
     }
 
+    .status-msg {
+      color: #34d399;
+      font-size: 13px;
+      margin-left: 10px;
+      font-weight: 600;
+    }
+
     table { width: 100%; border-collapse: collapse; margin-top: 10px; }
     th, td { border-bottom: 1px solid #334155; padding: 8px; text-align: left; font-size: 13px; }
     .hidden { display: none; }
@@ -192,7 +199,7 @@
   <header>
     <div>
       <strong>ANWAN AL TAQY LOGISTICS</strong> — Operations Portal
-      <span id="syncTag" class="tag">(Orders, Advance & Bike Maintenance)</span>
+      <span id="syncTag" class="tag">(Working Build)</span>
     </div>
     <div id="topBar" class="hidden">
       <span id="userLabel"></span>
@@ -251,14 +258,14 @@
         </div>
 
         <div class="panel" style="border-left:4px solid #38bdf8;">
-          <h3>Quick Summary Snapshot</h3>
+          <h3>Operations Summary</h3>
           <p style="color:#94a3b8;margin:0;font-size:14px;">
-            Left sidebar se <strong>Orders (Daily/Batch/Assoc)</strong> mein ja kar kisi bhi rider aur date ke orders add/dekh sakte hain, <strong>Advance & Dates</strong> mein advance + date save kar sakte hain, aur <strong>Riders & Details</strong> mein rider ki bike number aur maintenance count dekh sakte hain.
+            Left sidebar se kisi bhi section par click karein: <strong>Orders (Daily/Batch/Assoc)</strong> mein date aur rider ke hisaab se orders add/dekhein, <strong>Advance & Dates</strong> mein date aur amount save karein, aur <strong>Riders & Details</strong> mein rider ki bike number aur maintenance count dekhein.
           </p>
         </div>
       </section>
 
-      <!-- 2. Riders & Rider Details (Bike Number + Maintenance Count Included) -->
+      <!-- 2. Riders & Details -->
       <section id="pageRiders" class="page-panel hidden">
         <div class="panel" style="border-left:4px solid #34d399;">
           <h3>Riders — Rider ID & Work</h3>
@@ -275,6 +282,7 @@
               </div>
             </div>
             <button type="submit" class="btn">Save Rider</button>
+            <span id="msgRider" class="status-msg"></span>
           </form>
 
           <table>
@@ -309,7 +317,7 @@
         </div>
       </section>
 
-      <!-- 3. Orders System (Daily Orders + Batch Orders + Associate Orders + Rider & Date Filter) -->
+      <!-- 3. Orders -->
       <section id="pageOrders" class="page-panel hidden">
         <div class="panel" style="border-left:4px solid #f59e0b;">
           <h3>Orders System — Daily, Batch & Associate Orders</h3>
@@ -323,6 +331,7 @@
               <div><label>Associate Orders</label><input id="oAssoc" type="number" min="0" value="0" required /></div>
             </div>
             <button type="submit" class="btn">Add Order Record</button>
+            <span id="msgOrder" class="status-msg"></span>
           </form>
 
           <hr style="border:none;border-top:1px solid #334155;margin:18px 0;" />
@@ -360,7 +369,7 @@
         </div>
       </section>
 
-      <!-- 4. Advance System (Rider + Date + Amount SAR) -->
+      <!-- 4. Advance -->
       <section id="pageAdvance" class="page-panel hidden">
         <div class="panel" style="border-left:4px solid #f472b6;">
           <h3>Advance Management (Rider, Date & Amount)</h3>
@@ -373,6 +382,7 @@
               <div><label>Remarks</label><input id="aNote" type="text" placeholder="Optional note" /></div>
             </div>
             <button type="submit" class="btn">Save Advance</button>
+            <span id="msgAdvance" class="status-msg"></span>
           </form>
 
           <table>
@@ -391,7 +401,7 @@
         </div>
       </section>
 
-      <!-- 5. Separate ID & Iqama Structure -->
+      <!-- 5. ID & Iqama -->
       <section id="pageIdIqama" class="page-panel hidden">
         <div class="panel" style="border-left:4px solid #60a5fa;">
           <h3>ID & Iqama Structure</h3>
@@ -405,6 +415,7 @@
               <div><label>License Number</label><input id="iqLic" type="text" placeholder="Driving License #" /></div>
             </div>
             <button type="submit" class="btn">Save ID & Iqama</button>
+            <span id="msgIqama" class="status-msg"></span>
           </form>
 
           <table>
@@ -416,7 +427,7 @@
         </div>
       </section>
 
-      <!-- 6. Bikes & Maintenance Structure -->
+      <!-- 6. Bikes & Maintenance -->
       <section id="pageBikes" class="page-panel hidden">
         <div class="panel" style="border-left:4px solid #fbbf24;">
           <h3>Bikes & Maintenance</h3>
@@ -432,6 +443,7 @@
               </div>
             </div>
             <button type="submit" class="btn">Save Bike</button>
+            <span id="msgBike" class="status-msg"></span>
           </form>
 
           <table>
@@ -465,6 +477,7 @@
               <div><label>Workshop / Remarks</label><input id="mNote" type="text" placeholder="Workshop or note" /></div>
             </div>
             <button type="submit" class="btn">Add Maintenance</button>
+            <span id="msgMaint" class="status-msg"></span>
           </form>
 
           <table>
@@ -487,6 +500,7 @@
               <div><label>Quantity</label><input id="uQty" type="number" value="1" min="1" /></div>
             </div>
             <button type="submit" class="btn">Add Uniform</button>
+            <span id="msgUniform" class="status-msg"></span>
           </form>
 
           <table>
@@ -512,6 +526,7 @@
               </div>
             </div>
             <button type="submit" class="btn">Add Safety</button>
+            <span id="msgSafety" class="status-msg"></span>
           </form>
 
           <table>
@@ -534,6 +549,7 @@
               <div><label>Amount (SAR)</label><input id="stAmt" type="number" placeholder="0" required /></div>
             </div>
             <button type="submit" class="btn">Add Store Entry</button>
+            <span id="msgStore" class="status-msg"></span>
           </form>
 
           <table>
@@ -549,8 +565,8 @@
 
   <script>
     (function () {
-      const DATA_KEY = "aal_ops_orders_adv_bike_v1";
-      const AUTH_KEY = "aal_ops_orders_adv_auth_v1";
+      const DATA_KEY = "aal_working_build_data_v2";
+      const AUTH_KEY = "aal_working_build_auth_v2";
 
       function todayIso() {
         const d = new Date();
@@ -594,6 +610,13 @@
       const topBar = document.getElementById("topBar");
       const userLabel = document.getElementById("userLabel");
       const errMsg = document.getElementById("errMsg");
+
+      function flashMsg(id, text) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = text;
+        setTimeout(() => { if (el.textContent === text) el.textContent = ""; }, 2000);
+      }
 
       function td(val) {
         const cell = document.createElement("td");
@@ -710,7 +733,6 @@
         document.getElementById("kSafeties").textContent = data.safeties.length;
         document.getElementById("kStore").textContent = `${storeSum} SAR`;
 
-        // Riders table
         const tbR = document.getElementById("tbRiders");
         tbR.innerHTML = "";
         data.riders.forEach((r, idx) => {
@@ -734,7 +756,6 @@
           tbR.appendChild(row);
         });
 
-        // Orders table with Rider + Date filter
         const fRider = (document.getElementById("fOrderRider")?.value || "").trim().toLowerCase();
         const fDate = document.getElementById("fOrderDate")?.value || "";
         const tbO = document.getElementById("tbOrders");
@@ -763,7 +784,6 @@
           tbO.appendChild(row);
         });
 
-        // Advance table
         const tbA = document.getElementById("tbAdvance");
         tbA.innerHTML = "";
         data.advances.forEach((a, idx) => {
@@ -777,7 +797,6 @@
           tbA.appendChild(row);
         });
 
-        // Iqama table
         const tbIq = document.getElementById("tbIqama");
         tbIq.innerHTML = "";
         data.iqamas.forEach((q, idx) => {
@@ -792,7 +811,6 @@
           tbIq.appendChild(row);
         });
 
-        // Bikes table
         const tbB = document.getElementById("tbBikes");
         tbB.innerHTML = "";
         data.bikes.forEach((b, idx) => {
@@ -800,266 +818,4 @@
           const row = document.createElement("tr");
           row.appendChild(td(b.number));
           row.appendChild(td(b.model));
-          row.appendChild(td(b.riderId));
-          row.appendChild(td(b.store));
-          row.appendChild(td(b.status));
-          row.appendChild(td(`${mCount} dafa`));
-          row.appendChild(delTd("bikes", idx));
-          tbB.appendChild(row);
-        });
-
-        // Maintenance table
-        const tbM = document.getElementById("tbMaint");
-        tbM.innerHTML = "";
-        data.maintenances.forEach((m, idx) => {
-          const row = document.createElement("tr");
-          row.appendChild(td(m.date));
-          row.appendChild(td(m.bikeNum));
-          row.appendChild(td(m.riderId));
-          row.appendChild(td(m.type));
-          row.appendChild(td(`${Number(m.cost || 0)} SAR`));
-          row.appendChild(td(m.note));
-          row.appendChild(delTd("maintenances", idx));
-          tbM.appendChild(row);
-        });
-
-        // Uniforms table
-        const tbU = document.getElementById("tbUniforms");
-        tbU.innerHTML = "";
-        data.uniforms.forEach((u, idx) => {
-          const row = document.createElement("tr");
-          row.appendChild(td(u.rider));
-          row.appendChild(td(u.item));
-          row.appendChild(td(u.qty));
-          row.appendChild(delTd("uniforms", idx));
-          tbU.appendChild(row);
-        });
-
-        // Safeties table
-        const tbSf = document.getElementById("tbSafeties");
-        tbSf.innerHTML = "";
-        data.safeties.forEach((s, idx) => {
-          const row = document.createElement("tr");
-          row.appendChild(td(s.rider));
-          row.appendChild(td(s.gear));
-          row.appendChild(td(s.cond));
-          row.appendChild(delTd("safeties", idx));
-          tbSf.appendChild(row);
-        });
-
-        // Store table
-        const tbSt = document.getElementById("tbStore");
-        tbSt.innerHTML = "";
-        data.store.forEach((st, idx) => {
-          const row = document.createElement("tr");
-          row.appendChild(td(st.rider));
-          row.appendChild(td(st.item));
-          row.appendChild(td(`${Number(st.amount || 0)} SAR`));
-          row.appendChild(delTd("store", idx));
-          tbSt.appendChild(row);
-        });
-
-        renderRiderDetail();
-      }
-
-      function enterApp(sess) {
-        loginScreen.classList.add("hidden");
-        appScreen.classList.remove("hidden");
-        topBar.classList.remove("hidden");
-        userLabel.textContent = `${sess.role} (${sess.user}) `;
-        if (!document.getElementById("oDate").value) document.getElementById("oDate").value = todayIso();
-        if (!document.getElementById("aDate").value) document.getElementById("aDate").value = todayIso();
-        if (!document.getElementById("mDate").value) document.getElementById("mDate").value = todayIso();
-        render();
-      }
-
-      document.querySelectorAll("#sideMenu button").forEach(button => {
-        button.addEventListener("click", function () {
-          document.querySelectorAll("#sideMenu button").forEach(b => b.classList.remove("active"));
-          document.querySelectorAll(".page-panel").forEach(p => p.classList.add("hidden"));
-          button.classList.add("active");
-          const panel = document.getElementById(button.dataset.page);
-          if (panel) panel.classList.remove("hidden");
-        });
-      });
-
-      document.getElementById("loginForm").addEventListener("submit", function (e) {
-        e.preventDefault();
-        errMsg.textContent = "";
-        const role = document.getElementById("roleSel").value;
-        const u = document.getElementById("userInp").value.trim().toLowerCase();
-        const p = document.getElementById("passInp").value;
-
-        if (u === "anwanaltaqy" && p === "Az4567Az") {
-          const sess = { user: "anwanaltaqy", role: role, loggedInAt: Date.now() };
-          writeJson(AUTH_KEY, sess);
-          enterApp(sess);
-        } else {
-          errMsg.textContent = "Username ya password galat hai.";
-        }
-      });
-
-      document.getElementById("logoutBtn").addEventListener("click", function () {
-        try { localStorage.removeItem(AUTH_KEY); } catch (_) {}
-        appScreen.classList.add("hidden");
-        topBar.classList.add("hidden");
-        loginScreen.classList.remove("hidden");
-      });
-
-      document.getElementById("riderForm").addEventListener("submit", function (e) {
-        e.preventDefault();
-        data.riders.unshift({
-          riderId: document.getElementById("rId").value.trim(),
-          name: document.getElementById("rName").value.trim(),
-          phone: document.getElementById("rPhone").value.trim(),
-          store: document.getElementById("rStore").value.trim(),
-          bikeNum: document.getElementById("rBikeNum").value.trim(),
-          status: document.getElementById("rStatus").value
-        });
-        e.target.reset();
-        writeJson(DATA_KEY, data);
-        render();
-        alert("Rider saved!");
-      });
-
-      document.getElementById("detailRiderSel").addEventListener("change", renderRiderDetail);
-
-      document.getElementById("orderForm").addEventListener("submit", function (e) {
-        e.preventDefault();
-        data.orders.unshift({
-          date: document.getElementById("oDate").value || todayIso(),
-          riderId: document.getElementById("oRiderId").value.trim(),
-          riderName: document.getElementById("oRiderName").value.trim(),
-          daily: Number(document.getElementById("oDaily").value || 0),
-          batch: Number(document.getElementById("oBatch").value || 0),
-          assoc: Number(document.getElementById("oAssoc").value || 0)
-        });
-        const keptDate = document.getElementById("oDate").value;
-        e.target.reset();
-        document.getElementById("oDate").value = keptDate || todayIso();
-        writeJson(DATA_KEY, data);
-        render();
-        alert("Order record added!");
-      });
-
-      document.getElementById("fOrderRider").addEventListener("input", render);
-      document.getElementById("fOrderDate").addEventListener("change", render);
-      document.getElementById("clearOrderFilterBtn").addEventListener("click", function () {
-        document.getElementById("fOrderRider").value = "";
-        document.getElementById("fOrderDate").value = "";
-        render();
-      });
-
-      document.getElementById("advanceForm").addEventListener("submit", function (e) {
-        e.preventDefault();
-        data.advances.unshift({
-          date: document.getElementById("aDate").value || todayIso(),
-          riderId: document.getElementById("aRiderId").value.trim(),
-          riderName: document.getElementById("aRiderName").value.trim(),
-          amount: Number(document.getElementById("aAmount").value || 0),
-          note: document.getElementById("aNote").value.trim()
-        });
-        const keptDate = document.getElementById("aDate").value;
-        e.target.reset();
-        document.getElementById("aDate").value = keptDate || todayIso();
-        writeJson(DATA_KEY, data);
-        render();
-        alert("Advance saved!");
-      });
-
-      document.getElementById("iqamaForm").addEventListener("submit", function (e) {
-        e.preventDefault();
-        data.iqamas.unshift({
-          riderId: document.getElementById("iqRiderId").value.trim(),
-          name: document.getElementById("iqName").value.trim(),
-          idNo: document.getElementById("iqIdNo").value.trim(),
-          iqamaNo: document.getElementById("iqNum").value.trim(),
-          expiry: document.getElementById("iqExp").value,
-          license: document.getElementById("iqLic").value.trim()
-        });
-        e.target.reset();
-        writeJson(DATA_KEY, data);
-        render();
-        alert("ID & Iqama saved!");
-      });
-
-      document.getElementById("bikeForm").addEventListener("submit", function (e) {
-        e.preventDefault();
-        data.bikes.unshift({
-          number: document.getElementById("bNum").value.trim(),
-          model: document.getElementById("bModel").value.trim(),
-          riderId: document.getElementById("bRiderId").value.trim(),
-          store: document.getElementById("bStore").value.trim(),
-          status: document.getElementById("bStatus").value
-        });
-        e.target.reset();
-        writeJson(DATA_KEY, data);
-        render();
-        alert("Bike saved!");
-      });
-
-      document.getElementById("maintForm").addEventListener("submit", function (e) {
-        e.preventDefault();
-        data.maintenances.unshift({
-          bikeNum: document.getElementById("mBikeNum").value.trim(),
-          riderId: document.getElementById("mRiderId").value.trim(),
-          date: document.getElementById("mDate").value || todayIso(),
-          type: document.getElementById("mType").value,
-          cost: Number(document.getElementById("mCost").value || 0),
-          note: document.getElementById("mNote").value.trim()
-        });
-        const keptDate = document.getElementById("mDate").value;
-        e.target.reset();
-        document.getElementById("mDate").value = keptDate || todayIso();
-        writeJson(DATA_KEY, data);
-        render();
-        alert("Maintenance added!");
-      });
-
-      document.getElementById("uniformForm").addEventListener("submit", function (e) {
-        e.preventDefault();
-        data.uniforms.unshift({
-          rider: document.getElementById("uRider").value.trim(),
-          item: document.getElementById("uItem").value.trim(),
-          qty: Number(document.getElementById("uQty").value || 1)
-        });
-        e.target.reset();
-        writeJson(DATA_KEY, data);
-        render();
-        alert("Uniform saved!");
-      });
-
-      document.getElementById("safetyForm").addEventListener("submit", function (e) {
-        e.preventDefault();
-        data.safeties.unshift({
-          rider: document.getElementById("sRider").value.trim(),
-          gear: document.getElementById("sGear").value.trim(),
-          cond: document.getElementById("sCond").value
-        });
-        e.target.reset();
-        writeJson(DATA_KEY, data);
-        render();
-        alert("Safety saved!");
-      });
-
-      document.getElementById("storeForm").addEventListener("submit", function (e) {
-        e.preventDefault();
-        data.store.unshift({
-          rider: document.getElementById("stRider").value.trim(),
-          item: document.getElementById("stItem").value.trim(),
-          amount: Number(document.getElementById("stAmt").value || 0)
-        });
-        e.target.reset();
-        writeJson(DATA_KEY, data);
-        render();
-        alert("Store entry saved!");
-      });
-
-      const savedAuth = readJson(AUTH_KEY, null);
-      if (savedAuth && savedAuth.user === "anwanaltaqy") {
-        enterApp(savedAuth);
-      }
-    })();
-  </script>
-</body>
-</html>
+          row.appendChild(td(b
