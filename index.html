@@ -28,7 +28,6 @@
       border: 1px solid #334155;
     }
 
-    /* Main Content on Left/Center + All Sections Menu on Right Side */
     .layout {
       display: flex;
       align-items: flex-start;
@@ -212,7 +211,7 @@
   <header>
     <div>
       <strong>ANWAN AL TAQY LOGISTICS</strong> — Operations Portal
-      <span id="syncTag" class="tag">(Right Panel Active)</span>
+      <span id="syncTag" class="tag">(Fresh Code)</span>
     </div>
     <div id="topBar" class="hidden">
       <span id="userLabel"></span>
@@ -242,7 +241,6 @@
 
   <div id="appScreen" class="layout hidden">
     <main class="main-view">
-      <!-- Top Summary Cards Always Visible Above Active Section -->
       <div class="cards">
         <div class="card t-rider"><small>Total Riders</small><strong id="kRiders">0</strong></div>
         <div class="card t-ord"><small>Today's Total Orders</small><strong id="kTodayTotalOrders">0</strong></div>
@@ -262,7 +260,7 @@
         <div class="panel" style="border-left:4px solid #38bdf8;">
           <h3>Dashboard Overview</h3>
           <p style="color:#cbd5e1;margin:0;font-size:14px;">
-            Right side panel mein saare sections samne nazar aa rahe hain. Jis par click karoge, wahi section yahin samne khul jaye ga.
+            Right side panel mein saare sections samne hain. Jis par click karoge, wahi section yahin samne khul jaye ga.
           </p>
         </div>
       </section>
@@ -564,7 +562,6 @@
       </section>
     </main>
 
-    <!-- Right Side Panel: Sab Sections Samne Dikhein -->
     <aside class="right-panel" id="rightMenu">
       <div class="right-title">All Sections (Right Side)</div>
       <button type="button" class="active" data-page="pageDashboard"><span class="dot c-dash"></span>Dashboard</button>
@@ -581,8 +578,8 @@
 
   <script>
     (function () {
-      const DATA_KEY = "aal_right_panel_data_v1";
-      const AUTH_KEY = "aal_right_panel_auth_v1";
+      const DATA_KEY = "aal_resend_data_v1";
+      const AUTH_KEY = "aal_resend_auth_v1";
 
       function todayIso() {
         const d = new Date();
@@ -704,4 +701,178 @@
         if (!r) return;
 
         const bikeObj = data.bikes.find(
-          b => (b.riderId || "").
+          b => (b.riderId || "").trim().toLowerCase() === (r.riderId || "").trim().toLowerCase() ||
+               (r.bikeNum && (b.number || "").trim().toLowerCase() === r.bikeNum.trim().toLowerCase())
+        );
+        const bikeNumber = r.bikeNum || (bikeObj ? bikeObj.number : "Not Assigned");
+        const maintCount = getBikeMaintCount(bikeNumber, r.riderId);
+        const advTotal = getRiderAdvanceTotal(r.riderId, r.name);
+        const riderOrderRows = data.orders.filter(
+          o => (o.riderId || "").trim().toLowerCase() === (r.riderId || "").trim().toLowerCase()
+        );
+        const riderOrdersSum = riderOrderRows.reduce(
+          (s, o) => s + Number(o.daily || 0) + Number(o.batch || 0) + Number(o.assoc || 0),
+          0
+        );
+
+        box.innerHTML =
+          `<div><strong>Rider:</strong> ${r.name} (${r.riderId}) | <strong>Phone:</strong> ${r.phone} | <strong>Status:</strong> ${r.status}</div>` +
+          `<div style="margin-top:6px;"><strong>Bike Number:</strong> ${bikeNumber} | <strong>Bike Maintenance Karwai:</strong> ${maintCount} dafa</div>` +
+          `<div style="margin-top:6px;"><strong>Total Advance Liya:</strong> ${advTotal} SAR | <strong>Total Orders Recorded:</strong> ${riderOrdersSum}</div>`;
+      }
+
+      function render() {
+        const today = todayIso();
+        const todayOrdersList = data.orders.filter(o => o.date === today);
+        const todayBatch = todayOrdersList.reduce((s, o) => s + Number(o.batch || 0), 0);
+        const todayAssoc = todayOrdersList.reduce((s, o) => s + Number(o.assoc || 0), 0);
+        const todayTotal = todayOrdersList.reduce(
+          (s, o) => s + Number(o.daily || 0) + Number(o.batch || 0) + Number(o.assoc || 0),
+          0
+        );
+
+        const advSum = data.advances.reduce((s, a) => s + Number(a.amount || 0), 0);
+        const storeSum = data.store.reduce((s, item) => s + Number(item.amount || 0), 0);
+
+        document.getElementById("kRiders").textContent = data.riders.length;
+        document.getElementById("kTodayTotalOrders").textContent = todayTotal;
+        document.getElementById("kTodayBatch").textContent = todayBatch;
+        document.getElementById("kTodayAssoc").textContent = todayAssoc;
+        document.getElementById("kAdvanceTotal").textContent = `${advSum} SAR`;
+        document.getElementById("kBikes").textContent = data.bikes.length;
+        document.getElementById("kMaintCount").textContent = data.maintenances.length;
+        document.getElementById("kIqama").textContent = data.iqamas.length;
+        document.getElementById("kUniforms").textContent = data.uniforms.length;
+        document.getElementById("kSafeties").textContent = data.safeties.length;
+        document.getElementById("kStore").textContent = `${storeSum} SAR`;
+
+        const tbR = document.getElementById("tbRiders");
+        tbR.innerHTML = "";
+        data.riders.forEach((r, idx) => {
+          const bikeObj = data.bikes.find(
+            b => (b.riderId || "").trim().toLowerCase() === (r.riderId || "").trim().toLowerCase()
+          );
+          const bikeNo = r.bikeNum || (bikeObj ? bikeObj.number : "-");
+          const mCount = getBikeMaintCount(bikeNo, r.riderId);
+          const aSum = getRiderAdvanceTotal(r.riderId, r.name);
+
+          const row = document.createElement("tr");
+          row.appendChild(td(r.riderId));
+          row.appendChild(td(r.name));
+          row.appendChild(td(r.phone));
+          row.appendChild(td(r.store));
+          row.appendChild(td(bikeNo));
+          row.appendChild(td(`${mCount} dafa`));
+          row.appendChild(td(`${aSum} SAR`));
+          row.appendChild(td(r.status));
+          row.appendChild(delTd("riders", idx));
+          tbR.appendChild(row);
+        });
+
+        const fRider = (document.getElementById("fOrderRider")?.value || "").trim().toLowerCase();
+        const fDate = document.getElementById("fOrderDate")?.value || "";
+        const tbO = document.getElementById("tbOrders");
+        tbO.innerHTML = "";
+        data.orders.forEach((o, idx) => {
+          const matchesRider =
+            !fRider ||
+            (o.riderId || "").toLowerCase().includes(fRider) ||
+            (o.riderName || "").toLowerCase().includes(fRider);
+          const matchesDate = !fDate || o.date === fDate;
+          if (!matchesRider || !matchesDate) return;
+
+          const dVal = Number(o.daily || 0);
+          const bVal = Number(o.batch || 0);
+          const aVal = Number(o.assoc || 0);
+
+          const row = document.createElement("tr");
+          row.appendChild(td(o.date));
+          row.appendChild(td(o.riderId));
+          row.appendChild(td(o.riderName));
+          row.appendChild(td(dVal));
+          row.appendChild(td(bVal));
+          row.appendChild(td(aVal));
+          row.appendChild(td(dVal + bVal + aVal));
+          row.appendChild(delTd("orders", idx));
+          tbO.appendChild(row);
+        });
+
+        const tbA = document.getElementById("tbAdvance");
+        tbA.innerHTML = "";
+        data.advances.forEach((a, idx) => {
+          const row = document.createElement("tr");
+          row.appendChild(td(a.date));
+          row.appendChild(td(a.riderId));
+          row.appendChild(td(a.riderName));
+          row.appendChild(td(`${Number(a.amount || 0)} SAR`));
+          row.appendChild(td(a.note));
+          row.appendChild(delTd("advances", idx));
+          tbA.appendChild(row);
+        });
+
+        const tbIq = document.getElementById("tbIqama");
+        tbIq.innerHTML = "";
+        data.iqamas.forEach((q, idx) => {
+          const row = document.createElement("tr");
+          row.appendChild(td(q.riderId));
+          row.appendChild(td(q.name));
+          row.appendChild(td(q.idNo));
+          row.appendChild(td(q.iqamaNo));
+          row.appendChild(td(q.expiry));
+          row.appendChild(td(q.license));
+          row.appendChild(delTd("iqamas", idx));
+          tbIq.appendChild(row);
+        });
+
+        const tbB = document.getElementById("tbBikes");
+        tbB.innerHTML = "";
+        data.bikes.forEach((b, idx) => {
+          const mCount = getBikeMaintCount(b.number, b.riderId);
+          const row = document.createElement("tr");
+          row.appendChild(td(b.number));
+          row.appendChild(td(b.model));
+          row.appendChild(td(b.riderId));
+          row.appendChild(td(b.store));
+          row.appendChild(td(b.status));
+          row.appendChild(td(`${mCount} dafa`));
+          row.appendChild(delTd("bikes", idx));
+          tbB.appendChild(row);
+        });
+
+        const tbM = document.getElementById("tbMaint");
+        tbM.innerHTML = "";
+        data.maintenances.forEach((m, idx) => {
+          const row = document.createElement("tr");
+          row.appendChild(td(m.date));
+          row.appendChild(td(m.bikeNum));
+          row.appendChild(td(m.riderId));
+          row.appendChild(td(m.type));
+          row.appendChild(td(`${Number(m.cost || 0)} SAR`));
+          row.appendChild(td(m.note));
+          row.appendChild(delTd("maintenances", idx));
+          tbM.appendChild(row);
+        });
+
+        const tbU = document.getElementById("tbUniforms");
+        tbU.innerHTML = "";
+        data.uniforms.forEach((u, idx) => {
+          const row = document.createElement("tr");
+          row.appendChild(td(u.rider));
+          row.appendChild(td(u.item));
+          row.appendChild(td(u.qty));
+          row.appendChild(delTd("uniforms", idx));
+          tbU.appendChild(row);
+        });
+
+        const tbSf = document.getElementById("tbSafeties");
+        tbSf.innerHTML = "";
+        data.safeties.forEach((s, idx) => {
+          const row = document.createElement("tr");
+          row.appendChild(td(s.rider));
+          row.appendChild(td(s.gear));
+          row.appendChild(td(s.cond));
+          row.appendChild(delTd("safeties", idx));
+          tbSf.appendChild(row);
+        });
+
+        const tb
