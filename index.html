@@ -1,104 +1,78 @@
+```html
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ur" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rider Management System</title>
+    <title>رائڈر مینجمنٹ سسٹم</title>
     <style>
-        :root {
-            --primary-color: #2563eb;
-            --primary-hover: #1d4ed8;
-            --bg-color: #f8fafc;
-            --card-bg: #ffffff;
-            --text-color: #1e293b;
-            --border-color: #e2e8f0;
-        }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            margin: 0;
-            padding: 20px;
-        }
-        .container {
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-        }
-        h1 {
-            color: var(--primary-color);
-            font-size: 24px;
-            margin: 0;
-        }
-        .card {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 20px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-            margin-bottom: 20px;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 10px;
-        }
-        th, td {
-            padding: 12px;
-            text-align: left;
-            border-bottom: 1px solid var(--border-color);
-        }
-        th {
-            background-color: #f1f5f9;
-            font-weight: 600;
-        }
-        .btn {
-            background-color: var(--primary-color);
-            color: white;
-            border: none;
-            padding: 8px 16px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-weight: 500;
-        }
-        .btn:hover {
-            background-color: var(--primary-hover);
-        }
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f4f4f9; }
+        .container { max-width: 1000px; margin: auto; background: white; padding: 20px; border-radius: 8px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: center; }
+        th { background: #333; color: white; }
+        form { margin-bottom: 20px; }
+        input, select, button { padding: 10px; margin: 5px 0; }
     </style>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>Rider Management System</h1>
-        </header>
-        <div class="card">
-            <h2>Active Riders</h2>
-            <table>
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Name</th>
-                        <th>Phone</th>
-                        <th>Vehicle Type</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>#R-1001</td>
-                        <td>Riaz Uddin</td>
-                        <td>+966 50 123 4567</td>
-                        <td>Motorcycle</td>
-                        <td><span style="color: green; font-weight: bold;">Active</span></td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
+<div class="container">
+    <h1>رائڈر مینجمنٹ سسٹم</h1>
+    <form id="riderForm">
+        <input type="text" id="name" placeholder="رائڈر کا نام" required>
+        <input type="text" id="phone" placeholder="فون نمبر" required>
+        <input type="text" id="bikeNo" placeholder="بائیک نمبر" required>
+        <select id="bikeModel">
+            <option value="Boxer">Boxer</option>
+            <option value="TVS">TVS</option>
+            <option value="Honda">Honda</option>
+        </select>
+        <button type="submit">محفوظ کریں</button>
+    </form>
+    <table>
+        <thead>
+            <tr>
+                <th>نام</th>
+                <th>فون</th>
+                <th>بائیک نمبر</th>
+                <th>ماڈل</th>
+            </tr>
+        </thead>
+        <tbody id="riderTableBody"></tbody>
+    </table>
+</div>
+<script>
+    const form = document.getElementById('riderForm');
+    const tableBody = document.getElementById('riderTableBody');
+    let riders = JSON.parse(localStorage.getItem('riders')) || [];
+
+    function renderRiders() {
+        tableBody.innerHTML = '';
+        riders.forEach((rider, index) => {
+            tableBody.innerHTML += `<tr>
+                <td>${rider.name}</td>
+                <td>${rider.phone}</td>
+                <td>${rider.bikeNo}</td>
+                <td>${rider.bikeModel}</td>
+            </tr>`;
+        });
+    }
+
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const newRider = {
+            name: document.getElementById('name').value,
+            phone: document.getElementById('phone').value,
+            bikeNo: document.getElementById('bikeNo').value,
+            bikeModel: document.getElementById('bikeModel').value
+        };
+        riders.push(newRider);
+        localStorage.setItem('riders', JSON.stringify(riders));
+        renderRiders();
+        form.reset();
+    });
+
+    renderRiders();
+</script>
 </body>
 </html>
+```
