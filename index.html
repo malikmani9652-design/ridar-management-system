@@ -2,402 +2,227 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Anwan Al Taqy Logistics</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f5f9;color:#202938}
-.sidebar{width:235px;background:#14243a;color:white;position:fixed;inset:0 auto 0 0;padding:22px 14px;overflow:auto}
-.brand{font-size:19px;font-weight:bold;padding:10px;margin-bottom:24px;line-height:1.5}
-.brand small{display:block;color:#a9b9ce;font-size:11px}
-.nav{display:block;width:100%;padding:13px 14px;margin:5px 0;border:0;border-radius:8px;background:transparent;color:#d9e3ef;text-align:left;font-size:14px;cursor:pointer}
-.nav:hover,.nav.active{background:#294563;color:white}
-.main{margin-left:235px;padding:25px;max-width:1500px}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:25px;flex-wrap:wrap}
+body{margin:0;font-family:Arial;background:#f1f4f8;color:#243247}
+aside{background:#14263e;color:white;width:225px;position:fixed;inset:0 auto 0 0;padding:20px;overflow:auto}
+.brand{font-size:18px;font-weight:bold;margin-bottom:25px;line-height:1.5}
+.brand small{display:block;font-size:10px;color:#b9c9dc}
+nav button{display:block;width:100%;padding:13px;text-align:left;border:0;background:none;color:#dce6f2;border-radius:7px;margin:4px 0;cursor:pointer}
+nav button.active,nav button:hover{background:#304c6d}
+main{margin-left:225px;padding:25px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
 h1{font-size:25px;margin:0}
-h2{font-size:19px;margin:0 0 18px}
-.muted{color:#738094;font-size:13px}
-.cards{display:grid;grid-template-columns:repeat(4,minmax(130px,1fr));gap:15px;margin-bottom:24px}
-.card,.panel{background:white;border-radius:12px;padding:19px;box-shadow:0 2px 10px #172b430d}
-.card p{margin:0;color:#718096;font-size:13px}
-.card strong{display:block;font-size:28px;margin-top:12px}
-.panel{margin-bottom:20px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.formgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
-.field{display:flex;flex-direction:column;gap:6px}
-.field label{font-size:12px;font-weight:bold;color:#536174}
-input,select,textarea{width:100%;padding:11px;border:1px solid #d9e0e8;border-radius:7px;font-size:14px;background:white;color:#202938}
-textarea{min-height:70px;resize:vertical}
-button{cursor:pointer}
-.btn{padding:10px 15px;border:0;border-radius:7px;background:#1769aa;color:white;font-weight:bold}
-.btn.secondary{background:#e8edf3;color:#26364a}
-.btn.danger{background:#b83232}
-.btn.small{padding:7px 10px;font-size:12px;margin:2px}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}
+h2{font-size:19px;margin:0 0 17px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:20px}
+.card,.panel{background:white;padding:18px;border-radius:10px;box-shadow:0 2px 9px #00000009;margin-bottom:17px}
+.card span{font-size:13px;color:#718096}
+.card strong{display:block;font-size:27px;margin-top:10px}
+.section{display:none}.section.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.field label{display:block;font-size:12px;font-weight:bold;margin-bottom:6px;color:#536174}
+input,select,textarea{width:100%;padding:11px;border:1px solid #d5dce5;border-radius:6px;background:white}
+textarea{min-height:65px}
+.btn{padding:10px 14px;background:#1769aa;color:white;border:0;border-radius:6px;cursor:pointer;margin:3px}
+.gray{background:#e8edf3;color:#26364a}
+.red{background:#b83232}
+table{width:100%;border-collapse:collapse;min-width:600px}
+th,td{text-align:left;padding:11px;border-bottom:1px solid #e9edf2;font-size:13px}
+th{background:#f7f9fb}
 .tablewrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:650px}
-th,td{padding:12px 10px;text-align:left;border-bottom:1px solid #edf0f4;font-size:13px}
-th{color:#637187;background:#f8fafc}
-.status{padding:5px 9px;border-radius:20px;background:#e5f5eb;color:#18733a;font-size:11px}
-.status.off{background:#fce8e8;color:#a22}
-.status.maintenance{background:#fff2d6;color:#8b5b00}
-.section{display:none}
-.section.active{display:block}
-.search{max-width:350px;margin-bottom:14px}
-.empty{padding:25px;text-align:center;color:#7b8796}
-@media(max-width:850px){
-.sidebar{width:100%;height:auto;position:relative;padding:10px}
-.brand{margin:0 0 8px}
-.nav{display:inline-block;width:auto;padding:9px;font-size:12px}
-.main{margin:0;padding:15px}
-.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
-.formgrid{grid-template-columns:1fr 1fr}
+.search{max-width:350px;margin-bottom:12px}
+.muted{font-size:13px;color:#758196}
+@media(max-width:800px){
+aside{position:relative;width:100%;padding:12px}
+.brand{margin-bottom:10px}
+nav button{display:inline-block;width:auto;padding:9px;font-size:12px}
+main{margin:0;padding:13px}
+.cards{grid-template-columns:repeat(2,1fr)}
+.grid{grid-template-columns:1fr 1fr}
 }
-@media(max-width:480px){.formgrid,.grid2{grid-template-columns:1fr}.cards{gap:9px}.card{padding:14px}.card strong{font-size:23px}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-
-<aside class="sidebar">
-  <div class="brand">ANWAN AL TAQY<small>LOGISTICS MANAGEMENT</small></div>
-  <button class="nav active" data-page="dashboard">Dashboard</button>
-  <button class="nav" data-page="riders">Rider Management</button>
-  <button class="nav" data-page="bikes">Bike Management</button>
-  <button class="nav" data-page="maintenance">Maintenance</button>
-  <button class="nav" data-page="orders">Daily Orders</button>
-  <button class="nav" data-page="uniform">Uniform & Equipment</button>
-  <button class="nav" data-page="reports">Reports</button>
+<aside>
+<div class="brand">ANWAN AL TAQY<small>LOGISTICS MANAGEMENT</small></div>
+<nav>
+<button class="active" data-page="dashboard">Dashboard</button>
+<button data-page="riders">Rider Management</button>
+<button data-page="bikes">Bike Management</button>
+<button data-page="maintenance">Maintenance</button>
+<button data-page="orders">Daily Orders</button>
+<button data-page="uniform">Uniform & Equipment</button>
+<button data-page="reports">Reports</button>
+</nav>
 </aside>
+<main>
+<header><h1 id="heading">Dashboard</h1><span class="muted">Anwan Al Taqy Logistics</span></header>
 
-<main class="main">
-  <div class="topbar">
-    <div>
-      <h1 id="pageTitle">Dashboard</h1>
-      <div class="muted">Anwan Al Taqy Logistics</div>
-    </div>
-    <div class="muted" id="today"></div>
-  </div>
+<section class="section active" id="dashboard">
+<div class="cards">
+<div class="card"><span>Total Riders</span><strong id="totalRiders">0</strong></div>
+<div class="card"><span>Active Riders</span><strong id="activeRiders">0</strong></div>
+<div class="card"><span>Total Bikes</span><strong id="totalBikes">0</strong></div>
+<div class="card"><span>Available Bikes</span><strong id="availableBikes">0</strong></div>
+<div class="card"><span>Assigned Bikes</span><strong id="assignedBikes">0</strong></div>
+<div class="card"><span>Maintenance Bikes</span><strong id="maintenanceBikes">0</strong></div>
+<div class="card"><span>Today's Orders</span><strong id="todayOrders">0</strong></div>
+<div class="card"><span>Order Records</span><strong id="orderRecords">0</strong></div>
+</div>
+<div class="panel"><h2>Welcome</h2><p class="muted">Manage your riders, bikes and daily operations from one place.</p></div>
+</section>
 
-  <section class="section active" id="dashboard">
-    <div class="cards">
-      <div class="card"><p>Total Riders</p><strong id="totalRiders">0</strong></div>
-      <div class="card"><p>Active Riders</p><strong id="activeRiders">0</strong></div>
-      <div class="card"><p>Total Bikes</p><strong id="totalBikes">0</strong></div>
-      <div class="card"><p>Available Bikes</p><strong id="availableBikes">0</strong></div>
-    </div>
-    <div class="cards">
-      <div class="card"><p>Assigned Bikes</p><strong id="assignedBikes">0</strong></div>
-      <div class="card"><p>Bikes in Maintenance</p><strong id="maintenanceBikes">0</strong></div>
-      <div class="card"><p>Today's Orders</p><strong id="todayOrders">0</strong></div>
-      <div class="card"><p>Total Order Records</p><strong id="orderRecords">0</strong></div>
-    </div>
-    <div class="panel">
-      <h2>System Overview</h2>
-      <p class="muted">Use the menu to manage riders, bikes and daily operations.</p>
-    </div>
-  </section>
+<section class="section" id="riders">
+<div class="panel">
+<h2 id="riderTitle">Add New Rider</h2>
+<form id="riderForm">
+<div class="grid">
+<div class="field"><label>Rider ID *</label><input id="rId" required></div>
+<div class="field"><label>Full Name *</label><input id="rName" required></div>
+<div class="field"><label>Mobile</label><input id="rMobile"></div>
+<div class="field"><label>Iqama Number</label><input id="rIqama"></div>
+<div class="field"><label>Iqama Expiry</label><input type="date" id="rIqamaExpiry"></div>
+<div class="field"><label>Iqama Photo</label><input type="file" id="rIqamaPhoto" accept="image/*"></div>
+<div class="field"><label>License Number</label><input id="rLicense"></div>
+<div class="field"><label>License Expiry</label><input type="date" id="rLicenseExpiry"></div>
+<div class="field"><label>License Photo</label><input type="file" id="rLicensePhoto" accept="image/*"></div>
+<div class="field"><label>Store / Area</label><input id="rStore"></div>
+<div class="field"><label>Shift</label><input id="rShift"></div>
+<div class="field"><label>Bike Number</label><select id="rBike"><option value="">No Bike</option></select></div>
+<div class="field"><label>Joining Date</label><input type="date" id="rJoining"></div>
+<div class="field"><label>Salary SAR</label><input type="number" id="rSalary"></div>
+<div class="field"><label>Status</label><select id="rStatus"><option>Active</option><option>Inactive</option></select></div>
+<div class="field"><label>Remarks</label><input id="rRemarks"></div>
+</div>
+<button class="btn" type="submit">Save Rider</button>
+<button class="btn gray" type="button" id="clearRider">Clear</button>
+</form>
+</div>
+<div class="panel">
+<h2>Rider Records</h2>
+<input class="search" id="rSearch" placeholder="Search rider ID, name, mobile...">
+<div class="tablewrap"><table><thead><tr><th>ID</th><th>Name</th><th>Mobile</th><th>Store</th><th>Bike</th><th>Status</th><th>Actions</th></tr></thead><tbody id="rTable"></tbody></table></div>
+</div>
+</section>
 
-  <section class="section" id="riders">
-    <div class="panel">
-      <h2 id="riderFormTitle">Add New Rider</h2>
-      <form id="riderForm">
-        <input type="hidden" id="riderEditId">
-        <div class="formgrid">
-          <div class="field"><label>Rider ID *</label><input id="riderId" required></div>
-          <div class="field"><label>Full Name *</label><input id="riderName" required></div>
-          <div class="field"><label>Mobile Number</label><input id="riderMobile"></div>
-          <div class="field"><label>Iqama Number</label><input id="iqamaNumber"></div>
-          <div class="field"><label>Iqama Expiry</label><input type="date" id="iqamaExpiry"></div>
-          <div class="field"><label>Iqama Photo (max 500 KB)</label><input type="file" id="iqamaPhoto" accept="image/*"></div>
-          <div class="field"><label>Driving License Number</label><input id="licenseNumber"></div>
-          <div class="field"><label>License Expiry</label><input type="date" id="licenseExpiry"></div>
-          <div class="field"><label>License Photo (max 500 KB)</label><input type="file" id="licensePhoto" accept="image/*"></div>
-          <div class="field"><label>Store / Area</label><input id="riderStore"></div>
-          <div class="field"><label>Shift</label><input id="riderShift" placeholder="Morning / Night"></div>
-          <div class="field"><label>Bike Number</label><select id="riderBike"><option value="">No Bike</option></select></div>
-          <div class="field"><label>Joining Date</label><input type="date" id="joiningDate"></div>
-          <div class="field"><label>Monthly Salary (SAR)</label><input type="number" id="riderSalary" min="0"></div>
-          <div class="field"><label>Status</label><select id="riderStatus"><option>Active</option><option>Inactive</option></select></div>
-          <div class="field" style="grid-column:1/-1"><label>Remarks</label><textarea id="riderRemarks"></textarea></div>
-        </div>
-        <div class="actions">
-          <button class="btn" type="submit">Save Rider</button>
-          <button class="btn secondary" type="button" id="cancelRiderEdit">Clear Form</button>
-        </div>
-      </form>
-    </div>
-    <div class="panel">
-      <h2>Rider Records</h2>
-      <input class="search" id="riderSearch" placeholder="Search Rider ID, name, mobile or bike...">
-      <div class="tablewrap"><table>
-        <thead><tr><th>Rider ID</th><th>Name</th><th>Mobile</th><th>Store</th><th>Bike</th><th>Status</th><th>Actions</th></tr></thead>
-        <tbody id="riderTable"></tbody>
-      </table></div>
-    </div>
-  </section>
+<section class="section" id="bikes">
+<div class="panel">
+<h2 id="bikeTitle">Add New Bike</h2>
+<form id="bikeForm">
+<div class="grid">
+<div class="field"><label>Bike Number *</label><input id="bNumber" required></div>
+<div class="field"><label>Model</label><input id="bModel" placeholder="TVS / Boxer"></div>
+<div class="field"><label>Year</label><input type="number" id="bYear"></div>
+<div class="field"><label>Assigned Rider</label><select id="bRider"><option value="">Unassigned</option></select></div>
+<div class="field"><label>Status</label><select id="bStatus"><option>Available</option><option>Assigned</option><option>Maintenance</option></select></div>
+<div class="field"><label>Registration Expiry</label><input type="date" id="bReg"></div>
+<div class="field"><label>Insurance Expiry</label><input type="date" id="bInsurance"></div>
+<div class="field"><label>Remarks</label><input id="bRemarks"></div>
+</div>
+<button class="btn" type="submit">Save Bike</button>
+<button class="btn gray" type="button" id="clearBike">Clear</button>
+</form>
+</div>
+<div class="panel">
+<h2>Bike Records</h2>
+<input class="search" id="bSearch" placeholder="Search bike number, model or rider...">
+<div class="tablewrap"><table><thead><tr><th>Number</th><th>Model</th><th>Year</th><th>Rider</th><th>Status</th><th>Actions</th></tr></thead><tbody id="bTable"></tbody></table></div>
+</div>
+</section>
 
-  <section class="section" id="bikes">
-    <div class="panel">
-      <h2 id="bikeFormTitle">Add New Bike</h2>
-      <form id="bikeForm">
-        <input type="hidden" id="bikeEditId">
-        <div class="formgrid">
-          <div class="field"><label>Bike Number / Plate *</label><input id="bikeNumber" required></div>
-          <div class="field"><label>Model</label><input id="bikeModel" placeholder="TVS / Boxer"></div>
-          <div class="field"><label>Year</label><input id="bikeYear" type="number" min="2000" max="2100"></div>
-          <div class="field"><label>Assigned Rider</label><select id="bikeRider"><option value="">Unassigned</option></select></div>
-          <div class="field"><label>Bike Status</label><select id="bikeStatus"><option>Available</option><option>Assigned</option><option>Maintenance</option></select></div>
-          <div class="field"><label>Registration Expiry</label><input type="date" id="registrationExpiry"></div>
-          <div class="field"><label>Insurance Expiry</label><input type="date" id="insuranceExpiry"></div>
-          <div class="field"><label>Remarks</label><input id="bikeRemarks"></div>
-        </div>
-        <div class="actions">
-          <button class="btn" type="submit">Save Bike</button>
-          <button class="btn secondary" type="button" id="cancelBikeEdit">Clear Form</button>
-        </div>
-      </form>
-    </div>
-    <div class="panel">
-      <h2>Bike Records</h2>
-      <input class="search" id="bikeSearch" placeholder="Search bike number, model or rider...">
-      <div class="tablewrap"><table>
-        <thead><tr><th>Bike Number</th><th>Model</th><th>Year</th><th>Assigned Rider</th><th>Status</th><th>Actions</th></tr></thead>
-        <tbody id="bikeTable"></tbody>
-      </table></div>
-    </div>
-  </section>
-
-  <section class="section" id="maintenance">
-    <div class="panel"><h2>Maintenance</h2><p class="muted">Maintenance module will be added in the next update.</p></div>
-  </section>
-  <section class="section" id="orders">
-    <div class="panel"><h2>Daily Orders</h2><p class="muted">Daily orders and end-of-shift screenshots module will be added in the next update.</p></div>
-  </section>
-  <section class="section" id="uniform">
-    <div class="panel"><h2>Uniform & Equipment</h2><p class="muted">Uniform and equipment issue/return module will be added in the next update.</p></div>
-  </section>
-  <section class="section" id="reports">
-    <div class="panel"><h2>Reports</h2><p class="muted">Reports module will be added in the next update.</p></div>
-  </section>
+<section class="section" id="maintenance"><div class="panel"><h2>Maintenance</h2><p class="muted">Next module.</p></div></section>
+<section class="section" id="orders"><div class="panel"><h2>Daily Orders</h2><p class="muted">Next module.</p></div></section>
+<section class="section" id="uniform"><div class="panel"><h2>Uniform & Equipment</h2><p class="muted">Next module.</p></div></section>
+<section class="section" id="reports"><div class="panel"><h2>Reports</h2><p class="muted">Next module.</p></div></section>
 </main>
 
 <script>
-const $ = id => document.getElementById(id);
-const load = key => {
-  try { return JSON.parse(localStorage.getItem(key) || "[]"); }
-  catch(e) { return []; }
-};
-let riders = load("anwan_riders");
-let bikes = load("anwan_bikes");
-let orders = load("anwan_orders");
-
-function saveData(){
-  try {
-    localStorage.setItem("anwan_riders",JSON.stringify(riders));
-    localStorage.setItem("anwan_bikes",JSON.stringify(bikes));
-    localStorage.setItem("anwan_orders",JSON.stringify(orders));
-    return true;
-  } catch(e) {
-    alert("Browser storage full. Please use smaller photos or remove some photos.");
-    return false;
-  }
+const $=id=>document.getElementById(id);
+function get(key){try{return JSON.parse(localStorage.getItem(key)||"[]")}catch(e){return []}}
+let riders=get("anwan_riders"),bikes=get("anwan_bikes"),orders=get("anwan_orders");
+function save(){
+try{
+localStorage.setItem("anwan_riders",JSON.stringify(riders));
+localStorage.setItem("anwan_bikes",JSON.stringify(bikes));
+localStorage.setItem("anwan_orders",JSON.stringify(orders));
+return true
+}catch(e){alert("Storage full. Remove large photos.");return false}
 }
-function safe(value){
-  return String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-function today(){
-  return new Date().toISOString().slice(0,10);
-}
-$("today").textContent = new Date().toLocaleDateString();
-
-document.querySelectorAll(".nav").forEach(btn=>{
-  btn.addEventListener("click",()=>{
-    document.querySelectorAll(".nav").forEach(b=>b.classList.remove("active"));
-    document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
-    btn.classList.add("active");
-    $(btn.dataset.page).classList.add("active");
-    $("pageTitle").textContent=btn.textContent;
-    renderAll();
-  });
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+document.querySelectorAll("nav button").forEach(btn=>btn.onclick=()=>{
+document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
+document.querySelectorAll(".section").forEach(x=>x.classList.remove("active"));
+btn.classList.add("active");$(btn.dataset.page).classList.add("active");
+$("heading").textContent=btn.textContent;render();
 });
-
-function updateDashboard(){
-  $("totalRiders").textContent=riders.length;
-  $("activeRiders").textContent=riders.filter(r=>r.status==="Active").length;
-  $("totalBikes").textContent=bikes.length;
-  $("availableBikes").textContent=bikes.filter(b=>b.status==="Available").length;
-  $("assignedBikes").textContent=bikes.filter(b=>b.status==="Assigned").length;
-  $("maintenanceBikes").textContent=bikes.filter(b=>b.status==="Maintenance").length;
-  $("todayOrders").textContent=orders.filter(o=>o.date===today()).reduce((s,o)=>s+Number(o.total||0),0);
-  $("orderRecords").textContent=orders.length;
+function render(){
+$("totalRiders").textContent=riders.length;
+$("activeRiders").textContent=riders.filter(r=>r.status==="Active").length;
+$("totalBikes").textContent=bikes.length;
+$("availableBikes").textContent=bikes.filter(b=>b.status==="Available").length;
+$("assignedBikes").textContent=bikes.filter(b=>b.status==="Assigned").length;
+$("maintenanceBikes").textContent=bikes.filter(b=>b.status==="Maintenance").length;
+const date=new Date().toLocaleDateString("en-CA");
+$("todayOrders").textContent=orders.filter(o=>o.date===date).reduce((s,o)=>s+Number(o.total||0),0);
+$("orderRecords").textContent=orders.length;
+const oldR=$("rBike").value,oldB=$("bRider").value;
+$("rBike").innerHTML='<option value="">No Bike</option>'+bikes.map(b=>`<option value="${esc(b.number)}">${esc(b.number)}</option>`).join("");
+$("bRider").innerHTML='<option value="">Unassigned</option>'+riders.map(r=>`<option value="${esc(r.id)}">${esc(r.id)} - ${esc(r.name)}</option>`).join("");
+$("rBike").value=oldR;$("bRider").value=oldB;
+const q=$("rSearch").value.toLowerCase();
+const rr=riders.filter(r=>[r.id,r.name,r.mobile,r.store,r.bike].join(" ").toLowerCase().includes(q));
+$("rTable").innerHTML=rr.length?rr.map(r=>`<tr><td>${esc(r.id)}</td><td>${esc(r.name)}</td><td>${esc(r.mobile)}</td><td>${esc(r.store)}</td><td>${esc(r.bike)}</td><td>${esc(r.status)}</td><td><button class="btn" onclick="editR('${esc(r.id)}')">Edit</button><button class="btn gray" onclick="toggleR('${esc(r.id)}')">Status</button></td></tr>`).join(""):'<tr><td colspan="7">No riders found</td></tr>';
+const bq=$("bSearch").value.toLowerCase();
+const bb=bikes.filter(b=>[b.number,b.model,b.riderName,b.status].join(" ").toLowerCase().includes(bq));
+$("bTable").innerHTML=bb.length?bb.map(b=>`<tr><td>${esc(b.number)}</td><td>${esc(b.model)}</td><td>${esc(b.year)}</td><td>${esc(b.riderName)}</td><td>${esc(b.status)}</td><td><button class="btn" onclick="editB('${esc(b.number)}')">Edit</button><button class="btn red" onclick="deleteB('${esc(b.number)}')">Delete</button></td></tr>`).join(""):'<tr><td colspan="6">No bikes found</td></tr>';
 }
-
-function updateDropdowns(){
-  const riderOptions=riders.map(r=>`<option value="${safe(r.id)}">${safe(r.id)} - ${safe(r.name)}</option>`).join("");
-  const bikeOptions=bikes.map(b=>`<option value="${safe(b.number)}">${safe(b.number)} - ${safe(b.model)}</option>`).join("");
-  const currentRider=$("bikeRider").value;
-  const currentBike=$("riderBike").value;
-  $("bikeRider").innerHTML='<option value="">Unassigned</option>'+riderOptions;
-  $("riderBike").innerHTML='<option value="">No Bike</option>'+bikeOptions;
-  $("bikeRider").value=currentRider;
-  $("riderBike").value=currentBike;
+function clearR(){
+$("riderForm").reset();$("rEdit").value="";$("rId").readOnly=false;$("riderTitle").textContent="Add New Rider";
 }
-
-function renderRiders(){
-  const q=$("riderSearch").value.toLowerCase();
-  const rows=riders.filter(r=>[r.id,r.name,r.mobile,r.store,r.bike].join(" ").toLowerCase().includes(q));
-  $("riderTable").innerHTML=rows.length?rows.map(r=>`
-    <tr>
-      <td>${safe(r.id)}</td><td>${safe(r.name)}</td><td>${safe(r.mobile)}</td>
-      <td>${safe(r.store)}</td><td>${safe(r.bike)}</td>
-      <td><span class="status ${r.status==="Active"?"":"off"}">${safe(r.status)}</span></td>
-      <td><button class="btn small" onclick="editRider('${safe(r.id)}')">Edit</button>
-      <button class="btn small secondary" onclick="toggleRider('${safe(r.id)}')">${r.status==="Active"?"Deactivate":"Activate"}</button></td>
-    </tr>`).join(""):'<tr><td colspan="7" class="empty">No riders found.</td></tr>';
+$("riderForm").insertAdjacentHTML("afterbegin",'<input type="hidden" id="rEdit">');
+$("riderForm").onsubmit=async e=>{
+e.preventDefault();
+const id=$("rId").value.trim(),edit=$("rEdit").value;
+if(riders.some(r=>r.id===id&&r.id!==edit)){alert("Rider ID already exists");return}
+const old=riders.find(r=>r.id===edit);
+async function photo(input,oldPhoto){
+const f=$(input).files[0];if(!f)return oldPhoto||"";
+if(f.size>400000){alert("Photo max 400 KB");throw Error("large")}
+return await new Promise(resolve=>{let x=new FileReader();x.onload=()=>resolve(x.result);x.readAsDataURL(f)})
 }
-
-function renderBikes(){
-  const q=$("bikeSearch").value.toLowerCase();
-  const rows=bikes.filter(b=>[b.number,b.model,b.year,b.riderName,b.status].join(" ").toLowerCase().includes(q));
-  $("bikeTable").innerHTML=rows.length?rows.map(b=>`
-    <tr>
-      <td>${safe(b.number)}</td><td>${safe(b.model)}</td><td>${safe(b.year)}</td>
-      <td>${safe(b.riderName||"Unassigned")}</td>
-      <td><span class="status ${b.status==="Maintenance"?"maintenance":""}">${safe(b.status)}</span></td>
-      <td><button class="btn small" onclick="editBike('${safe(b.number)}')">Edit</button>
-      <button class="btn small danger" onclick="deleteBike('${safe(b.number)}')">Delete</button></td>
-    </tr>`).join(""):'<tr><td colspan="6" class="empty">No bikes found.</td></tr>';
-}
-function renderAll(){
-  updateDashboard();
-  updateDropdowns();
-  renderRiders();
-  renderBikes();
-}
-
-async function readPhoto(fileInput){
-  const file=fileInput.files[0];
-  if(!file)return null;
-  if(file.size>500*1024){
-    alert("Photo must be 500 KB or smaller.");
-    fileInput.value="";
-    return undefined;
-  }
-  return await new Promise(resolve=>{
-    const reader=new FileReader();
-    reader.onload=()=>resolve(reader.result);
-    reader.onerror=()=>resolve(undefined);
-    reader.readAsDataURL(file);
-  });
-}
-
-$("riderForm").addEventListener("submit",async e=>{
-  e.preventDefault();
-  const editId=$("riderEditId").value;
-  const id=$("riderId").value.trim();
-  const existing=riders.find(r=>r.id===id);
-  if(existing && editId!==id){alert("This Rider ID already exists.");return;}
-  if(riders.some(r=>r.id===id && r.id!==editId)){alert("This Rider ID already exists.");return;}
-  const old=riders.find(r=>r.id===editId);
-  const iqama=await readPhoto($("iqamaPhoto"));
-  const license=await readPhoto($("licensePhoto"));
-  if(iqama===undefined||license===undefined)return;
-  const rider={
-    id,name:$("riderName").value.trim(),mobile:$("riderMobile").value,
-    iqamaNumber:$("iqamaNumber").value,iqamaExpiry:$("iqamaExpiry").value,
-    iqamaPhoto:iqama||old?.iqamaPhoto||"",
-    licenseNumber:$("licenseNumber").value,licenseExpiry:$("licenseExpiry").value,
-    licensePhoto:license||old?.licensePhoto||"",
-    store:$("riderStore").value,shift:$("riderShift").value,
-    bike:$("riderBike").value,joining:$("joiningDate").value,
-    salary:$("riderSalary").value,status:$("riderStatus").value,
-    remarks:$("riderRemarks").value
-  };
-  const previous=riders;
-  if(old)riders=riders.map(r=>r.id===editId?rider:rider);
-  else riders.push(rider);
-  if(!saveData()){riders=previous;return;}
-  $("riderForm").reset();$("riderEditId").value="";
-  $("riderFormTitle").textContent="Add New Rider";
-  renderAll();
-  alert("Rider saved successfully.");
-});
-
-window.editRider=id=>{
-  const r=riders.find(x=>x.id===id);if(!r)return;
-  $("riderEditId").value=r.id;
-  $("riderId").value=r.id;$("riderId").readOnly=true;
-  $("riderName").value=r.name;$("riderMobile").value=r.mobile;
-  $("iqamaNumber").value=r.iqamaNumber;$("iqamaExpiry").value=r.iqamaExpiry;
-  $("licenseNumber").value=r.licenseNumber;$("licenseExpiry").value=r.licenseExpiry;
-  $("riderStore").value=r.store;$("riderShift").value=r.shift;
-  $("riderBike").value=r.bike;$("joiningDate").value=r.joining;
-  $("riderSalary").value=r.salary;$("riderStatus").value=r.status;
-  $("riderRemarks").value=r.remarks;
-  $("riderFormTitle").textContent="Edit Rider: "+r.name;
-  $("riders").scrollIntoView({behavior:"smooth"});
+try{
+const r={id,name:$("rName").value,mobile:$("rMobile").value,iqama:$("rIqama").value,iqamaExpiry:$("rIqamaExpiry").value,iqamaPhoto:await photo("rIqamaPhoto",old?.iqamaPhoto),license:$("rLicense").value,licenseExpiry:$("rLicenseExpiry").value,licensePhoto:await photo("rLicensePhoto",old?.licensePhoto),store:$("rStore").value,shift:$("rShift").value,bike:$("rBike").value,joining:$("rJoining").value,salary:$("rSalary").value,status:$("rStatus").value,remarks:$("rRemarks").value};
+const before=riders.slice();if(old)riders=riders.map(x=>x.id===edit?r:x);else riders.push(r);
+if(!save()){riders=before;return}clearR();render();alert("Rider saved");
+}catch(err){}
 };
-window.toggleRider=id=>{
-  const r=riders.find(x=>x.id===id);if(!r)return;
-  r.status=r.status==="Active"?"Inactive":"Active";
-  saveData();renderAll();
+window.editR=id=>{
+const r=riders.find(x=>x.id===id);if(!r)return;
+$("rEdit").value=r.id;$("rId").value=r.id;$("rId").readOnly=true;
+$("rName").value=r.name;$("rMobile").value=r.mobile;$("rIqama").value=r.iqama;$("rIqamaExpiry").value=r.iqamaExpiry;$("rLicense").value=r.license;$("rLicenseExpiry").value=r.licenseExpiry;$("rStore").value=r.store;$("rShift").value=r.shift;$("rBike").value=r.bike;$("rJoining").value=r.joining;$("rSalary").value=r.salary;$("rStatus").value=r.status;$("rRemarks").value=r.remarks;$("riderTitle").textContent="Edit Rider";
 };
-$("cancelRiderEdit").onclick=()=>{
-  $("riderForm").reset();$("riderEditId").value="";
-  $("riderId").readOnly=false;$("riderFormTitle").textContent="Add New Rider";
+window.toggleR=id=>{riders=riders.map(r=>r.id===id?{...r,status:r.status==="Active"?"Inactive":"Active"}:r);save();render()};
+$("clearRider").onclick=clearR;
+$("rSearch").oninput=render;
+$("bikeForm").onsubmit=e=>{
+e.preventDefault();
+const number=$("bNumber").value.trim().toUpperCase(),edit=$("bEdit").value;
+if(bikes.some(b=>b.number.toUpperCase()===number&&b.number!==edit)){alert("Bike number already exists");return}
+const rid=$("bRider").value,r=riders.find(x=>x.id===rid);
+const b={number,model:$("bModel").value,year:$("bYear").value,rider:rid,riderName:r?.name||"",status:$("bStatus").value,reg:$("bReg").value,insurance:$("bInsurance").value,remarks:$("bRemarks").value};
+const before=bikes.slice();if(edit)bikes=bikes.map(x=>x.number===edit?b:x);else bikes.push(b);
+if(!save()){bikes=before;return}clearB();render();alert("Bike saved");
 };
-$("riderSearch").addEventListener("input",renderRiders);
-
-$("bikeForm").addEventListener("submit",e=>{
-  e.preventDefault();
-  const editId=$("bikeEditId").value;
-  const number=$("bikeNumber").value.trim().toUpperCase();
-  if(bikes.some(b=>b.number.toUpperCase()===number && b.number!==editId)){
-    alert("This bike number already exists. Enter a unique bike number.");return;
-  }
-  const riderId=$("bikeRider").value;
-  const rider=riders.find(r=>r.id===riderId);
-  const bike={
-    number,model:$("bikeModel").value,year:$("bikeYear").value,
-    rider:riderId,riderName:rider?.name||"",
-    status:$("bikeStatus").value,
-    registrationExpiry:$("registrationExpiry").value,
-    insuranceExpiry:$("insuranceExpiry").value,
-    remarks:$("bikeRemarks").value
-  };
-  const previous=bikes;
-  if(editId)bikes=bikes.map(b=>b.number===editId?bike:b);
-  else bikes.push(bike);
-  if(!saveData()){bikes=previous;return;}
-  $("bikeForm").reset();$("bikeEditId").value="";
-  $("bikeNumber").readOnly=false;$("bikeFormTitle").textContent="Add New Bike";
-  renderAll();alert("Bike saved successfully.");
-});
-window.editBike=number=>{
-  const b=bikes.find(x=>x.number===number);if(!b)return;
-  $("bikeEditId").value=b.number;$("bikeNumber").value=b.number;
-  $("bikeNumber").readOnly=true;
-  $("bikeModel").value=b.model;$("bikeYear").value=b.year;
-  $("bikeRider").value=b.rider;$("bikeStatus").value=b.status;
-  $("registrationExpiry").value=b.registrationExpiry;
-  $("insuranceExpiry").value=b.insuranceExpiry;
-  $("bikeRemarks").value=b.remarks;
-  $("bikeFormTitle").textContent="Edit Bike: "+b.number;
-  $("bikes").scrollIntoView({behavior:"smooth"});
-};
-window.deleteBike=number=>{
-  if(!confirm("Delete bike "+number+"?"))return;
-  bikes=bikes.filter(b=>b.number!==number);
-  riders=riders.map(r=>r.bike===number?{...r,bike:""}:r);
-  saveData();renderAll();
-};
-$("cancelBikeEdit").onclick=()=>{
-  $("bikeForm").reset();$("bikeEditId").value="";
-  $("bikeNumber").readOnly=false;$("bikeFormTitle").textContent="Add New Bike";
-};
-$("bikeSearch").addEventListener("input",renderBikes);
-
-renderAll();
+$("bikeForm").insertAdjacentHTML("afterbegin",'<input type="hidden" id="bEdit">');
+function clearB(){$("bikeForm").reset();$("bEdit").value="";$("bNumber").readOnly=false;$("bikeTitle").textContent="Add New Bike"}
+$("clearBike").onclick=clearB;
+window.editB=n=>{const b=bikes.find(x=>x.number===n);if(!b)return;$("bEdit").value=n;$("bNumber").value=n;$("bNumber").readOnly=true;$("bModel").value=b.model;$("bYear").value=b.year;$("bRider").value=b.rider;$("bStatus").value=b.status;$("bReg").value=b.reg;$("bInsurance").value=b.insurance;$("bRemarks").value=b.remarks;$("bikeTitle").textContent="Edit Bike"};
+window.deleteB=n=>{if(!confirm("Delete bike "+n+"?"))return;bikes=bikes.filter(b=>b.number!==n);riders=riders.map(r=>r.bike===n?{...r,bike:""}:r);save();render()};
+$("bSearch").oninput=render;
+render();
 </script>
 </body>
 </html>
