@@ -1,122 +1,104 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rider Entry — Anwan Al Taqy</title>
-  <style>
-    body { margin: 0; font-family: Arial, sans-serif; background: #0f172a; color: #f8fafc; padding: 20px; }
-    .card { max-width: 1000px; margin: 0 auto 18px; background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 18px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
-    label { display: block; font-size: 12px; color: #cbd5e1; margin-bottom: 4px; }
-    input { width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #475569; background: #0f172a; color: #fff; box-sizing: border-box; }
-    button { margin-top: 12px; background: #22c55e; color: #052e16; border: none; padding: 10px 16px; border-radius: 6px; font-weight: 700; cursor: pointer; }
-    .del { background: #ef4444; color: #fff; padding: 5px 10px; margin-top: 0; }
-    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
-    th, td { border-bottom: 1px solid #334155; padding: 8px; text-align: left; }
-    th { color: #94a3b8; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rider Management System</title>
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-color: #1e293b;
+            --border-color: #e2e8f0;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        h1 {
+            color: var(--primary-color);
+            font-size: 24px;
+            margin: 0;
+        }
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        th {
+            background-color: #f1f5f9;
+            font-weight: 600;
+        }
+        .btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        .btn:hover {
+            background-color: var(--primary-hover);
+        }
+    </style>
 </head>
 <body>
-  <div class="card">
-    <h2>Riders &amp; Details (Total: <span id="totalCount">0</span>)</h2>
-    <form id="riderForm">
-      <div class="grid">
-        <div><label>Rider ID</label><input id="fId" required placeholder="R-101" /></div>
-        <div><label>Rider Name</label><input id="fName" required placeholder="Full Name" /></div>
-        <div><label>Phone</label><input id="fPhone" required placeholder="05XXXXXXXX" /></div>
-        <div><label>Bike #</label><input id="fBike" placeholder="BK-204" /></div>
-        <div><label>Uniform</label><input id="fUni" placeholder="Shirt / Jacket" /></div>
-        <div><label>Safety</label><input id="fSafe" placeholder="Helmet / Vest" /></div>
-        <div><label>Iqama</label><input id="fIqama" type="file" accept="image/*,.pdf" /></div>
-        <div><label>License</label><input id="fLic" type="file" accept="image/*,.pdf" /></div>
-        <div><label>Bike Istmara</label><input id="fIst" type="file" accept="image/*,.pdf" /></div>
-        <div><label>Selfie</label><input id="fSelf" type="file" accept="image/*" /></div>
-        <div><label>Passport</label><input id="fPass" type="file" accept="image/*,.pdf" /></div>
-      </div>
-      <button type="submit">Add Rider</button>
-    </form>
-  </div>
-
-  <div class="card">
-    <h3>Saved Riders</h3>
-    <table>
-      <thead>
-        <tr>
-          <th>ID</th>
-          <th>Name</th>
-          <th>Phone</th>
-          <th>Bike</th>
-          <th>Uniform</th>
-          <th>Safety</th>
-          <th>Files</th>
-          <th>Remove</th>
-        </tr>
-      </thead>
-      <tbody id="riderBody"></tbody>
-    </table>
-  </div>
-
-  <script>
-    var STORAGE_KEY = "anwan_riders_clean_v1";
-    var riders = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-
-    function fileNameOf(inputId, label) {
-      var el = document.getElementById(inputId);
-      return el && el.files && el.files[0] ? label : "";
-    }
-
-    function saveAndRender() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(riders));
-      document.getElementById("totalCount").textContent = riders.length;
-      var tbody = document.getElementById("riderBody");
-      tbody.innerHTML = "";
-      riders.forEach(function (r, idx) {
-        var tr = document.createElement("tr");
-        [r.id, r.name, r.phone, r.bike, r.uni, r.safe, r.files].forEach(function (val) {
-          var td = document.createElement("td");
-          td.textContent = val || "-";
-          tr.appendChild(td);
-        });
-        var tdAction = document.createElement("td");
-        var btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "del";
-        btn.textContent = "Delete";
-        btn.onclick = function () {
-          riders.splice(idx, 1);
-          saveAndRender();
-        };
-        tdAction.appendChild(btn);
-        tr.appendChild(tdAction);
-        tbody.appendChild(tr);
-      });
-    }
-
-    document.getElementById("riderForm").onsubmit = function (e) {
-      e.preventDefault();
-      var filesList = [
-        fileNameOf("fIqama", "Iqama"),
-        fileNameOf("fLic", "License"),
-        fileNameOf("fIst", "Bike Istmara"),
-        fileNameOf("fSelf", "Selfie"),
-        fileNameOf("fPass", "Passport")
-      ].filter(Boolean).join(", ");
-
-      riders.unshift({
-        id: document.getElementById("fId").value.trim(),
-        name: document.getElementById("fName").value.trim(),
-        phone: document.getElementById("fPhone").value.trim(),
-        bike: document.getElementById("fBike").value.trim(),
-        uni: document.getElementById("fUni").value.trim(),
-        safe: document.getElementById("fSafe").value.trim(),
-        files: filesList
-      });
-      e.target.reset();
-      saveAndRender();
-    };
-
-    saveAndRender();
-  </script>
+    <div class="container">
+        <header>
+            <h1>Rider Management System</h1>
+        </header>
+        <div class="card">
+            <h2>Active Riders</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Phone</th>
+                        <th>Vehicle Type</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>#R-1001</td>
+                        <td>Riaz Uddin</td>
+                        <td>+966 50 123 4567</td>
+                        <td>Motorcycle</td>
+                        <td><span style="color: green; font-weight: bold;">Active</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
 </body>
 </html>
