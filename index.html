@@ -1,140 +1,24 @@
-<script>// PART 2: RIDER MANAGEMENT
-
-let riders = JSON.parse(localStorage.getItem("anwan_riders") || "[]");
-
-function saveRiders(){
-localStorage.setItem("anwan_riders",JSON.stringify(riders));
-updateDashboard();
+input, select, textarea {
+display:block;
+width:100%;
+padding:12px;
+margin:10px 0;
+border:1px solid #d5dce7;
+border-radius:8px;
+background:white;
+font-size:15px;
 }
-
-function renderRiders(){
-const area=document.getElementById("ridersContent");
-area.innerHTML=`
-<h3>Add New Rider</h3>
-<form id="riderForm">
-<input id="rId" placeholder="Rider ID" required>
-<input id="rName" placeholder="Rider Name" required>
-<input id="rMobile" placeholder="Mobile Number">
-<input id="rIqama" placeholder="Iqama Number">
-<label>Iqama Expiry</label>
-<input id="rIqamaExpiry" type="date">
-<label>Iqama Photo</label>
-<input id="rIqamaPhoto" type="file" accept="image/*">
-<input id="rLicense" placeholder="Driving License Number">
-<label>License Expiry</label>
-<input id="rLicenseExpiry" type="date">
-<label>License Photo</label>
-<input id="rLicensePhoto" type="file" accept="image/*">
-<input id="rStore" placeholder="Store / Area">
-<input id="rShift" placeholder="Shift">
-<input id="rBike" placeholder="Bike Number">
-<label>Joining Date</label>
-<input id="rJoining" type="date">
-<input id="rSalary" type="number" placeholder="Monthly Salary">
-<select id="rStatus">
-<option value="Active">Active</option>
-<option value="Inactive">Inactive</option>
-</select>
-<textarea id="rRemarks" placeholder="Remarks"></textarea>
-<button type="submit">Save Rider</button>
-</form>
-<hr>
-<h3>Search Rider</h3>
-<input id="rSearch" placeholder="Search Rider ID or Name" oninput="searchRiders()">
-<div id="riderList"></div>
-`;
-document.getElementById("riderForm").onsubmit=addRider;
-searchRiders();
+form button {
+background:#17243d;
+color:white;
+padding:13px 24px;
+border:0;
+border-radius:8px;
+cursor:pointer;
+margin:10px 0;
 }
-
-function addRider(e){
-e.preventDefault();
-const id=document.getElementById("rId").value.trim();
-if(riders.some(r=>r.id===id)){
-alert("This Rider ID already exists");
-return;
+label {
+display:block;
+margin-top:12px;
+font-weight:bold;
 }
-const fileData=(inputId)=>new Promise(resolve=>{
-const file=document.getElementById(inputId).files[0];
-if(!file){resolve("");return;}
-const reader=new FileReader();
-reader.onload=()=>resolve(reader.result);
-reader.readAsDataURL(file);
-});
-Promise.all([fileData("rIqamaPhoto"),fileData("rLicensePhoto")]).then(files=>{
-riders.push({
-id,
-name:rName.value,
-mobile:rMobile.value,
-iqama:rIqama.value,
-iqamaExpiry:rIqamaExpiry.value,
-iqamaPhoto:files[0],
-license:rLicense.value,
-licenseExpiry:rLicenseExpiry.value,
-licensePhoto:files[1],
-store:rStore.value,
-shift:rShift.value,
-bike:rBike.value,
-joining:rJoining.value,
-salary:rSalary.value,
-status:rStatus.value,
-remarks:rRemarks.value
-});
-saveRiders();
-renderRiders();
-alert("Rider saved successfully");
-});
-}
-
-function searchRiders(){
-const q=(document.getElementById("rSearch")?.value||"").toLowerCase();
-const list=document.getElementById("riderList");
-if(!list)return;
-const found=riders.filter(r=>
-r.id.toLowerCase().includes(q)||r.name.toLowerCase().includes(q)
-);
-list.innerHTML=found.map(r=>`
-<div class="panel">
-<h3>${escapeText(r.name)} — ${escapeText(r.id)}</h3>
-<p>Mobile: ${escapeText(r.mobile)}</p>
-<p>Iqama: ${escapeText(r.iqama)}</p>
-<p>Iqama Expiry: ${escapeText(r.iqamaExpiry)}</p>
-<p>License: ${escapeText(r.license)}</p>
-<p>License Expiry: ${escapeText(r.licenseExpiry)}</p>
-<p>Store: ${escapeText(r.store)} | Shift: ${escapeText(r.shift)}</p>
-<p>Bike: ${escapeText(r.bike)} | Salary: ${escapeText(r.salary)}</p>
-<p>Status: ${escapeText(r.status)}</p>
-<p>Remarks: ${escapeText(r.remarks)}</p>
-${r.iqamaPhoto?`<a href="${r.iqamaPhoto}" target="_blank">View Iqama Photo</a>`:""}
-${r.licensePhoto?`<a href="${r.licensePhoto}" target="_blank">View License Photo</a>`:""}
-<button onclick="changeRiderStatus('${encodeURIComponent(r.id)}')">Change Status</button>
-</div>
-`).join("")||"<p>No riders found.</p>";
-}
-
-function changeRiderStatus(encodedId){
-const id=decodeURIComponent(encodedId);
-const r=riders.find(x=>x.id===id);
-if(!r)return;
-r.status=r.status==="Active"?"Inactive":"Active";
-saveRiders();
-renderRiders();
-}
-
-function escapeText(value){
-return String(value??"").replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-})[c]);
-}
-
-function updateDashboard(){
-document.getElementById("totalRiders").textContent=riders.length;
-document.getElementById("activeRiders").textContent=riders.filter(r=>r.status==="Active").length;
-}
-
-const oldShowSection=showSection;
-showSection=function(id,button){
-oldShowSection(id,button);
-if(id==="riders")renderRiders();
-};
-updateDashboard();
