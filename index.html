@@ -90,3 +90,95 @@ button.classList.add('active');
 </script>
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anwan Al Taqy Logistics</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f5f9;color:#172033}
+header{background:#111d35;color:white;padding:20px;display:flex;justify-content:space-between;align-items:center}
+header h2{font-size:19px;margin:0}
+.layout{display:flex;min-height:calc(100vh - 65px)}
+.sidebar{width:245px;background:#17243d;padding:20px 12px;flex-shrink:0}
+.sidebar h3{color:#9eacc5;font-size:12px;padding-left:12px}
+.sidebar button{display:block;width:100%;padding:14px;margin:5px 0;border:0;border-radius:7px;text-align:left;background:transparent;color:white;font-size:14px;cursor:pointer}
+.sidebar button:hover,.sidebar button.active{background:#2c4268}
+.content{padding:25px;width:100%;overflow:auto}
+.page{display:block}
+.hidden{display:none}
+h1{font-size:25px;margin-top:0}
+.subtitle{color:#718096;margin-top:-12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-top:25px}
+.card{background:white;padding:22px;border-radius:12px;box-shadow:0 2px 12px #17243d0b;border:1px solid #e8edf4}
+.card p{color:#718096;margin:0 0 12px}
+.card h2{font-size:29px;margin:0;color:#17243d}
+.panel{background:white;padding:22px;border-radius:12px;margin-top:22px;border:1px solid #e8edf4}
+.panel h3{margin-top:0}
+.empty{color:#8995a8;padding:15px 0}
+@media(max-width:700px){
+.layout{display:block}
+.sidebar{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.sidebar h3{grid-column:1/-1}
+.sidebar button{font-size:12px;padding:12px 8px}
+.content{padding:17px}
+header h2{font-size:15px}
+}
+</style>
+</head>
+<body>
+<header>
+<h2>ANWAN AL TAQY LOGISTICS</h2>
+<span>VENDOR SYSTEM</span>
+</header>
+
+<div class="layout">
+<aside class="sidebar">
+<h3>MAIN MENU</h3>
+<button class="active" onclick="showSection('dashboard',this)">Dashboard</button>
+<button onclick="showSection('riders',this)">Rider Management</button>
+<button onclick="showSection('bikes',this)">Bike Management</button>
+<button onclick="showSection('maintenance',this)">Maintenance</button>
+<button onclick="showSection('orders',this)">Daily Orders</button>
+<button onclick="showSection('uniform',this)">Uniform & Equipment</button>
+<button onclick="showSection('reports',this)">Reports</button>
+</aside>
+
+<main class="content">
+<section id="dashboard" class="page">
+<h1>Dashboard</h1>
+<p class="subtitle">Vendor Operations Overview</p>
+<div class="cards">
+<div class="card"><p>Total Riders</p><h2 id="totalRiders">0</h2></div>
+<div class="card"><p>Active Riders</p><h2 id="activeRiders">0</h2></div>
+<div class="card"><p>Total Bikes</p><h2 id="totalBikes">0</h2></div>
+<div class="card"><p>Daily Orders</p><h2 id="totalOrders">0</h2></div>
+</div>
+<div class="panel">
+<h3>Welcome</h3>
+<p>Your Anwan Al Taqy Logistics vendor management system is ready for setup.</p>
+<p class="empty">Rider, bike, orders and maintenance information will appear here as modules are added.</p>
+</div>
+</section>
+
+<section id="riders" class="page hidden"><h1>Rider Management</h1><div id="ridersContent" class="panel">Rider module will be added in Part 2.</div></section>
+<section id="bikes" class="page hidden"><h1>Bike Management</h1><div id="bikesContent" class="panel">Bike module will be added.</div></section>
+<section id="maintenance" class="page hidden"><h1>Maintenance</h1><div id="maintenanceContent" class="panel">Maintenance module will be added.</div></section>
+<section id="orders" class="page hidden"><h1>Daily Orders</h1><div id="ordersContent" class="panel">Orders module will be added.</div></section>
+<section id="uniform" class="page hidden"><h1>Uniform & Equipment</h1><div id="uniformContent" class="panel">Equipment module will be added.</div></section>
+<section id="reports" class="page hidden"><h1>Reports</h1><div id="reportsContent" class="panel">Reports module will be added.</div></section>
+</main>
+</div>
+
+<script>
+function showSection(id,button){
+document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+document.querySelectorAll('.sidebar button').forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+}
+</script>
+</body>
+</html>
