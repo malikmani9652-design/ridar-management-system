@@ -1,24 +1,166 @@
-input, select, textarea {
-display:block;
-width:100%;
-padding:12px;
-margin:10px 0;
-border:1px solid #d5dce7;
-border-radius:8px;
-background:white;
-font-size:15px;
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anwan Al Taqy Logistics</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f1f4f9;color:#17243d}
+header{background:#14213b;color:white;padding:20px;display:flex;justify-content:space-between}
+.layout{display:flex;min-height:90vh}
+.sidebar{width:230px;background:#192943;padding:18px}
+.sidebar button{display:block;width:100%;padding:14px;margin:6px 0;background:transparent;border:0;color:white;text-align:left;border-radius:7px;cursor:pointer}
+.sidebar button:hover,.sidebar button.active{background:#344d73}
+main{flex:1;padding:25px;min-width:0}
+.page{display:block}
+.hidden{display:none!important}
+h1{margin-top:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:15px}
+.card,.panel{background:white;padding:20px;border-radius:12px;margin-bottom:16px;box-shadow:0 2px 10px #0000000a}
+.card p{color:#718096}
+.card h2{font-size:28px}
+input,select,textarea{display:block;width:100%;padding:12px;margin:10px 0;border:1px solid #d5dce7;border-radius:7px;background:white;font-size:15px}
+label{display:block;margin-top:12px;font-weight:bold}
+button.primary{background:#172f52;color:white;padding:12px 20px;border:0;border-radius:7px;cursor:pointer}
+table{width:100%;border-collapse:collapse;background:white}
+th,td{padding:12px;border-bottom:1px solid #eee;text-align:left}
+.table-wrap{overflow-x:auto}
+@media(max-width:700px){.layout{display:block}.sidebar{width:100%;display:grid;grid-template-columns:1fr 1fr}.sidebar h3{grid-column:1/-1}main{padding:15px}header{font-size:13px}}
+</style>
+</head>
+<body>
+<header><strong>ANWAN AL TAQY LOGISTICS</strong><span>VENDOR SYSTEM</span></header>
+<div class="layout">
+<nav class="sidebar">
+<h3 style="color:white">MAIN MENU</h3>
+<button class="active" onclick="openPage('dashboard',this)">Dashboard</button>
+<button onclick="openPage('riders',this)">Rider Management</button>
+<button onclick="openPage('bikes',this)">Bike Management</button>
+<button onclick="openPage('maintenance',this)">Maintenance</button>
+<button onclick="openPage('orders',this)">Daily Orders</button>
+<button onclick="openPage('uniform',this)">Uniform & Equipment</button>
+<button onclick="openPage('reports',this)">Reports</button>
+</nav>
+<main>
+<section id="dashboard" class="page">
+<h1>Dashboard</h1>
+<p>Vendor Operations Overview</p>
+<div class="cards">
+<div class="card"><p>Total Riders</p><h2 id="totalRiders">0</h2></div>
+<div class="card"><p>Active Riders</p><h2 id="activeRiders">0</h2></div>
+<div class="card"><p>Total Bikes</p><h2 id="totalBikes">0</h2></div>
+<div class="card"><p>Daily Orders</p><h2 id="totalOrders">0</h2></div>
+</div>
+<div class="panel"><h3>Welcome</h3><p>Manage your complete vendor operations from one place.</p></div>
+</section>
+
+<section id="riders" class="page hidden">
+<h1>Rider Management</h1>
+<div class="panel">
+<h3>Add New Rider</h3>
+<form id="riderForm">
+<input id="rid" placeholder="Rider ID" required>
+<input id="rname" placeholder="Full Name" required>
+<input id="rmobile" placeholder="Mobile Number">
+<input id="riqama" placeholder="Iqama Number">
+<label>Iqama Expiry</label><input id="riexp" type="date">
+<label>Iqama Photo</label><input id="riphoto" type="file" accept="image/*">
+<input id="rlicense" placeholder="Driving License Number">
+<label>License Expiry</label><input id="rlexp" type="date">
+<label>License Photo</label><input id="rlphoto" type="file" accept="image/*">
+<input id="rstore" placeholder="Store / Area">
+<input id="rshift" placeholder="Shift">
+<input id="rbike" placeholder="Bike Number">
+<label>Joining Date</label><input id="rjoin" type="date">
+<input id="rsalary" type="number" placeholder="Monthly Salary">
+<select id="rstatus"><option>Active</option><option>Inactive</option></select>
+<textarea id="rremarks" placeholder="Remarks"></textarea>
+<button class="primary" type="submit">Save Rider</button>
+</form>
+</div>
+<div class="panel">
+<h3>Search Rider</h3>
+<input id="searchRider" placeholder="Search by Rider ID or Name" oninput="renderRiders()">
+<div id="riderList"></div>
+</div>
+</section>
+
+<section id="bikes" class="page hidden"><h1>Bike Management</h1><div class="panel">Bike module coming next.</div></section>
+<section id="maintenance" class="page hidden"><h1>Maintenance</h1><div class="panel">Maintenance module coming next.</div></section>
+<section id="orders" class="page hidden"><h1>Daily Orders</h1><div class="panel">Daily Orders module coming next.</div></section>
+<section id="uniform" class="page hidden"><h1>Uniform & Equipment</h1><div class="panel">Uniform module coming next.</div></section>
+<section id="reports" class="page hidden"><h1>Reports</h1><div class="panel">Reports module coming next.</div></section>
+</main>
+</div>
+<script>
+let riders=JSON.parse(localStorage.getItem("anwan_riders")||"[]");
+function openPage(id,btn){
+document.querySelectorAll(".page").forEach(x=>x.classList.add("hidden"));
+document.getElementById(id).classList.remove("hidden");
+document.querySelectorAll(".sidebar button").forEach(x=>x.classList.remove("active"));
+btn.classList.add("active");
+if(id==="riders")renderRiders();
 }
-form button {
-background:#17243d;
-color:white;
-padding:13px 24px;
-border:0;
-border-radius:8px;
-cursor:pointer;
-margin:10px 0;
+function updateDashboard(){
+document.getElementById("totalRiders").textContent=riders.length;
+document.getElementById("activeRiders").textContent=riders.filter(x=>x.status==="Active").length;
 }
-label {
-display:block;
-margin-top:12px;
-font-weight:bold;
+function saveData(){
+localStorage.setItem("anwan_riders",JSON.stringify(riders));
+updateDashboard();
 }
+function readPhoto(file){
+return new Promise(resolve=>{
+if(!file){resolve("");return;}
+let reader=new FileReader();
+reader.onload=()=>resolve(reader.result);
+reader.readAsDataURL(file);
+});
+}
+document.getElementById("riderForm").addEventListener("submit",async function(e){
+e.preventDefault();
+let id=document.getElementById("rid").value.trim();
+if(riders.some(x=>x.id===id)){alert("Rider ID already exists");return;}
+let iqPhoto=await readPhoto(document.getElementById("riphoto").files[0]);
+let licPhoto=await readPhoto(document.getElementById("rlphoto").files[0]);
+riders.push({
+id,name:rname.value,mobile:rmobile.value,iqama:riqama.value,
+iqamaExpiry:riexp.value,iqamaPhoto:iqPhoto,license:rlicense.value,
+licenseExpiry:rlexp.value,licensePhoto:licPhoto,store:rstore.value,
+shift:rshift.value,bike:rbike.value,joining:rjoin.value,
+salary:rsalary.value,status:rstatus.value,remarks:rremarks.value
+});
+saveData();
+this.reset();
+renderRiders();
+alert("Rider saved successfully");
+});
+function safe(v){return String(v||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function renderRiders(){
+let q=(document.getElementById("searchRider").value||"").toLowerCase();
+let found=riders.filter(x=>x.id.toLowerCase().includes(q)||x.name.toLowerCase().includes(q));
+document.getElementById("riderList").innerHTML=found.map(x=>`
+<div class="panel">
+<h3>${safe(x.name)} — ${safe(x.id)}</h3>
+<p>Mobile: ${safe(x.mobile)} | Iqama: ${safe(x.iqama)}</p>
+<p>Iqama expiry: ${safe(x.iqamaExpiry)} | License: ${safe(x.license)}</p>
+<p>License expiry: ${safe(x.licenseExpiry)}</p>
+<p>Store: ${safe(x.store)} | Shift: ${safe(x.shift)} | Bike: ${safe(x.bike)}</p>
+<p>Joining: ${safe(x.joining)} | Salary: ${safe(x.salary)}</p>
+<p>Status: ${safe(x.status)} | Remarks: ${safe(x.remarks)}</p>
+${x.iqamaPhoto?`<a href="${x.iqamaPhoto}" target="_blank">View Iqama</a>`:""}
+${x.licensePhoto?`<a href="${x.licensePhoto}" target="_blank">View License</a>`:""}
+<button class="primary" onclick="toggleStatus('${encodeURIComponent(x.id)}')">Change Status</button>
+</div>`).join("")||"<p>No riders found.</p>";
+}
+function toggleStatus(id){
+let r=riders.find(x=>x.id===decodeURIComponent(id));
+if(!r)return;
+r.status=r.status==="Active"?"Inactive":"Active";
+saveData();renderRiders();
+}
+updateDashboard();
+</script>
+</body>
+</html>
