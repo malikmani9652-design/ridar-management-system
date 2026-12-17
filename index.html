@@ -1,258 +1,219 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Anwan Al Taqy Logistics — Operations Dashboard</title>
-  <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: Arial, sans-serif; background: #0b1120; color: #f1f5f9; }
-    header { background: #111827; border-bottom: 1px solid #334155; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-    .brand { font-size: 16px; font-weight: 700; }
-    .brand span { color: #38bdf8; }
-    #portalWrap { display: flex; max-width: 1400px; margin: 18px auto; padding: 0 18px; gap: 18px; align-items: flex-start; }
-    .content-col { flex: 1; min-width: 0; }
-    .right-sidebar { width: 255px; flex-shrink: 0; background: #111827; border: 1px solid #334155; border-radius: 12px; padding: 12px; position: sticky; top: 16px; }
-    .sidebar-head { font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; color: #94a3b8; font-weight: 700; padding: 4px 8px 10px; border-bottom: 1px solid #334155; margin-bottom: 8px; }
-    .menu-item { width: 100%; background: transparent; color: #cbd5e1; border: 1px solid transparent; padding: 10px 12px; border-radius: 8px; font-size: 13.5px; font-weight: 600; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
-    .menu-item:hover { background: #1e293b; color: #fff; }
-    .menu-item.active { background: rgba(37, 99, 235, 0.25); border-color: #60a5fa; color: #93c5fd; }
-    .badge-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 18px; }
-    .kpi { background: #111827; border: 1px solid #334155; border-radius: 10px; padding: 14px; }
-    .kpi small { display: block; color: #94a3b8; font-size: 12px; margin-bottom: 6px; }
-    .kpi strong { font-size: 19px; font-weight: 700; }
-    .section-card { background: #111827; border: 1px solid #334155; border-radius: 12px; padding: 18px; margin-bottom: 18px; }
-    .sub-panel { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 15px; margin-top: 16px; }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
-    label { display: block; font-size: 12.5px; color: #cbd5e1; margin-bottom: 5px; font-weight: 600; }
-    input, select { width: 100%; padding: 9px 11px; border-radius: 7px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 13.5px; margin-bottom: 10px; }
-    .sub-panel input, .sub-panel select { background: #111827; }
-    .btn-primary { background: #2563eb; color: #fff; border: none; padding: 10px 16px; border-radius: 7px; font-size: 13.5px; font-weight: 600; cursor: pointer; }
-    .btn-muted { background: #334155; color: #fff; border: none; padding: 9px 13px; border-radius: 7px; font-size: 13px; font-weight: 600; cursor: pointer; }
-    .btn-del { background: #dc2626; color: #fff; border: none; padding: 5px 10px; border-radius: 5px; font-size: 12px; cursor: pointer; }
-    .btn-view { background: #0284c7; color: #fff; border: none; padding: 4px 8px; border-radius: 5px; font-size: 11.5px; cursor: pointer; margin-right: 4px; }
-    .filter-box { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; background: #0f172a; padding: 12px; border-radius: 8px; border: 1px solid #334155; margin: 14px 0 8px; }
-    .filter-box > div { flex: 1; min-width: 165px; }
-    .filter-box input { margin-bottom: 0; }
-    .table-wrap { overflow-x: auto; margin-top: 10px; }
-    table { width: 100%; border-collapse: collapse; min-width: 620px; }
-    th, td { padding: 9px 10px; border-bottom: 1px solid #334155; text-align: left; font-size: 13px; }
-    th { color: #94a3b8; font-weight: 700; background: rgba(15, 23, 42, 0.5); }
-    .tab-pane { display: none; }
-    .tab-pane.active { display: block; }
-    .toast { color: #34d399; font-size: 13px; font-weight: 600; margin-left: 10px; }
-    .doc-thumb { width: 46px; height: 34px; object-fit: cover; border-radius: 4px; border: 1px solid #475569; vertical-align: middle; }
-    @media (max-width: 900px) {
-      #portalWrap { flex-direction: column; }
-      .right-sidebar { width: 100%; position: static; }
-    }
-  </style>
-</head>
-<body>
+let user=null,profile=null,page="dashboard",data=[],editing=null,channel=null;
 
-  <header>
-    <div class="brand"><span>ANWAN AL TAQY</span> LOGISTICS — Operations Dashboard</div>
-    <div style="font-size:13px;color:#34d399;">Ready • Rider Docs & Details</div>
-  </header>
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function say(t,bad=false){
+$("notice").textContent=t;
+$("notice").classList.remove("hidden");
+$("notice").style.background=bad?"#fff0ee":"#e8f3ff";
+$("notice").style.color=bad?"#9b1c12":"#164578";
+setTimeout(()=>$("notice").classList.add("hidden"),5000)
+}
+function isBoss(){return ["admin","boss"].includes(profile?.role)}
 
-  <div id="portalWrap">
-    <div class="content-col">
-      <div class="kpi-grid">
-        <div class="kpi" style="border-top:3px solid #34d399;"><small>Total Riders</small><strong id="kRiders">0</strong></div>
-        <div class="kpi" style="border-top:3px solid #f59e0b;"><small>Today's Total Orders</small><strong id="kTodayTotal">0</strong></div>
-        <div class="kpi" style="border-top:3px solid #f59e0b;"><small>Today's Batch Orders</small><strong id="kTodayBatch">0</strong></div>
-        <div class="kpi" style="border-top:3px solid #f59e0b;"><small>Today's Associate Orders</small><strong id="kTodayAssoc">0</strong></div>
-        <div class="kpi" style="border-top:3px solid #f472b6;"><small>Total Advance</small><strong id="kAdv">0 SAR</strong></div>
-        <div class="kpi" style="border-top:3px solid #fbbf24;"><small>Total Bikes</small><strong id="kBikes">0</strong></div>
-        <div class="kpi" style="border-top:3px solid #fbbf24;"><small>Bike Maintenances</small><strong id="kMaint">0</strong></div>
-        <div class="kpi" style="border-top:3px solid #60a5fa;"><small>ID & Iqama</small><strong id="kIqama">0</strong></div>
-        <div class="kpi" style="border-top:3px solid #fb7185;"><small>Rider Store</small><strong id="kStore">0 SAR</strong></div>
-      </div>
+function nav(){
+let items=[["dashboard","Dashboard"],...Object.entries(defs).map(([k,v])=>[k,v.label]),["reports","Reports"],["access","User Access"]];
+$("nav").innerHTML=items.map(([k,v])=>`<button data-page="${k}" class="${page===k?"active":""}">${v}</button>`).join("");
+$("nav").querySelectorAll("button").forEach(b=>b.onclick=()=>go(b.dataset.page))
+}
+function go(p){page=p;nav();render()}
 
-      <!-- 1. DASHBOARD -->
-      <div id="tabDashboard" class="tab-pane active">
-        <div class="section-card" style="border-left:4px solid #38bdf8;">
-          <h3 style="margin-top:0;">Dashboard Overview</h3>
-          <p style="color:#cbd5e1;font-size:14px;margin:0 0 12px;">
-            Uniforms, Safeties aur Iqama, License, Bike Istmara, Selfie, Passport uploads sab <strong>Riders & Details</strong> ke andar hain.
-          </p>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th>Recent Date</th><th>Rider ID</th><th>Rider Name</th><th>Daily</th><th>Batch</th><th>Associate</th><th>Total Orders</th></tr>
-              </thead>
-              <tbody id="recentOrdersBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
+function showApp(){
+$("login").classList.add("hidden");
+$("app").classList.remove("hidden");
+$("userArea").classList.remove("hidden");
+$("userName").textContent=profile?.full_name||user.email;
+nav();render();subscribe()
+}
 
-      <!-- 2. RIDERS & DETAILS (Profile, Uniforms, Safeties & Document Uploads) -->
-      <div id="tabRiders" class="tab-pane">
-        <div class="section-card" style="border-left:4px solid #34d399;">
-          <h3 style="margin-top:0;">Riders & Complete Details</h3>
-          <form id="riderForm">
-            <div class="form-grid">
-              <div><label for="rId">Rider ID</label><input id="rId" type="text" placeholder="e.g. R-101" required /></div>
-              <div><label for="rName">Rider Name</label><input id="rName" type="text" placeholder="Full Name" required /></div>
-              <div><label for="rPhone">Phone Number</label><input id="rPhone" type="text" placeholder="05XXXXXXXX" required /></div>
-              <div><label for="rStore">Store / Zone</label><input id="rStore" type="text" placeholder="Zone / Store" /></div>
-              <div><label for="rBike">Assigned Bike #</label><input id="rBike" type="text" placeholder="e.g. BK-204" /></div>
-              <div><label for="rStatus">Status</label><select id="rStatus"><option value="Active">Active</option><option value="Inactive">Inactive</option></select></div>
-            </div>
-            <button type="submit" class="btn-primary">Save Rider</button>
-            <span id="msgRider" class="toast"></span>
-          </form>
+async function loadProfile(){
+let {data,error}=await sb.from("profiles").select("*").eq("id",user.id).single();
+if(error)throw error;
+profile=data
+}
+async function load(table){
+let {data,error}=await sb.from(table).select("*").order("created_at",{ascending:false}).limit(1000);
+if(error)throw error;
+return data||[]
+}
+function subscribe(){
+if(channel)sb.removeChannel(channel);
+channel=sb.channel("vendor-live").on("postgres_changes",{event:"*",schema:"public"},()=>render()).subscribe()
+}
+function metric(label,val){
+return `<div class="card"><div class="muted">${label}</div><div class="metric">${val}</div></div>`
+}
 
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Rider ID</th>
-                  <th>Name</th>
-                  <th>Phone</th>
-                  <th>Store</th>
-                  <th>Bike #</th>
-                  <th>Maint. Count</th>
-                  <th>Advance</th>
-                  <th>Uniforms</th>
-                  <th>Safeties</th>
-                  <th>Docs</th>
-                  <th>Status</th>
-                  <th>Action</th>
-                </tr>
-              </thead>
-              <tbody id="tbRiders"></tbody>
-            </table>
-          </div>
+async function render(){
+try{
+$("title").textContent=page==="dashboard"?"Live Dashboard":page==="reports"?"Reports":page==="access"?"User Access":defs[page]?.label||"Dashboard";
+$("subtitle").textContent=page==="dashboard"?"Live overview of your vendor operation":"Manage and review operational records";
+$("addBtn").classList.toggle("hidden",!defs[page]||!isBoss());
+$("content").innerHTML='<p class="muted">Loading…</p>';
 
-          <!-- RIDER FULL PROFILE VIEW -->
-          <div class="sub-panel">
-            <h4 style="margin:0 0 10px;">Rider Full Profile</h4>
-            <div style="max-width:340px;">
-              <label for="selectRiderDetail">Select Rider</label>
-              <select id="selectRiderDetail" onchange="renderRiderSummary()"><option value="">-- Choose Rider --</option></select>
-            </div>
-            <div id="riderDetailText" style="font-size:14px;color:#e2e8f0;margin-top:6px;">
-              Upar dropdown se koi rider select karein.
-            </div>
-          </div>
+if(page==="dashboard"){
+let [r,b,o,m]=await Promise.all([
+load("riders"),load("bikes"),load("daily_orders"),load("maintenance")
+]);
+let active=r.filter(x=>x.status==="Active").length;
+let today=new Date().toISOString().slice(0,10);
+let todays=o.filter(x=>x.work_date===today).reduce((s,x)=>s+Number(x.total_orders||0),0);
+let expiry=r.filter(x=>x.iqama_expiry&&x.iqama_expiry<=new Date(Date.now()+30*86400000).toISOString().slice(0,10)).length;
+$("content").innerHTML=`<div class="cards">
+${metric("Total riders",r.length)}
+${metric("Active riders",active)}
+${metric("Inactive riders",r.length-active)}
+${metric("Total bikes",b.length)}
+${metric("Bikes in maintenance",b.filter(x=>x.status==="Maintenance").length)}
+${metric("Today's orders",todays)}
+${metric("Maintenance records",m.length)}
+${metric("Iqama expiry alerts",expiry)}
+</div><div class="panel"><b>Latest rider records</b>${tableHtml("riders",r.slice(0,8))}</div>`;
+return
+}
 
-          <!-- IQAMA, LICENSE, BIKE ISTMARA, SELFIE & PASSPORT UPLOADS -->
-          <div class="sub-panel">
-            <h4 style="margin:0 0 10px;">Upload Rider Documents & Photos (Iqama, License, Bike Istmara, Selfie, Passport)</h4>
-            <form id="docUploadForm">
-              <div class="form-grid">
-                <div><label for="dRid">Rider ID</label><input id="dRid" type="text" placeholder="e.g. R-101" required /></div>
-                <div><label for="dRname">Rider Name</label><input id="dRname" type="text" placeholder="Rider Name" required /></div>
-                <div><label for="fIqama">Iqama Upload</label><input id="fIqama" type="file" accept="image/*,.pdf" /></div>
-                <div><label for="fLicense">License Upload</label><input id="fLicense" type="file" accept="image/*,.pdf" /></div>
-                <div><label for="fIstmara">Bike Istmara Upload</label><input id="fIstmara" type="file" accept="image/*,.pdf" /></div>
-                <div><label for="fSelfie">Selfie Upload</label><input id="fSelfie" type="file" accept="image/*" /></div>
-                <div><label for="fPassport">Passport Upload</label><input id="fPassport" type="file" accept="image/*,.pdf" /></div>
-              </div>
-              <button type="submit" class="btn-primary">Save Uploaded Files</button>
-              <span id="msgDoc" class="toast"></span>
-            </form>
+if(page==="reports"){
+let [r,b,o,u,m]=await Promise.all(["riders","bikes","daily_orders","uniforms","maintenance"].map(load));
+$("content").innerHTML=`<div class="cards">
+${metric("Rider records",r.length)}
+${metric("Bike records",b.length)}
+${metric("Order entries",o.length)}
+${metric("Equipment entries",u.length)}
+${metric("Maintenance entries",m.length)}
+</div><div class="panel"><b>Orders summary by rider</b>${tableHtml("daily_orders",o)}</div>`;
+return
+}
 
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Rider ID</th>
-                    <th>Name</th>
-                    <th>Iqama</th>
-                    <th>License</th>
-                    <th>Bike Istmara</th>
-                    <th>Selfie</th>
-                    <th>Passport</th>
-                    <th>Action</th>
-                  </tr>
-                </thead>
-                <tbody id="tbDocs"></tbody>
-              </table>
-            </div>
-          </div>
+if(page==="access"){
+$("addBtn").classList.add("hidden");
+$("content").innerHTML=`<div class="panel"><b>Account setup</b>
+<p>Admin aur Boss accounts Supabase Authentication mein create karein. Har account ke liye profiles table mein same user ID ke saath role admin ya boss set karein. Dono roles ko full access diya gaya hai.</p>
+<p>Future staff permissions ko database policies mein separately configure karna hoga.</p>
+</div>`;
+return
+}
 
-          <!-- RIDER UNIFORMS (INSIDE RIDERS & DETAILS) -->
-          <div class="sub-panel">
-            <h4 style="margin:0 0 10px;">Rider Uniforms</h4>
-            <form id="uniForm">
-              <div class="form-grid">
-                <div><label for="uRid">Rider ID / Name</label><input id="uRid" type="text" placeholder="e.g. R-101 or Name" required /></div>
-                <div><label for="uItem">Uniform Item / Size</label><input id="uItem" type="text" placeholder="Shirt / Jacket (L)" required /></div>
-                <div><label for="uQty">Quantity</label><input id="uQty" type="number" min="1" value="1" /></div>
-              </div>
-              <button type="submit" class="btn-primary">Save Rider Uniform</button>
-              <span id="msgUni" class="toast"></span>
-            </form>
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>Rider</th><th>Item / Size</th><th>Qty</th><th>Action</th></tr></thead>
-                <tbody id="tbUni"></tbody>
-              </table>
-            </div>
-          </div>
+let d=defs[page];
+data=await load(d.table);
+$("content").innerHTML=`<div class="toolbar">
+<input id="search" placeholder="Search ${d.label}…">
+<span class="muted">${data.length} records · Live updates enabled</span>
+</div><div id="table">${tableHtml(page,data)}</div>`;
+$("search").oninput=e=>{
+let q=e.target.value.toLowerCase();
+$("table").innerHTML=tableHtml(page,data.filter(x=>Object.values(x).some(v=>String(v??"").toLowerCase().includes(q))))
+};
+}catch(e){
+$("content").innerHTML=`<div class="panel">Could not load data: ${esc(e.message)}
+<p class="muted">Check Supabase URL/key, SQL setup, login profile and database permissions.</p></div>`
+}
+}
 
-          <!-- RIDER SAFETIES (INSIDE RIDERS & DETAILS) -->
-          <div class="sub-panel">
-            <h4 style="margin:0 0 10px;">Rider Safeties</h4>
-            <form id="safeForm">
-              <div class="form-grid">
-                <div><label for="sRid">Rider ID / Name</label><input id="sRid" type="text" placeholder="e.g. R-101 or Name" required /></div>
-                <div><label for="sGear">Safety Gear</label><input id="sGear" type="text" placeholder="Helmet / Vest / Guard" required /></div>
-                <div>
-                  <label for="sCond">Condition</label>
-                  <select id="sCond"><option value="Issued">Issued</option><option value="Good">Good</option><option value="Replace Needed">Replace Needed</option></select>
-                </div>
-              </div>
-              <button type="submit" class="btn-primary">Save Rider Safety</button>
-              <span id="msgSafe" class="toast"></span>
-            </form>
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>Rider</th><th>Safety Gear</th><th>Condition</th><th>Action</th></tr></thead>
-                <tbody id="tbSafe"></tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </div>
+function tableHtml(key,arr){
+let d=defs[key];
+if(!d)return "";
+let cols=d.fields.slice(0,7);
+return `<div class="tablewrap"><table><thead><tr>
+${cols.map(f=>`<th>${f[1]}</th>`).join("")}<th>Action</th>
+</tr></thead><tbody>
+${arr.map(row=>`<tr>
+${cols.map(f=>`<td>${f[2]==="file"&&row[f[0]]?`<a target="_blank" href="${esc(row[f[0]])}">Open file</a>`:esc(row[f[0]])}</td>`).join("")}
+<td>${isBoss()?`<button class="alt" onclick="editRecord('${key}','${row.id}')">Edit</button> <button class="red" onclick="deleteRecord('${key}','${row.id}')">Delete</button>`:"View only"}</td>
+</tr>`).join("")||`<tr><td colspan="${cols.length+1}">No records yet</td></tr>`}
+</tbody></table></div>`
+}
 
-      <!-- 3. ORDERS -->
-      <div id="tabOrders" class="tab-pane">
-        <div class="section-card" style="border-left:4px solid #f59e0b;">
-          <h3 style="margin-top:0;">Orders — Daily, Batch & Associate</h3>
-          <form id="orderForm">
-            <div class="form-grid">
-              <div><label for="oDate">Date</label><input id="oDate" type="date" required /></div>
-              <div><label for="oRid">Rider ID</label><input id="oRid" type="text" placeholder="e.g. R-101" required /></div>
-              <div><label for="oRname">Rider Name</label><input id="oRname" type="text" placeholder="Rider Name" required /></div>
-              <div><label for="oDaily">Daily Orders</label><input id="oDaily" type="number" min="0" value="0" required /></div>
-              <div><label for="oBatch">Batch Orders</label><input id="oBatch" type="number" min="0" value="0" required /></div>
-              <div><label for="oAssoc">Associate Orders</label><input id="oAssoc" type="number" min="0" value="0" required /></div>
-            </div>
-            <button type="submit" class="btn-primary">Save Order Record</button>
-            <span id="msgOrder" class="toast"></span>
-          </form>
+function openForm(key,row=null){
+if(!isBoss())return;
+editing=row;
+$("modalTitle").textContent=(row?"Edit ":"Add ")+defs[key].label;
+$("fields").innerHTML=defs[key].fields.map(f=>{
+let [name,label,type,required,opts]=f;
+let val=row?.[name]??"";
+let input=type==="select"
+?`<select name="${name}">${(opts||[]).map(x=>`<option ${val===x?"selected":""}>${x}</option>`).join("")}</select>`
+:type==="textarea"
+?`<textarea name="${name}" rows="2">${esc(val)}</textarea>`
+:`<input name="${name}" type="${type==="file"?"file":type}" ${type==="file"?"accept='image/*,.pdf'":`value="${esc(val)}"`} ${required?"required":""}>`;
+return `<div class="${type==="textarea"?"full":""}"><label>${label}${required?" *":""}</label>${input}</div>`
+}).join("");
+$("form").dataset.key=key;
+$("modal").classList.remove("hidden")
+}
 
-          <div class="filter-box">
-            <div><label for="fltOrderRider">Search by Rider ID or Name</label><input id="fltOrderRider" type="text" placeholder="Type Rider ID or Name..." oninput="renderAll()" /></div>
-            <div><label for="fltOrderDate">Filter by Date</label><input id="fltOrderDate" type="date" onchange="renderAll()" /></div>
-            <div style="flex:0;"><button type="button" class="btn-muted" onclick="document.getElementById('fltOrderRider').value='';document.getElementById('fltOrderDate').value='';renderAll();">Show All</button></div>
-          </div>
+window.editRecord=(k,id)=>openForm(k,data.find(x=>x.id===id));
 
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th>Date</th><th>Rider ID</th><th>Rider Name</th><th>Daily</th><th>Batch</th><th>Associate</th><th>Total</th><th>Action</th></tr>
-              </thead>
-              <tbody id="tbOrders"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
+window.deleteRecord=async(k,id)=>{
+if(!isBoss()||!confirm("Delete this record permanently?"))return;
+let {error}=await sb.from(defs[k].table).delete().eq("id",id);
+if(error)say(error.message,true);
+else{say("Record deleted");render()}
+};
 
-      <!-- 4. ADVANCE -->
-      <div id="tabAdvance" class="tab-pane">
+$("addBtn").onclick=()=>openForm(page);
+$("cancel").onclick=()=>$("modal").classList.add("hidden");
+
+$("form").onsubmit=async e=>{
+e.preventDefault();
+let key=e.target.dataset.key,d=defs[key],payload={};
+for(let f of d.fields){
+let [name,,type]=f,el=e.target.elements[name];
+if(type==="file"){
+let file=el.files[0];
+if(file){
+let path=`${key}/${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g,"_")}`;
+let {error}=await sb.storage.from("vendor-files").upload(path,file,{upsert:true});
+if(error){say("File upload failed: "+error.message,true);return}
+let {data}=sb.storage.from("vendor-files").getPublicUrl(path);
+payload[name]=data.publicUrl
+}
+}else if(el&&el.value!==""){
+payload[name]=type==="number"?Number(el.value):el.value
+}else if(el&&type!=="number")payload[name]=null
+}
+let result=editing
+?await sb.from(d.table).update(payload).eq("id",editing.id)
+:await sb.from(d.table).insert(payload);
+if(result.error){say(result.error.message,true);return}
+$("modal").classList.add("hidden");
+say("Saved successfully");
+render()
+};
+
+$("loginBtn").onclick=async()=>{
+let {data,error}=await sb.auth.signInWithPassword({
+email:$("email").value,password:$("password").value
+});
+if(error){
+$("loginError").textContent=error.message;
+$("loginError").classList.remove("hidden");
+return
+}
+user=data.user;
+try{await loadProfile();showApp()}
+catch(e){
+say("Profile missing. Add your user in profiles table: "+e.message,true);
+await sb.auth.signOut()
+}
+};
+
+$("logout").onclick=async()=>{
+await sb.auth.signOut();
+location.reload()
+};
+
+(async()=>{
+if(SUPABASE_URL.startsWith("YOUR_")){
+$("loginError").textContent="First configure Supabase URL and anon key in index.html.";
+$("loginError").classList.remove("hidden");
+return
+}
+let {data}=await sb.auth.getSession();
+if(data.session){
+user=data.session.user;
+try{await loadProfile();showApp()}
+catch(e){console.error(e)}
+}
+})();
+</script>
+</body>
+</html>
