@@ -1,64 +1,156 @@
-<!-- Section 2: Bike & Istimara -->
-<h3>2. Bike & Istimara</h3>
-<div class="grid-2">
-  <div>
-    <label>Bike Model / Brand</label>
-    <select id="bikeModel" required>
-      <option value="">-- Select Bike --</option>
-      <option value="Boxer">Boxer</option>
-      <option value="TVS">TVS</option>
-      <option value="Honda">Honda</option>
-      <option value="Other">Other</option>
-    </select>
-  </div>
-  <div>
-    <label>Bike Plate Number</label>
-    <input type="text" placeholder="e.g. ABC 1234" required>
-  </div>
-</div>
-<div class="file-box">
-  <label>Upload Istimara Photo</label>
-  <input type="file" accept="image/*">
-</div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rider Management System</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f3f5f8;
+      color: #1f2937;
+      margin: 0;
+      padding: 24px;
+    }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+    h2 {
+      margin-top: 0;
+      margin-bottom: 16px;
+      font-size: 18px;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 8px;
+    }
+    .field {
+      margin-bottom: 14px;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 14px;
+      background: #fff;
+    }
+    .checkbox-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 8px;
+    }
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 400;
+      background: #f8fafc;
+      padding: 8px 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+    }
+    button[type="submit"] {
+      background-color: #2563eb;
+      color: #ffffff;
+      border: none;
+      padding: 12px 22px;
+      font-size: 15px;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button[type="submit"]:hover {
+      background-color: #1d4ed8;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <form id="riderForm">
+      <div class="card">
+        <h2>2. Bike &amp; Istimara</h2>
+        <div class="field">
+          <label for="bikeBrand">Bike Model / Brand *</label>
+          <select id="bikeBrand" name="bikeBrand" required>
+            <option value="">-- Select Bike --</option>
+            <option value="Boxer">Boxer</option>
+            <option value="TVS">TVS</option>
+            <option value="Honda">Honda</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="bikePlate">Bike Plate Number *</label>
+          <input type="text" id="bikePlate" name="bikePlate" placeholder="e.g. ABC 1234" required />
+        </div>
+        <div class="field">
+          <label for="istimaraPhoto">Upload Istimara Photo</label>
+          <input type="file" id="istimaraPhoto" name="istimaraPhoto" accept="image/*" />
+        </div>
+      </div>
 
-<!-- Section 3: Uniform & Safety Gear -->
-<h3>3. Uniform & Safety Gear</h3>
-<div class="grid-2">
-  <div>
-    <label>Issue Date (Uniform kab liya)</label>
-    <input type="date">
-  </div>
-  <div>
-    <label>Total Items Taken (Kitni cheezein li)</label>
-    <input type="number" min="0" max="20" placeholder="e.g. 3">
-  </div>
-</div>
+      <div class="card">
+        <h2>3. Uniform &amp; Safety Gear</h2>
+        <div class="field">
+          <label for="issueDate">Issue Date (Uniform kab liya)</label>
+          <input type="date" id="issueDate" name="issueDate" />
+        </div>
+        <div class="field">
+          <label for="totalItems">Total Items Taken (Kitni cheezein li)</label>
+          <input type="number" id="totalItems" name="totalItems" placeholder="e.g. 3" min="0" />
+        </div>
+        <div class="field">
+          <label>Uniform &amp; Safety Items Taken:</label>
+          <div class="checkbox-group">
+            <label class="checkbox-item"><input type="checkbox" name="items" value="Safety Jacket" /> Safety Jacket</label>
+            <label class="checkbox-item"><input type="checkbox" name="items" value="Gloves" /> Gloves</label>
+            <label class="checkbox-item"><input type="checkbox" name="items" value="Helmet" /> Helmet</label>
+            <label class="checkbox-item"><input type="checkbox" name="items" value="Bazu Safety (Elbow Guard)" /> Bazu Safety (Elbow Guard)</label>
+            <label class="checkbox-item"><input type="checkbox" name="items" value="Leg Safety (Leg Guard)" /> Leg Safety (Leg Guard)</label>
+          </div>
+        </div>
+      </div>
 
-<label style="margin-top:10px; display:block; font-weight:bold;">Uniform & Safety Items Taken:</label>
-<div class="checkbox-group">
-  <label><input type="checkbox" value="Safety Jacket"> Safety Jacket</label>
-  <label><input type="checkbox" value="Gloves"> Gloves</label>
-  <label><input type="checkbox" value="Helmet"> Helmet</label>
-  <label><input type="checkbox" value="Elbow Guard"> Bazu Safety (Elbow Guard)</label>
-  <label><input type="checkbox" value="Leg Guard"> Leg Safety (Leg Guard)</label>
-</div>
+      <div class="card">
+        <h2>4. Uniform Replacement Record (Kya replace hua)</h2>
+        <div class="field">
+          <label for="replacedItem">Replaced Item (Kaunsi cheez replace hui)</label>
+          <select id="replacedItem" name="replacedItem">
+            <option value="">-- None --</option>
+            <option value="Safety Jacket">Safety Jacket</option>
+            <option value="Gloves">Gloves</option>
+            <option value="Helmet">Helmet</option>
+            <option value="Bazu Safety (Elbow Guard)">Bazu Safety (Elbow Guard)</option>
+            <option value="Leg Safety (Leg Guard)">Leg Safety (Leg Guard)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="replacementDate">Replacement Date</label>
+          <input type="date" id="replacementDate" name="replacementDate" />
+        </div>
+      </div>
 
-<!-- Section 4: Replacement Record -->
-<h3>4. Uniform Replacement Record (Kya replace hua)</h3>
-<div class="grid-2">
-  <div>
-    <label>Replaced Item (Kaunsi cheez replace hui)</label>
-    <select id="replacedItem">
-      <option value="">-- None --</option>
-      <option value="Safety Jacket">Safety Jacket</option>
-      <option value="Gloves">Gloves</option>
-      <option value="Helmet">Helmet</option>
-      <option value="Elbow Guard">Bazu Safety (Elbow Guard)</option>
-      <option value="Leg Guard">Leg Safety (Leg Guard)</option>
-    </select>
+      <button type="submit">Save Record</button>
+    </form>
   </div>
-  <div>
-    <label>Replacement Date</label>
-    <input type="date">
-  </div>
-</div>
+</body>
+</html>
