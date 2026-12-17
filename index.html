@@ -5,74 +5,71 @@
     <meta charset="UTF-8">
     <title>رائڈر مینجمنٹ سسٹم</title>
     <style>
-        body { font-family: Arial, sans-serif; margin: 20px; background: #f4f4f9; }
-        .container { max-width: 1000px; margin: auto; background: white; padding: 20px; border-radius: 8px; }
+        body { font-family: Arial, sans-serif; margin: 20px; }
         table { width: 100%; border-collapse: collapse; margin-top: 20px; }
-        th, td { border: 1px solid #ddd; padding: 10px; text-align: center; }
-        th { background: #333; color: white; }
-        form { margin-bottom: 20px; }
-        input, select, button { padding: 10px; margin: 5px 0; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: center; }
+        th { background-color: #f2f2f2; }
+        form { margin-top: 20px; background: #f9f9f9; padding: 15px; border-radius: 5px; }
+        input, select { margin: 5px; padding: 8px; }
     </style>
 </head>
 <body>
-<div class="container">
-    <h1>رائڈر مینجمنٹ سسٹم</h1>
-    <form id="riderForm">
-        <input type="text" id="name" placeholder="رائڈر کا نام" required>
-        <input type="text" id="phone" placeholder="فون نمبر" required>
-        <input type="text" id="bikeNo" placeholder="بائیک نمبر" required>
-        <select id="bikeModel">
-            <option value="Boxer">Boxer</option>
-            <option value="TVS">TVS</option>
-            <option value="Honda">Honda</option>
-        </select>
-        <button type="submit">محفوظ کریں</button>
-    </form>
-    <table>
-        <thead>
-            <tr>
-                <th>نام</th>
-                <th>فون</th>
-                <th>بائیک نمبر</th>
-                <th>ماڈل</th>
-            </tr>
-        </thead>
-        <tbody id="riderTableBody"></tbody>
-    </table>
-</div>
+
+<h2>رائڈر مینجمنٹ سسٹم</h2>
+
+<form id="riderForm">
+    <h3>نیا رائڈر شامل کریں</h3>
+    <input type="text" id="riderId" placeholder="آئی ڈی (مثلاً #R-1002)" required>
+    <input type="text" id="riderName" placeholder="نام" required>
+    <input type="text" id="riderPhone" placeholder="فون نمبر" required>
+    <input type="text" id="vehicleType" placeholder="وہیکل ٹائپ" required>
+    <select id="riderStatus">
+        <option value="Active">Active</option>
+        <option value="Inactive">Inactive</option>
+    </select>
+    <button type="submit">شامل کریں</button>
+</form>
+
+<table id="riderTable">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Vehicle Type</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>#R-1001</td>
+            <td>Riaz Uddin</td>
+            <td>+966 50 123 4567</td>
+            <td>Motorcycle</td>
+            <td>Active</td>
+        </tr>
+    </tbody>
+</table>
+
 <script>
-    const form = document.getElementById('riderForm');
-    const tableBody = document.getElementById('riderTableBody');
-    let riders = JSON.parse(localStorage.getItem('riders')) || [];
-
-    function renderRiders() {
-        tableBody.innerHTML = '';
-        riders.forEach((rider, index) => {
-            tableBody.innerHTML += `<tr>
-                <td>${rider.name}</td>
-                <td>${rider.phone}</td>
-                <td>${rider.bikeNo}</td>
-                <td>${rider.bikeModel}</td>
-            </tr>`;
-        });
-    }
-
-    form.addEventListener('submit', (e) => {
+    document.getElementById('riderForm').addEventListener('submit', function(e) {
         e.preventDefault();
-        const newRider = {
-            name: document.getElementById('name').value,
-            phone: document.getElementById('phone').value,
-            bikeNo: document.getElementById('bikeNo').value,
-            bikeModel: document.getElementById('bikeModel').value
-        };
-        riders.push(newRider);
-        localStorage.setItem('riders', JSON.stringify(riders));
-        renderRiders();
-        form.reset();
+        
+        const id = document.getElementById('riderId').value;
+        const name = document.getElementById('riderName').value;
+        const phone = document.getElementById('riderPhone').value;
+        const vehicle = document.getElementById('vehicleType').value;
+        const status = document.getElementById('riderStatus').value;
+        
+        const table = document.getElementById('riderTable').getElementsByTagName('tbody')[0];
+        const newRow = table.insertRow();
+        
+        newRow.innerHTML = `<td>${id}</td><td>${name}</td><td>${phone}</td><td>${vehicle}</td><td>${status}</td>`;
+        
+        document.getElementById('riderForm').reset();
     });
-
-    renderRiders();
 </script>
+
 </body>
 </html>
 ```
