@@ -3,84 +3,118 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rider Management System</title>
+  <title>Anwan Al Taqy Logistics — Login & Access Control</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
-    body { background: #f0f4f8; color: #1e293b; padding: 20px; }
-    .container { max-width: 900px; margin: 0 auto; }
-    .header {
-      background: linear-gradient(135deg, #0b1b3d, #1e3a8a);
-      color: #fff; padding: 28px 24px; border-radius: 14px;
-      margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    * { box-sizing: border-box; font-family: Arial, sans-serif; }
+    body { margin: 0; background: #eef2f7; color: #1e293b; }
+    .login-wrap {
+      max-width: 400px; margin: 60px auto; background: #fff;
+      padding: 28px; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.08);
     }
-    .header h1 { font-size: 26px; margin-bottom: 6px; }
-    .header p { font-size: 14px; opacity: 0.9; }
-    .card {
-      background: #fff; border-radius: 12px; padding: 22px;
-      margin-bottom: 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    h2 { margin: 0 0 6px; font-size: 22px; }
+    .sub { color: #64748b; font-size: 13px; margin-bottom: 18px; }
+    label { display: block; font-size: 13px; font-weight: bold; margin: 12px 0 5px; }
+    input, select {
+      width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px;
     }
-    .card h2 {
-      font-size: 18px; color: #0f172a; margin-bottom: 14px;
-      padding-bottom: 8px; border-bottom: 1px solid #e2e8f0;
+    button {
+      margin-top: 16px; width: 100%; padding: 11px; border: none; border-radius: 6px;
+      background: #1d4ed8; color: #fff; font-size: 15px; font-weight: bold; cursor: pointer;
+    }
+    button:hover { background: #1e40af; }
+    .btn-secondary { background: #475569; width: auto; padding: 8px 14px; margin-top: 0; font-size: 13px; }
+    .btn-save { background: #15803d; width: auto; padding: 9px 16px; margin-top: 12px; font-size: 14px; }
+    .hint { margin-top: 14px; font-size: 12px; color: #64748b; text-align: center; }
+    .error { color: #b91c1c; font-size: 13px; margin-top: 10px; min-height: 18px; }
+
+    #dashboard { display: none; max-width: 900px; margin: 30px auto; padding: 0 16px; }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      background: #fff; padding: 16px 20px; border-radius: 10px; margin-bottom: 18px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.05);
     }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
-    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
-    label { font-size: 14px; font-weight: 600; color: #334155; }
-    .req { color: #dc2626; }
-    input[type="text"], input[type="number"], input[type="date"], select, input[type="file"] {
-      padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px;
-      font-size: 14px; outline: none; background: #fff;
+    .card {
+      background: #fff; padding: 18px; border-radius: 10px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.05);
     }
-    input:focus, select:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,0.15); }
-    .checkbox-group { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
-    .checkbox-group label {
-      font-weight: 500; display: flex; align-items: center; gap: 6px;
-      background: #f8fafc; border: 1px solid #e2e8f0; padding: 8px 12px;
-      border-radius: 8px; cursor: pointer;
-    }
-    #previewImg { max-width: 180px; margin-top: 8px; border-radius: 8px; border: 1px solid #cbd5e1; display: none; }
-    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 10px; }
-    button {
-      padding: 11px 22px; border: none; border-radius: 8px;
-      font-size: 14px; font-weight: 600; cursor: pointer; transition: 0.2s;
-    }
-    .btn-save { background: #1d4ed8; color: #fff; }
-    .btn-save:hover { background: #1e40af; }
-    .btn-reset { background: #e2e8f0; color: #1e293b; }
-    .btn-reset:hover { background: #cbd5e1; }
-    .btn-export { background: #059669; color: #fff; }
-    .btn-export:hover { background: #047857; }
-    .btn-del { background: #dc2626; color: #fff; padding: 6px 10px; font-size: 12px; border-radius: 6px; }
-    .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
-    .toolbar input { flex: 1; min-width: 200px; }
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { border: 1px solid #e2e8f0; padding: 10px; text-align: left; vertical-align: top; }
-    th { background: #f1f5f9; color: #0f172a; }
-    .thumb { width: 55px; height: 40px; object-fit: cover; border-radius: 4px; border: 1px solid #cbd5e1; }
-    .msg {
-      display: none; background: #dcfce7; color: #166534; padding: 10px 14px;
-      border-radius: 8px; margin-bottom: 14px; font-weight: 600; font-size: 14px;
-    }
+    .locked { opacity: 0.45; pointer-events: none; position: relative; }
+    .perm-list label { display: flex; align-items: center; gap: 8px; font-weight: normal; margin: 8px 0; cursor: pointer; }
+    .perm-list input[type="checkbox"] { width: auto; margin: 0; }
+    .status-ok { color: #15803d; font-size: 13px; margin-top: 8px; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="header">
-      <h1>Rider Management System</h1>
-      <p>Bike, Istimara, Uniform & Safety Gear Record Form</p>
+
+  <!-- LOGIN VIEW -->
+  <div id="loginView" class="login-wrap">
+    <h2>Anwan Al Taqy Logistics</h2>
+    <div class="sub">Apne account se login karein</div>
+
+    <form id="loginForm" autocomplete="off">
+      <label for="roleSelect">Role</label>
+      <select id="roleSelect">
+        <option value="admin">Admin (Full Access)</option>
+        <option value="boss">Boss (Custom Access)</option>
+      </select>
+
+      <label for="usernameInput">Username</label>
+      <!-- value khali rakha gaya hai taake kuch pehle se likha na aaye -->
+      <input id="usernameInput" type="text" value="" placeholder="Username likhein" autocomplete="off" />
+
+      <label for="passwordInput">Password</label>
+      <input id="passwordInput" type="password" value="" placeholder="Password likhein" autocomplete="new-password" />
+
+      <button type="submit">Login</button>
+      <div id="loginError" class="error"></div>
+    </form>
+
+    <div class="hint">
+      Default: Admin (<code>admin</code> / <code>admin123</code>) | Boss (<code>boss</code> / <code>boss123</code>)
+    </div>
+  </div>
+
+  <!-- DASHBOARD VIEW -->
+  <div id="dashboard">
+    <div class="topbar">
+      <div>
+        <strong id="activeUserLabel"></strong>
+        <div id="activeRoleLabel" class="sub" style="margin:2px 0 0;"></div>
+      </div>
+      <button id="logoutBtn" class="btn-secondary" type="button">Logout</button>
     </div>
 
-    <div id="statusMsg" class="msg">Record successfully save ho gaya!</div>
+    <!-- ADMIN ONLY: BOSS PERMISSIONS CONTROL -->
+    <div id="adminPermissionPanel" class="card" style="margin-bottom: 18px; display: none;">
+      <h3>Boss Access Control (Aap Jo Allow Karein Ge)</h3>
+      <p class="sub" style="margin-bottom: 10px;">Yahan check/uncheck karke save karein ke Boss ko kaun-kaun se sections dikhne aur chalne chahiye:</p>
+      <div id="bossPermCheckboxes" class="perm-list"></div>
+      <button id="savePermsBtn" class="btn-save" type="button">Save Boss Permissions</button>
+      <div id="permSavedMsg" class="status-ok"></div>
+    </div>
 
-    <form id="riderForm">
-      <div class="card">
-        <h2>1. Rider Details</h2>
-        <div class="grid">
-          <div class="field">
-            <label>Rider Name <span class="req">*</span></label>
-            <input type="text" id="riderName" placeholder="e.g. Ali Ahmed" required />
-          </div>
-          <div class="field">
-            <label>Iqama / ID Number</label>
-            <input
+    <!-- MODULES -->
+    <div class="grid">
+      <div id="mod-riders" class="card">
+        <h4>Riders Management</h4>
+        <p class="sub">Riders ki list aur status check karein.</p>
+        <button type="button" class="btn-secondary" onclick="alert('Riders Module Opened')">Open Riders</button>
+      </div>
+
+      <div id="mod-orders" class="card">
+        <h4>Orders & Dispatch</h4>
+        <p class="sub">Deliveries aur orders track karein.</p>
+        <button type="button" class="btn-secondary" onclick="alert('Orders Module Opened')">Open Orders</button>
+      </div>
+
+      <div id="mod-finance" class="card">
+        <h4>Finance & Payouts</h4>
+        <p class="sub">Payments, salaries aur accounts dekhein.</p>
+        <button type="button" class="btn-secondary" onclick="alert('Finance Module Opened')">Open Finance</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
