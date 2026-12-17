@@ -3,284 +3,84 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Anwan Al Taqy Logistics</title>
+  <title>Rider Management System</title>
   <style>
-    :root {
-      --bg: #f4f6f9;
-      --card: #ffffff;
-      --ink: #16202a;
-      --muted: #5c6b7a;
-      --primary: #0f4c81;
-      --primary-dark: #093357;
-      --accent: #198754;
-      --warn: #b45309;
-      --danger: #b91c1c;
-      --border: #dde3ea;
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
+    body { background: #f0f4f8; color: #1e293b; padding: 20px; }
+    .container { max-width: 900px; margin: 0 auto; }
+    .header {
+      background: linear-gradient(135deg, #0b1b3d, #1e3a8a);
+      color: #fff; padding: 28px 24px; border-radius: 14px;
+      margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.12);
     }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-    }
-    header {
-      background: var(--primary);
-      color: #fff;
-      padding: 14px 18px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .brand { font-size: 18px; font-weight: 700; }
-    .user-bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 14px; }
-    button, select, input, textarea {
-      font: inherit;
-      padding: 8px 10px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-    }
-    button {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      cursor: pointer;
-      font-weight: 600;
-    }
-    button:hover { background: var(--primary-dark); }
-    button.secondary { background: #475569; }
-    button.danger { background: var(--danger); }
-    button.success { background: var(--accent); }
-    .container { max-width: 1200px; margin: 18px auto; padding: 0 14px; }
-    .login-box {
-      max-width: 400px;
-      margin: 50px auto;
-      background: var(--card);
-      padding: 24px;
-      border-radius: 10px;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
-    }
-    .tabs {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 8px;
-      margin-bottom: 16px;
-    }
-    .tab-btn {
-      background: #e2e8f0;
-      color: var(--ink);
-      white-space: nowrap;
-    }
-    .tab-btn.active { background: var(--primary); color: #fff; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-    .stat {
-      background: var(--card);
-      padding: 14px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-    }
-    .stat .label { font-size: 12px; color: var(--muted); }
-    .stat .value { font-size: 24px; font-weight: 700; margin-top: 4px; }
+    .header h1 { font-size: 26px; margin-bottom: 6px; }
+    .header p { font-size: 14px; opacity: 0.9; }
     .card {
-      background: var(--card);
-      padding: 16px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      margin-bottom: 16px;
+      background: #fff; border-radius: 12px; padding: 22px;
+      margin-bottom: 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);
     }
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 10px;
+    .card h2 {
+      font-size: 18px; color: #0f172a; margin-bottom: 14px;
+      padding-bottom: 8px; border-bottom: 1px solid #e2e8f0;
     }
-    label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    label { font-size: 14px; font-weight: 600; color: #334155; }
+    .req { color: #dc2626; }
+    input[type="text"], input[type="number"], input[type="date"], select, input[type="file"] {
+      padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px;
+      font-size: 14px; outline: none; background: #fff;
+    }
+    input:focus, select:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,0.15); }
+    .checkbox-group { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
+    .checkbox-group label {
+      font-weight: 500; display: flex; align-items: center; gap: 6px;
+      background: #f8fafc; border: 1px solid #e2e8f0; padding: 8px 12px;
+      border-radius: 8px; cursor: pointer;
+    }
+    #previewImg { max-width: 180px; margin-top: 8px; border-radius: 8px; border: 1px solid #cbd5e1; display: none; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 10px; }
+    button {
+      padding: 11px 22px; border: none; border-radius: 8px;
+      font-size: 14px; font-weight: 600; cursor: pointer; transition: 0.2s;
+    }
+    .btn-save { background: #1d4ed8; color: #fff; }
+    .btn-save:hover { background: #1e40af; }
+    .btn-reset { background: #e2e8f0; color: #1e293b; }
+    .btn-reset:hover { background: #cbd5e1; }
+    .btn-export { background: #059669; color: #fff; }
+    .btn-export:hover { background: #047857; }
+    .btn-del { background: #dc2626; color: #fff; padding: 6px 10px; font-size: 12px; border-radius: 6px; }
+    .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .toolbar input { flex: 1; min-width: 200px; }
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { border-bottom: 1px solid var(--border); padding: 8px; text-align: left; }
-    th { background: #f8fafc; }
-    .badge {
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      display: inline-block;
+    th, td { border: 1px solid #e2e8f0; padding: 10px; text-align: left; vertical-align: top; }
+    th { background: #f1f5f9; color: #0f172a; }
+    .thumb { width: 55px; height: 40px; object-fit: cover; border-radius: 4px; border: 1px solid #cbd5e1; }
+    .msg {
+      display: none; background: #dcfce7; color: #166534; padding: 10px 14px;
+      border-radius: 8px; margin-bottom: 14px; font-weight: 600; font-size: 14px;
     }
-    .active-badge { background: #dcfce7; color: #166534; }
-    .inactive-badge { background: #fee2e2; color: #991b1b; }
-    .warn-badge { background: #fef3c7; color: #92400e; }
-    .alert-item { padding: 8px 10px; border-left: 4px solid var(--warn); background: #fffbeb; margin-bottom: 8px; border-radius: 4px; font-size: 13px; }
-    .hidden { display: none; }
-    img.thumb { width: 44px; height: 44px; object-fit: cover; border-radius: 4px; border: 1px solid var(--border); }
   </style>
 </head>
 <body>
-
-<div id="loginView" class="login-box">
-  <h2 style="margin-top:0;">Anwan Al Taqy Logistics</h2>
-  <p style="color:var(--muted);font-size:13px;">Admin ya Boss account se login karein.</p>
-  <form id="loginForm" style="display:flex;flex-direction:column;gap:12px;">
-    <label>Role
-      <select id="loginRole">
-        <option value="admin">Admin</option>
-        <option value="boss">Boss (Full Access)</option>
-      </select>
-    </label>
-    <label>Username
-      <input type="text" id="loginUser" required placeholder="admin ya boss" />
-    </label>
-    <label>Password
-      <input type="password" id="loginPass" required placeholder="Password" />
-    </label>
-    <button type="submit">Login</button>
-    <small style="color:var(--muted);">Default: Admin (<code>admin / admin123</code>) | Boss (<code>boss / boss123</code>)</small>
-  </form>
-</div>
-
-<div id="appView" class="hidden">
-  <header>
-    <div class="brand">Anwan Al Taqy Logistics</div>
-    <div class="user-bar">
-      <span id="currentUserLabel"></span>
-      <button class="secondary" onclick="exportBackup()">Backup JSON</button>
-      <button class="secondary" onclick="document.getElementById('importFile').click()">Restore</button>
-      <input type="file" id="importFile" accept=".json" class="hidden" onchange="importBackup(event)" />
-      <button class="danger" onclick="logout()">Logout</button>
-    </div>
-  </header>
-
   <div class="container">
-    <div class="tabs">
-      <button class="tab-btn active" data-tab="dashboard" onclick="switchTab('dashboard', this)">Dashboard</button>
-      <button class="tab-btn" data-tab="riders" onclick="switchTab('riders', this)">Riders</button>
-      <button class="tab-btn" data-tab="bikes" onclick="switchTab('bikes', this)">Bikes</button>
-      <button class="tab-btn" data-tab="equipment" onclick="switchTab('equipment', this)">Uniform & Gear</button>
-      <button class="tab-btn" data-tab="orders" onclick="switchTab('orders', this)">Daily Orders</button>
-      <button class="tab-btn" data-tab="reports" onclick="switchTab('reports', this)">Reports</button>
-      <button class="tab-btn" data-tab="alerts" onclick="switchTab('alerts', this)">Alerts</button>
-      <button class="tab-btn hidden" id="usersTabBtn" data-tab="users" onclick="switchTab('users', this)">Users & Access</button>
+    <div class="header">
+      <h1>Rider Management System</h1>
+      <p>Bike, Istimara, Uniform & Safety Gear Record Form</p>
     </div>
 
-    <!-- DASHBOARD -->
-    <section id="tab-dashboard" class="tab-panel">
-      <div class="grid" id="statsGrid"></div>
-      <div class="card">
-        <h3>Important Expiry & Operational Alerts</h3>
-        <div id="dashboardAlerts"></div>
-      </div>
-    </section>
+    <div id="statusMsg" class="msg">Record successfully save ho gaya!</div>
 
-    <!-- RIDERS -->
-    <section id="tab-riders" class="tab-panel hidden">
+    <form id="riderForm">
       <div class="card">
-        <h3 id="riderFormTitle">Add / Edit Rider</h3>
-        <form id="riderForm" class="form-grid">
-          <input type="hidden" id="riderEditIndex" />
-          <label>Rider ID (Unique)*<input type="text" id="rId" required /></label>
-          <label>Rider Name*<input type="text" id="rName" required /></label>
-          <label>Mobile Number<input type="text" id="rMobile" /></label>
-          <label>Iqama Number<input type="text" id="rIqama" /></label>
-          <label>Iqama Expiry Date<input type="date" id="rIqamaExp" /></label>
-          <label>Iqama Photo<input type="file" id="rIqamaPhoto" accept="image/*" /></label>
-          <label>Driving License No.<input type="text" id="rLicense" /></label>
-          <label>License Expiry Date<input type="date" id="rLicenseExp" /></label>
-          <label>License Photo<input type="file" id="rLicensePhoto" accept="image/*" /></label>
-          <label>Store Name<input type="text" id="rStore" /></label>
-          <label>Shift<input type="text" id="rShift" placeholder="Morning / Evening" /></label>
-          <label>Bike Number<input type="text" id="rBike" /></label>
-          <label>Joining Date<input type="date" id="rJoinDate" /></label>
-          <label>Status
-            <select id="rStatus">
-              <option value="Active">Active</option>
-              <option value="Inactive">Inactive</option>
-            </select>
-          </label>
-          <div style="grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="submit" class="success">Save Rider</button>
-            <button type="button" class="secondary" onclick="resetRiderForm()">Clear</button>
+        <h2>1. Rider Details</h2>
+        <div class="grid">
+          <div class="field">
+            <label>Rider Name <span class="req">*</span></label>
+            <input type="text" id="riderName" placeholder="e.g. Ali Ahmed" required />
           </div>
-        </form>
-      </div>
-
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
-          <h3 style="margin:0;">Rider Directory</h3>
-          <input type="text" id="riderSearch" placeholder="Search by Rider ID or Name..." oninput="renderRiders()" />
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>ID</th><th>Name</th><th>Store / Shift</th><th>Bike</th>
-                <th>Iqama / Exp</th><th>License / Exp</th><th>Docs</th><th>Status</th><th>Actions</th>
-              </tr>
-            </thead>
-            <tbody id="ridersTableBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- BIKES -->
-    <section id="tab-bikes" class="tab-panel hidden">
-      <div class="card">
-        <h3>Add / Update Bike & Maintenance</h3>
-        <form id="bikeForm" class="form-grid">
-          <label>Bike Number*<input type="text" id="bNumber" required /></label>
-          <label>Bike Model<input type="text" id="bModel" /></label>
-          <label>Registration Details<input type="text" id="bReg" /></label>
-          <label>Assigned Rider ID<input type="text" id="bRider" /></label>
-          <label>Status
-            <select id="bStatus">
-              <option value="Available">Available</option>
-              <option value="Assigned">Assigned</option>
-              <option value="Repair">Repair</option>
-            </select>
-          </label>
-          <label>Last Service Date<input type="date" id="bServiceDate" /></label>
-          <label>Maintenance Cost<input type="number" step="0.01" id="bCost" /></label>
-          <label>Maintenance Note<input type="text" id="bNote" /></label>
-          <div style="grid-column:1/-1;">
-            <button type="submit" class="success">Save Bike</button>
-          </div>
-        </form>
-      </div>
-
-      <div class="card">
-        <h3>Bikes & Maintenance History</h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Bike No.</th><th>Model</th><th>Registration</th><th>Assigned Rider</th>
-                <th>Status</th><th>Last Service</th><th>Cost</th><th>History</th>
-              </tr>
-            </thead>
-            <tbody id="bikesTableBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- UNIFORM & EQUIPMENT -->
-    <section id="tab-equipment" class="tab-panel hidden">
-      <div class="card">
-        <h3>Uniform & Equipment Record</h3>
-        <form id="equipForm" class="form-grid">
-          <label>Rider ID*<input type="text" id="eRiderId" required /></label>
-          <label>Helmet Given
-            <select id="eHelmet"><option>Yes</option><option>No</option></select>
-          </label>
-          <label>Uniform Given
-            <select id="eUniform"><option>Yes</option><option>No</option></select>
-          </label>
-          <label>Jacket Given
-            <select id="eJacket"><option>Yes</option><option>No</option></select>
-          </label
+          <div class="field">
+            <label>Iqama / ID Number</label>
+            <input
